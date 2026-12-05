@@ -21,6 +21,15 @@
             "command": "python3 \"${CLAUDE_PROJECT_DIR}/automation/canon_guard.py\""
           }
         ]
+      },
+      {
+        "matcher": "mcp__.*[Gg]oogle.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/automation/google_guard.py\""
+          }
+        ]
       }
     ],
     "SubagentStop": [

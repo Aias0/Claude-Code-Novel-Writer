@@ -16,5 +16,8 @@ Use the installment ID and revision goal supplied with the invocation.
    Preserve good existing material, and do not rewrite the whole installment merely to normalise style.
 6. Set `status: revised` (keep `scheduled` if it was scheduled and the user wants to keep the date).
 7. Update `drafted:ep-NNN` lore facts and ledger entries that the revision changed (a superseded fact gets `superseded_by`; nothing is deleted).
+   For System status changes: mark a removed gain `cancelled` if still `pending`; if it was already applied, add a
+   new `remove`/`set` line instead (applied lines are history). Push (`sync-docs` push) and refresh the end snapshot
+   (`external_docs.py snapshot <id> <csv> ep-NNN end`).
 8. Run `automation/quality-check.sh <path>` and `./sync-state.sh`. Recheck affected continuity.
 9. Report the story effects of the revision and any downstream unpublished installments or outlines that need adjustment.

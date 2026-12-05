@@ -41,6 +41,20 @@ To see what changed before ingesting: `python3 automation/lore_tool.py baseline 
 To list tracked documents: `python3 automation/lore_tool.py baseline list`.
 To start tracking another recurring document, ask for it when you ingest it the first time.
 
+### Linked Google documents: `/sync-docs`
+
+List your Google Docs and Sheets in `external/documents.json`, each with its permission (`none`, `read`,
+`read-write`) and whether the project should update it automatically. A guard checks every Google call against
+that list. Details: `.agents/reference/external-documents.md`.
+
+- **Story notes (Google Doc, read):** `/ingest` and `/sync-docs` check whether the doc changed, pull it as Markdown
+  and ingest only what changed. No more manual exports.
+- **Lyn's status sheet (read-write, auto-update):** when an installment gives her a title, class, level and so on,
+  it is recorded in `ledgers/status-changes.md` and added to the right cell; the sheet's formulas update her stats.
+  Stats and formulas are never written. If you edit the sheet yourself, your edit wins and the lore follows it.
+- **Snapshots:** plain copies of the Status tab at the start and end of every installment, in `manuscript/status/`.
+- Doc edits, if you ever allow them, arrive as suggestions you accept or reject.
+
 ## 3. Plan: `/plan-series`, `/plan-arc`
 
 ```text

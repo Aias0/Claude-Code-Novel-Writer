@@ -9,6 +9,8 @@ Use any file names or priorities supplied with the invocation. Default: every fi
 
 1. Run `./sync-state.sh --quiet` and `python3 automation/lore_tool.py check`. If check fails before you start, stop and report it; don't ingest on top of a broken store.
 2. Read `.agents/roles/lore-keeper.md` and `.agents/reference/lore-format.md`.
+   If `external/documents.json` lists docs with `ingest_as`, pull them first (`sync-docs` step 2, "Pull docs"):
+   a changed Google Doc is staged into `inbox/` and ingested below like any tracked document.
 3. List text files in `inbox/` (ignore dotfiles and `processed/`). Binary files (images and similar): record them in `lore/references.md` with their path, then move them.
 4. For each file, run `python3 automation/lore_tool.py manifest has "inbox/<file>"`.
    - Already ingested: append `- SKIPPED inbox/<file> already ingested (sha256 …)` to `ingest-log.md`, move the file to `inbox/processed/`, and continue. Nothing else changes.

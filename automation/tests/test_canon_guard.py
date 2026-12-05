@@ -76,6 +76,10 @@ class CanonGuardTests(unittest.TestCase):
         self.assertTrue(denied(G.decide({"tool_name": "Write", "tool_input": {"file_path": str(manifest), "content": "{}"}}, self.root)))
         baseline = self.root / "inbox" / "baselines" / "Notes.md"
         self.assertTrue(denied(G.decide({"tool_name": "Write", "tool_input": {"file_path": str(baseline), "content": "x"}}, self.root)))
+        for rel in ("external/state/lyn-status.json", "manuscript/status/ep-001-start.md"):
+            self.assertTrue(denied(G.decide({"tool_name": "Write", "tool_input": {"file_path": str(self.root / rel), "content": "x"}}, self.root)))
+        registry = {"tool_name": "Write", "tool_input": {"file_path": str(self.root / "external" / "documents.json"), "content": "{}"}}
+        self.assertEqual(G.decide(registry, self.root)["hookSpecificOutput"]["permissionDecision"], "ask")
 
     def test_files_outside_workspace_ignored(self):
         outside = self.root.parent / "elsewhere.md"

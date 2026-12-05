@@ -1,5 +1,18 @@
 # Changelog
 
+## 5.2.0 - 2026-12-05
+
+### Linked Google documents
+- `external/documents.json`: the author's list of Google Docs/Sheets with per-document access (`none`, `read`,
+  `read-write`), `auto_update`, writable cells and named fields. Edits to it require confirmation.
+- `automation/google_guard.py` PreToolUse hook enforces the list on every Google connector call (writable cells only,
+  no formulas or structural changes, doc edits as suggestions).
+- `automation/external_docs.py`: change detection, story-notes staging for diff ingest, sheet field reads (author
+  edits on the sheet win and are recorded), push planning from `ledgers/status-changes.md`, installment snapshots
+  in `manuscript/status/`.
+- New `/sync-docs` skill; `/ingest` pulls changed Google notes first; `/write-installment`, `/revise-installment`
+  and `/publish-installment` record status changes, push them, and take start/end snapshots.
+
 ## 5.1.0 - 2026-12-05
 
 ### Tracked documents (diff ingest)

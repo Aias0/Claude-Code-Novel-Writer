@@ -19,6 +19,7 @@ SKILLS = [
     "continuity-pass",
     "publish-installment",
     "ingest",
+    "sync-docs",
 ]
 
 REQUIRED_FILES = [
@@ -27,6 +28,11 @@ REQUIRED_FILES = [
     ".claude/settings.json",
     ".claude/output-styles/serial-novelist.md",
     ".agents/reference/lore-format.md",
+    ".agents/reference/external-documents.md",
+    "external/documents.json",
+    "ledgers/status-changes.md",
+    "automation/external_docs.py",
+    "automation/google_guard.py",
     "sync-state.sh",
     "series/series.md",
     "questions.md",

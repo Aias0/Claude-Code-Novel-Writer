@@ -26,5 +26,14 @@ if status["inbox_pending"]:
     print(f"- inbox has {len(status['inbox_pending'])} unprocessed file(s): run /ingest")
 for w in status["warnings"][:5]:
     print(f"- warning: {w}")
+import subprocess
+reg = Path("external/documents.json")
+if reg.is_file():
+    docs = json.loads(reg.read_text(encoding="utf-8")).get("documents", [])
+    if docs:
+        print("- linked Google documents: " + "; ".join(f"{d['id']} ({d['access']}{', auto-update' if d.get('auto_update') else ''})" for d in docs))
+    pending = subprocess.run([sys.executable, "automation/external_docs.py", "pending", "--quiet"], capture_output=True, text=True).stdout.strip()
+    if pending:
+        print(f"- {len(pending.splitlines())} status change(s) not yet on the linked sheet: run /sync-docs")
 print("Published installments are locked canon. Priority: published > drafted > outlined > notes.")
 PY

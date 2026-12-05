@@ -95,6 +95,17 @@ whose only source disappeared are put to the author as one question. After the r
 The `SubagentStop` hook for `lore-keeper` runs `lore_tool.py check` and returns any errors to the agent
 once, so it can fix them before finishing.
 
+## Linked Google documents
+
+`external/documents.json` lists Google Docs and Sheets with per-document `access` (`none`/`read`/`read-write`),
+`auto_update`, and for sheets the writable input cells. Claude uses the claude.ai Google connectors;
+`automation/external_docs.py` handles the deterministic parts (change detection, staging story notes for diff
+ingest, reading sheet fields from a CSV export of the first tab, planning exact cell writes from
+`ledgers/status-changes.md`, recording author edits on the sheet, Markdown snapshots in `manuscript/status/`).
+The `PreToolUse` hook `automation/google_guard.py` enforces the registry on every connector call: unregistered or
+read-only documents are never changed, sheet writes stay inside `write_ranges` and never carry formulas, structural
+sheet changes are refused, and doc edits must be suggestions. Reference: `.agents/reference/external-documents.md`.
+
 ## Roles and skills
 
 Canonical roles live in `.agents/roles/` and canonical skills in `.agents/skills/`. Claude adapters (`.claude/agents/`,
