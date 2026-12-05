@@ -166,7 +166,7 @@ def update_canon_lock(root: Path, status: dict) -> list[str]:
                 notes.append(f"re-locked fact {fid} after approved retcon")
                 changed = True
     if changed or not path.is_file():
-        path.write_text(json.dumps(lock, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+        path.write_text(json.dumps(lock, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     return notes
 
 

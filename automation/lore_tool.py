@@ -262,7 +262,7 @@ def cmd_manifest(root: Path, args) -> int:
         print(f"NEW sha256:{digest[:12]}")
         return 1
     manifest[digest] = {"name": target.name, "ingested_at": now()}
-    manifest_path(root).write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    manifest_path(root).write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     print(f"RECORDED sha256:{digest[:12]} {target.name}")
     return 0
 
