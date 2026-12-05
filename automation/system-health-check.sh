@@ -1,170 +1,66 @@
 #!/usr/bin/env bash
+# Quick structural health check. Writes planning/system-health.json.
 set -euo pipefail
-
+cd "$(dirname "$0")/.."
 quiet=0
-if [[ "${1:-}" == "--quiet" ]]; then
-  quiet=1
-fi
-
+[[ "${1:-}" == "--quiet" ]] && quiet=1
 if ! command -v python3 >/dev/null 2>&1; then
   echo "ERROR: python3 is required." >&2
   exit 1
 fi
-
 mkdir -p planning
-
 python3 - "$quiet" <<'PY'
-from __future__ import annotations
-
-import json
-import os
-import sys
+import json, sys
 from datetime import datetime, timezone
 from pathlib import Path
+sys.path.insert(0, "automation")
+import manifest_lists as M
 
-quiet = bool(int(sys.argv[1]))
-
-roles = [
-    "chapter-writer",
-    "plot-architect",
-    "worldbuilder",
-    "character-developer",
-    "continuity-editor",
-    "smart-planner",
-    "error-recovery",
-]
-skills = [
-    "plan-novel",
-    "write-chapter",
-    "continuity-pass",
-    "revise-chapter",
-    "finalize-manuscript",
-]
-
-required_files = [
-    "AGENTS.md",
-    "CLAUDE.md",
-    ".claude/settings.json",
-    ".claude/output-styles/autonomous-novelist.md",
-    ".codex/config.toml",
-    ".codex/hooks.json",
-    "sync-state.sh",
-    "automation/quality-check.sh",
-    "automation/codex-chapter-completed.sh",
-]
-
-issues: list[str] = []
-warnings: list[str] = []
-
-for rel in required_files:
+quiet = sys.argv[1] == "1"
+issues, warnings = [], []
+for rel in M.REQUIRED_FILES:
     if not Path(rel).is_file():
         issues.append(f"missing required file: {rel}")
-
-for role in roles:
-    for rel in [
-        Path(".agents/roles", f"{role}.md"),
-        Path(".claude/agents", f"{role}.md"),
-        Path(".codex/agents", f"{role}.toml"),
-    ]:
-        if not rel.is_file():
-            issues.append(f"missing role adapter: {rel}")
-
-for skill in skills:
-    for rel in [
-        Path(".agents/skills", skill, "SKILL.md"),
-        Path(".claude/skills", skill, "SKILL.md"),
-        Path(".pi/prompts", f"{skill}.md"),
-    ]:
-        if not rel.is_file():
-            issues.append(f"missing skill adapter: {rel}")
-
-for rel in [
-    ".claude/settings.json",
-    ".codex/hooks.json",
-    "planning/plot-progress.json",
-    "planning/chapter-status.json",
-]:
-    path = Path(rel)
-    if not path.exists():
-        if rel.startswith("planning/"):
-            warnings.append(f"missing generated JSON: {rel}")
-        else:
-            issues.append(f"missing JSON: {rel}")
-        continue
+for rel in M.REQUIRED_DIRS:
+    if not Path(rel).is_dir():
+        issues.append(f"missing directory: {rel}")
+for role in M.ROLES:
+    for rel in (f".agents/roles/{role}.md", f".claude/agents/{role}.md"):
+        if not Path(rel).is_file():
+            issues.append(f"missing role file: {rel}")
+for skill in M.SKILLS:
+    for rel in (f".agents/skills/{skill}/SKILL.md", f".claude/skills/{skill}/SKILL.md"):
+        if not Path(rel).is_file():
+            issues.append(f"missing skill file: {rel}")
+for rel in (".claude/settings.json", "ledgers/canon-lock.json", "inbox/.manifest.json"):
     try:
-        json.loads(path.read_text(encoding="utf-8"))
+        json.loads(Path(rel).read_text(encoding="utf-8"))
     except Exception as exc:
-        issues.append(f"invalid JSON in {rel}: {exc}")
-
-settings_path = Path(".claude/settings.json")
-if settings_path.exists():
-    try:
-        settings = json.loads(settings_path.read_text(encoding="utf-8"))
-        hooks = settings.get("hooks", {})
-        if "SubagentStop" not in hooks:
-            issues.append("Claude settings missing SubagentStop chapter hook")
-        if settings.get("outputStyle") != "Autonomous Novelist":
-            warnings.append("Claude project outputStyle is not Autonomous Novelist")
-    except Exception:
-        pass
-
-codex_hooks_path = Path(".codex/hooks.json")
-if codex_hooks_path.exists():
-    try:
-        hooks = json.loads(codex_hooks_path.read_text(encoding="utf-8")).get("hooks", {})
-        for event in ["SessionStart", "SubagentStop", "SessionEnd"]:
-            if event not in hooks:
-                issues.append(f"Codex hooks missing {event}")
-    except Exception:
-        pass
-
+        issues.append(f"invalid or missing JSON {rel}: {exc}")
 try:
-    import tomllib
-except ModuleNotFoundError:
-    warnings.append("Python <3.11: TOML validation skipped")
+    hooks = json.loads(Path(".claude/settings.json").read_text(encoding="utf-8")).get("hooks", {})
+    for event in ("SessionStart", "PreToolUse", "SubagentStop", "PreCompact", "SessionEnd"):
+        if event not in hooks:
+            issues.append(f"Claude settings missing {event} hook")
+except Exception:
+    pass
+status_path = Path("planning/series-status.json")
+if status_path.is_file():
+    status = json.loads(status_path.read_text(encoding="utf-8"))
+    warnings.extend(status.get("warnings", []))
+    issues.extend(f"lore: {e}" for e in status.get("lore", {}).get("errors", []))
 else:
-    toml_paths = [Path(".codex/config.toml"), *Path(".codex/agents").glob("*.toml")]
-    for path in toml_paths:
-        try:
-            data = tomllib.loads(path.read_text(encoding="utf-8"))
-        except Exception as exc:
-            issues.append(f"invalid TOML in {path}: {exc}")
-            continue
-        if path.parent.name == "agents":
-            for key in ["name", "description", "developer_instructions"]:
-                if not data.get(key):
-                    issues.append(f"{path} missing required key: {key}")
-
-for rel in [
-    "launch-novel.sh",
-    "sync-state.sh",
-    "verify-system.sh",
-    "automation/codex-chapter-completed.sh",
-]:
-    if Path(rel).exists() and not os.access(rel, os.X_OK):
-        warnings.append(f"script is not executable: {rel}")
+    warnings.append("planning/series-status.json missing; run ./sync-state.sh")
 
 score = max(0, 100 - len(issues) * 12 - len(warnings) * 4)
-status = "healthy" if not issues and score >= 90 else "warning" if not issues else "critical"
-report = {
-    "timestamp": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
-    "health_score": score,
-    "status": status,
-    "issues": issues,
-    "warnings": warnings,
-}
-Path("planning/system-health.json").write_text(
-    json.dumps(report, indent=2) + "\n",
-    encoding="utf-8",
-)
-
+state = "healthy" if not issues and score >= 90 else "warning" if not issues else "critical"
+report = {"timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "health_score": score, "status": state, "issues": issues, "warnings": warnings}
+Path("planning/system-health.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 if not quiet:
-    print(f"System health: {status} ({score}/100)")
+    print(f"System health: {state} ({score}/100)")
     for item in issues:
         print(f"ERROR: {item}")
     for item in warnings:
         print(f"WARNING: {item}")
-    print("Report: planning/system-health.json")
-
 raise SystemExit(1 if issues else 0)
 PY

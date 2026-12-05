@@ -1,119 +1,90 @@
 #!/usr/bin/env python3
-"""Status dashboard for Claude Code Novel Writer v4."""
+"""Status dashboard for the serial workspace. Reads derived state; run ./sync-state.sh first for fresh data."""
 
 from __future__ import annotations
 
 import argparse
 import json
-import re
+import subprocess
+import sys
 import time
 from pathlib import Path
 
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except AttributeError:
+    pass
 
-CHAPTER_RE = re.compile(r"chapter-(\d+)\.md$")
+ICONS = {"idea": "?", "outlined": "o", "drafted": "d", "revised": "r", "scheduled": "s", "published": "P"}
 
 
-def load_json(path: Path) -> dict:
+def load(path: Path) -> dict:
     try:
         return json.loads(path.read_text(encoding="utf-8"))
     except (FileNotFoundError, json.JSONDecodeError):
         return {}
 
 
-def scan_chapters(root: Path) -> list[dict]:
-    rows = []
-    for path in (root / "manuscript" / "chapters").glob("chapter-*.md"):
-        match = CHAPTER_RE.search(path.name)
-        if not match:
-            continue
-        words = len(path.read_text(encoding="utf-8", errors="replace").split())
-        status = "complete" if words >= 3000 else "in_progress" if words >= 500 else "minimal"
-        rows.append(
-            {
-                "number": int(match.group(1)),
-                "path": path,
-                "words": words,
-                "status": status,
-            }
-        )
-    return sorted(rows, key=lambda row: row["number"])
-
-
-def render(root: Path) -> None:
-    progress = load_json(root / "planning" / "plot-progress.json")
-    health = load_json(root / "planning" / "system-health.json")
-    quality = load_json(root / "planning" / "quality-metrics.json")
-    chapters = scan_chapters(root)
-
-    total_words = sum(row["words"] for row in chapters)
-    target_words = int(progress.get("target_words") or 90000)
-    percent = (total_words / target_words * 100) if target_words else 0
-
+def render(root: Path, sync: bool) -> None:
+    if sync:
+        subprocess.run([sys.executable, str(root / "automation" / "series_state.py"), "--quiet"], cwd=root, check=False)
+    status = load(root / "planning" / "series-status.json")
+    health = load(root / "planning" / "system-health.json")
+    quality = load(root / "planning" / "quality-metrics.json").get("installments", {})
+    if not status:
+        print("No series state yet. Run ./sync-state.sh")
+        return
+    t = status["totals"]
     print("=" * 68)
-    print("CLAUDE CODE NOVEL WRITER v4")
+    print("SERIAL FICTION WRITER")
     print("=" * 68)
-    print(f"Title: {progress.get('novel_title', 'Untitled')}")
-    print(f"Words: {total_words:,} / {target_words:,} ({percent:.1f}%)")
-    print(f"Current chapter: {progress.get('current_chapter', 1)}")
-    print(f"Tracked status: {progress.get('chapter_status', 'unknown')}")
-    print(f"Last sync: {progress.get('last_sync_time', 'never')}")
+    print(f"Installments: {t['installments']}  published: {t['published']}  words drafted: {t['words_drafted']:,}  published: {t['words_published']:,}")
+    print(f"Lore: {status['lore']['entities']} entities / {status['lore']['facts']} facts" + (f"  ({len(status['lore']['errors'])} errors)" if status['lore']['errors'] else ""))
+    print(f"Open threads: {status['open_threads']}   Open questions: {status['open_questions']}   Inbox: {len(status['inbox_pending'])}")
     if health:
-        print(f"Workspace health: {health.get('status', 'unknown')} ({health.get('health_score', '?')}/100)")
-
+        print(f"Health: {health.get('status')} ({health.get('health_score')}/100)")
+    print(f"Next: {status['next_action']}")
     print()
-    print("CHAPTERS")
-    print("-" * 68)
-    if not chapters:
-        print("No chapter files yet.")
-    for row in chapters:
-        icon = {"complete": "✓", "in_progress": "~", "minimal": "·"}[row["status"]]
-        print(f"{icon} {row['number']:>3}  {row['words']:>6,} words  {row['status']:<11}  {row['path'].name}")
-
-    warnings = []
-    metrics = quality.get("chapters", {})
-    for key, data in metrics.items():
-        for warning in data.get("warnings", []):
-            warnings.append(f"{key}: {warning}")
-
-    continuity_flag = root / "planning" / "continuity-flag.txt"
-    planning_flag = root / "planning" / "planning-flag.txt"
-
+    rows = {row["id"]: row for row in status["installments"]}
+    listed = set()
+    for arc in status["arcs"]:
+        print(f"{arc['id']}  {arc['title']}  [{arc['status'] or '?'}]")
+        for ep in arc["installments"]:
+            row = rows[ep]
+            listed.add(ep)
+            extra = row.get("published_at") or row.get("scheduled_for") or ""
+            warn = " !" if quality.get(ep, {}).get("warnings") else ""
+            print(f"   {ICONS.get(row['status'], ' ')} {ep}  {row['status']:<10} {row['words']:>6,}w  {row['title']}  {extra}{warn}")
+    loose = [r for r in status["installments"] if r["id"] not in listed]
+    if loose:
+        print("(no arc)")
+        for row in loose:
+            print(f"   {ICONS.get(row['status'], ' ')} {row['id']}  {row['status']:<10} {row['words']:>6,}w  {row['title']}")
+    if status["warnings"]:
+        print()
+        print("WARNINGS")
+        for w in status["warnings"][:10]:
+            print(f"- {w}")
     print()
-    print("REMINDERS")
-    print("-" * 68)
-    reminders = []
-    if continuity_flag.exists():
-        reminders.append(continuity_flag.read_text(encoding="utf-8").strip())
-    if planning_flag.exists():
-        reminders.append(planning_flag.read_text(encoding="utf-8").strip())
-    reminders.extend(warnings[-5:])
-    if reminders:
-        for reminder in reminders:
-            print(f"- {reminder}")
-    else:
-        print("No current reminders.")
-
-    print()
-    print("Mechanical writing signals are diagnostics, not literary-quality scores.")
+    print("Legend: ? idea  o outlined  d drafted  r revised  s scheduled  P published (locked)")
     print("=" * 68)
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Claude Code Novel Writer v4 dashboard")
-    parser.add_argument("--path", default=".", help="Path to the novel project")
-    parser.add_argument("--monitor", "-m", action="store_true", help="Refresh continuously")
-    parser.add_argument("--interval", "-i", type=int, default=30, help="Refresh interval in seconds")
+    parser = argparse.ArgumentParser(description="Serial workspace dashboard")
+    parser.add_argument("--path", default=str(Path(__file__).resolve().parent.parent))
+    parser.add_argument("--no-sync", action="store_true", help="do not refresh derived state first")
+    parser.add_argument("--monitor", "-m", action="store_true")
+    parser.add_argument("--interval", "-i", type=int, default=30)
     args = parser.parse_args()
-
     root = Path(args.path)
     if not args.monitor:
-        render(root)
+        render(root, not args.no_sync)
         return
-
     try:
         while True:
             print("\033[2J\033[H", end="")
-            render(root)
+            render(root, not args.no_sync)
             time.sleep(max(1, args.interval))
     except KeyboardInterrupt:
         print("\nMonitoring stopped.")

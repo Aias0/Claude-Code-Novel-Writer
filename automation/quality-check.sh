@@ -1,104 +1,73 @@
 #!/usr/bin/env bash
+# Mechanical writing signals for one installment. These are diagnostics, not literary-quality scores.
 set -euo pipefail
-
+cd "$(dirname "$0")/.."
 if ! command -v python3 >/dev/null 2>&1; then
   echo "ERROR: python3 is required for quality signals." >&2
   exit 1
 fi
-
-target="${1:-}"
-
-python3 - "$target" <<'PY'
-from __future__ import annotations
-
-import json
-import re
-import sys
+python3 - "${1:-}" <<'PY'
+import json, re, sys
 from datetime import datetime, timezone
 from pathlib import Path
+sys.path.insert(0, "automation")
+import lorelib as L
 
-target_arg = sys.argv[1]
-chapters_dir = Path("manuscript/chapters")
-
-if target_arg:
-    path = Path(target_arg)
+arg = sys.argv[1]
+if arg:
+    path = Path(arg)
 else:
-    candidates = sorted(
-        chapters_dir.glob("chapter-*.md"),
-        key=lambda p: p.stat().st_mtime,
-        reverse=True,
-    )
-    if not candidates:
-        print("No chapter files found.")
+    files = sorted(Path("manuscript/installments").glob("ep-*.md"), key=lambda p: p.stat().st_mtime, reverse=True)
+    if not files:
+        print("No installment files found.")
         raise SystemExit(0)
-    path = candidates[0]
-
+    path = files[0]
 if not path.exists():
-    print(f"ERROR: chapter file not found: {path}", file=sys.stderr)
+    print(f"ERROR: installment not found: {path}", file=sys.stderr)
     raise SystemExit(1)
 
-text = path.read_text(encoding="utf-8", errors="replace")
-words = re.findall(r"\b[\w'’-]+\b", text)
-paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
-paragraph_word_counts = [
-    len(re.findall(r"\b[\w'’-]+\b", p)) for p in paragraphs
-]
-quoted = re.findall(r'["“](.+?)["”]', text, flags=re.DOTALL)
-dialogue_words = sum(len(re.findall(r"\b[\w'’-]+\b", q)) for q in quoted)
-
-word_count = len(words)
-paragraph_count = len(paragraphs)
-avg_paragraph = round(
-    sum(paragraph_word_counts) / paragraph_count, 1
-) if paragraph_count else 0
-max_paragraph = max(paragraph_word_counts, default=0)
-dialogue_share = round(dialogue_words / word_count, 3) if word_count else 0
+meta = L.read_installment_meta(path)
+text = meta["_body"]
+paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip() and p.strip() != "***"]
+counts = [L.word_count(p) for p in paragraphs]
+words = L.word_count(text)
+quoted = re.findall(r'["\u201c](.+?)["\u201d]', text, flags=re.DOTALL)
+dialogue = sum(L.word_count(q) for q in quoted)
+scenes = 1 + len(re.findall(r"^\s*\*\*\*\s*$", text, flags=re.M))
+avg = round(sum(counts) / len(counts), 1) if counts else 0
+longest = max(counts, default=0)
+share = round(dialogue / words, 3) if words else 0
 
 warnings = []
-if 0 < word_count < 1200:
-    warnings.append("Chapter is very short for a full draft; confirm that it is intentionally brief.")
-if word_count > 7000:
-    warnings.append("Chapter is unusually long; review whether a structural split would improve pacing.")
-if avg_paragraph > 120:
+if 0 < words < 1000:
+    warnings.append("Installment is very short; confirm that is intentional for this release.")
+if words > 10000:
+    warnings.append("Installment is unusually long for a serial release; consider splitting at a natural hook.")
+if avg > 120:
     warnings.append("Average paragraph length is high; inspect readability and scene rhythm.")
-if max_paragraph > 350:
-    warnings.append("At least one paragraph is very long; inspect it for accidental wall-of-text formatting.")
-
-chapter_match = re.search(r"chapter-(\d+)", path.name)
-chapter_key = f"chapter_{int(chapter_match.group(1))}" if chapter_match else path.stem
-timestamp = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+if longest > 350:
+    warnings.append("At least one paragraph is very long; check for accidental wall-of-text formatting.")
 
 metrics_path = Path("planning/quality-metrics.json")
 try:
     metrics = json.loads(metrics_path.read_text(encoding="utf-8")) if metrics_path.exists() else {}
 except json.JSONDecodeError:
     metrics = {}
-
-metrics.setdefault("chapters", {})
-metrics["chapters"][chapter_key] = {
-    "timestamp": timestamp,
-    "path": str(path),
-    "word_count": word_count,
-    "paragraph_count": paragraph_count,
-    "avg_paragraph_words": avg_paragraph,
-    "max_paragraph_words": max_paragraph,
-    "dialogue_share": dialogue_share,
-    "warnings": warnings,
+metrics.setdefault("installments", {})[path.stem] = {
+    "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    "path": path.as_posix(), "word_count": words, "scenes": scenes,
+    "paragraph_count": len(paragraphs), "avg_paragraph_words": avg,
+    "max_paragraph_words": longest, "dialogue_share": share, "warnings": warnings,
     "note": "Mechanical signals only. These values do not measure literary quality.",
 }
 metrics_path.parent.mkdir(parents=True, exist_ok=True)
 metrics_path.write_text(json.dumps(metrics, indent=2) + "\n", encoding="utf-8")
 
-print(f"Writing signals for {path}:")
-print(f"  words: {word_count}")
-print(f"  paragraphs: {paragraph_count}")
-print(f"  average paragraph words: {avg_paragraph}")
-print(f"  dialogue share: {dialogue_share:.1%}")
-if warnings:
-    print("  warnings:")
-    for warning in warnings:
-        print(f"    - {warning}")
-else:
-    print("  warnings: none")
+print(f"Writing signals for {path.as_posix()}:")
+print(f"  words: {words}   scenes: {scenes}   paragraphs: {len(paragraphs)}")
+print(f"  average paragraph words: {avg}   dialogue share: {share:.1%}")
+print("  warnings:" if warnings else "  warnings: none")
+for w in warnings:
+    print(f"    - {w}")
 print("These are mechanical signals, not a literary-quality score.")
 PY

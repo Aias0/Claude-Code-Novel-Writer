@@ -1,44 +1,30 @@
 #!/usr/bin/env bash
+# SessionStart hook: synchronise state and print a short series summary as context.
 set -euo pipefail
-
+cd "$(dirname "$0")/.."
 hook_input="$(cat || true)"
 session_id="$(python3 -c 'import json,sys; d=json.loads(sys.stdin.read() or "{}"); print(d.get("session_id","unknown"))' <<<"$hook_input" 2>/dev/null || echo unknown)"
 
-mkdir -p manuscript/chapters planning worldbuilding characters automation
-
+mkdir -p planning automation
 ./sync-state.sh --quiet
-automation/system-health-check.sh --quiet || true
+automation/system-health-check.sh --quiet >/dev/null 2>&1 || true
 
-current_words="$(python3 - <<'PY'
+python3 - "$session_id" <<'PY'
+import json, sys, tempfile
 from pathlib import Path
-print(sum(len(p.read_text(encoding="utf-8", errors="replace").split()) for p in Path("manuscript/chapters").glob("chapter-*.md")))
-PY
-)"
-
-printf '%s\n' "$current_words" > "/tmp/novel-writer-${session_id}-start-words"
-
-python3 <<'PY'
-import json
-from pathlib import Path
-
-progress_path = Path("planning/plot-progress.json")
-try:
-    progress = json.loads(progress_path.read_text(encoding="utf-8"))
-except Exception:
-    progress = {}
-
-print("Novel workspace state:")
-print(f"- title: {progress.get('novel_title', 'Untitled')}")
-print(f"- total manuscript words: {progress.get('total_words', 0)}")
-print(f"- current chapter: {progress.get('current_chapter', 1)}")
-print(f"- chapter status: {progress.get('chapter_status', 'not_started')}")
-
-continuity = Path("planning/continuity-flag.txt")
-planning = Path("planning/planning-flag.txt")
-if continuity.exists():
-    print(f"- reminder: {continuity.read_text(encoding='utf-8').strip()}")
-if planning.exists():
-    print(f"- reminder: {planning.read_text(encoding='utf-8').strip()}")
-
-print("Manuscript files are ground truth. Use the shared project skills for planning, drafting, revision, and continuity work.")
+status = json.loads(Path("planning/series-status.json").read_text(encoding="utf-8"))
+Path(tempfile.gettempdir(), f"serial-writer-{sys.argv[1]}-start-words").write_text(str(status["totals"]["words_drafted"]))
+t = status["totals"]
+print("Serial workspace state:")
+print(f"- installments: {t['installments']} ({t['published']} published); words drafted: {t['words_drafted']}")
+for arc in status["arcs"]:
+    print(f"- {arc['id']} {arc['title']} [{arc['status'] or '?'}]: {', '.join(arc['installments']) or 'no installments yet'}")
+print(f"- next action: {status['next_action']}")
+print(f"- lore: {status['lore']['entities']} entities, {status['lore']['facts']} facts" + (f", {len(status['lore']['errors'])} ERRORS (run lore_tool.py check)" if status['lore']['errors'] else ""))
+print(f"- open threads: {status['open_threads']}; open questions: {status['open_questions']}")
+if status["inbox_pending"]:
+    print(f"- inbox has {len(status['inbox_pending'])} unprocessed file(s): run /ingest")
+for w in status["warnings"][:5]:
+    print(f"- warning: {w}")
+print("Published installments are locked canon. Priority: published > drafted > outlined > notes.")
 PY
