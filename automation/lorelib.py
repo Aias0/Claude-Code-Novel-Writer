@@ -223,6 +223,8 @@ def parse_entity(root: Path, path: Path) -> Entity:
                 errors.append(f"{rel}:{lineno}: fact heading without provenance {{...}}")
             continue
         if block_level is not None:
+            if ID_ONLY_RE.match(line):
+                errors.append(f"{rel}:{lineno}: fact line inside block fact (it would be swallowed); add a heading before it")
             continue
         fact = LINE_FACT_RE.match(line)
         if fact:

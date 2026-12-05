@@ -108,6 +108,14 @@ class LoreToolTests(unittest.TestCase):
         code, out = run(self.root, "check")
         self.assertEqual(code, 0, out)
 
+    def test_fact_swallowed_by_block_is_error(self):
+        path = add_character(self.root, "kat-vale", "Katherine Vale", "Kat")
+        block = "\n### [kat-vale#002] Stat block {notes | x}\n\n| a | b |\n\n- [kat-vale#003] Lost fact. {notes | x}\n"
+        path.write_text(path.read_text(encoding="utf-8") + block, encoding="utf-8")
+        code, out = run(self.root, "check")
+        self.assertEqual(code, 1)
+        self.assertIn("inside block fact", out)
+
     def test_idea_status_only_in_ideas(self):
         add_character(self.root, "kat-vale", "Katherine Vale", "Kat", fact="Maybe she lies.")
         path = self.root / "lore" / "characters" / "kat-vale.md"
