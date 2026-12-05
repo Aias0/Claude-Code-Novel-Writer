@@ -18,9 +18,9 @@ Protagonist. Tremere thaumaturge flung from the World of Darkness onto Earth sho
 ## Names and titles
 
 - [evelyn-roth#005] Titles held in the World of Darkness: Court Ritualist (given by the Camarilla); Lady of Ars Obscura (by the patrons of Ars Obscura); The Prince's Witch (by the Anarchs, derogatory); The Regent's Pet (by resentful Tremere, derogatory). {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status | World of Darkness}
-- [evelyn-roth#006] Hermetic True Name: "Magus Scholae Evelyn Adele Roth bani Tremere, Ritualist of the Court, Lady of Ars Obscura, Collector of Secrets, Scholar of the Blood; In Caligne Abditus, Teloch Torzu Zir Ananael Om". The Enochian means roughly "From death arisen I am secret wisdom understood". Structure: see hermetic-true-names. {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status | World of Darkness | conflict: Q-005}
+- [evelyn-roth#006] Hermetic True Name: "Magus Scholae Evelyn Adele Roth bani Tremere, Ritualist of the Court, Lady of Ars Obscura, Collector of Secrets, Scholar of the Blood; In Caligne Abditus, Teloch Torzu Zir Ananael Om". The Enochian means roughly "From death arisen I am secret wisdom understood". "Collector of Secrets" and "Scholar of the Blood" were Hermetic honorifics she already held in the World of Darkness; the System echoed them as her titles. Structure: see hermetic-true-names. {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status; questions.md > Q-005 | World of Darkness}
 
-### [evelyn-roth#007] World of Darkness character sheet (V20 with V5 elements) {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status | World of Darkness | conflict: Q-002, Q-003}
+### [evelyn-roth#007] World of Darkness character sheet (V20 with V5 elements) {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status; questions.md > Q-002; questions.md > Q-003 | World of Darkness}
 
 | Trait | Rating |
 | --- | --- |
@@ -29,17 +29,17 @@ Protagonist. Tremere thaumaturge flung from the World of Darkness onto Earth sho
 | Mental | Perception 4, Intelligence 5, Wits 4 |
 | Talents | Alertness 2, Awareness 4, Expression (Lecture) 2, Intimidation 2, Leadership 2, Subterfuge 3 |
 | Skills | Crafts (Ritual Implements) 3, Drive 1, Etiquette (Camarilla) 3, Firearms 2, Investigation (Occult) 3, Melee (Knives) 1, Stealth 1, Technology 1 |
-| Knowledges | Academics (Research) 4, Computer 2, Finance 2, Linguistics (Latin, Enochian, German, Ancient Greek) 3, Medicine (Kindred) 2, Occult (Thaumaturgy, Hermeticism) 5, Politics (Camarilla) **{TBD: 2 or 3, see Q-002}**, Science (Mathematics) 4 |
+| Knowledges | Academics (Research) 4, Computer 2, Finance 2, Linguistics (Latin, Enochian, German, Ancient Greek) 3, Medicine (Kindred) 2, Occult (Thaumaturgy, Hermeticism) 5, Politics (Camarilla) 2, Science (Mathematics) 4 |
 | Disciplines | Thaumaturgy 5, Auspex 3, Dominate 3 |
 | Thaumaturgical Paths | Path of Blood 5, Thaumaturgical Countermagic 3, Movement of the Mind 3, Path of Warding 3, Path of Shadowcrafting 2 |
-| Rituals | Any relevant ritual of level 5 or below developed by Clan Tremere; Create Blood Draught (also listed as "Sanguine Draught", see Q-003); Illuminate Trail of Prey |
+| Rituals | Any relevant ritual of level 5 or below developed by Clan Tremere; Create Blood Draught; Illuminate Trail of Prey |
 | Merits | Eidetic Memory 2, Concentration 1, Lightning Calculator 1, Natural Leader 1 |
-| Flaws | Knowledge Hungry 1, Prey Exclusion (Illiterate/Uneducated) 1, Arcane Curse ({TBD: unspecified}) 1 |
+| Flaws | Knowledge Hungry 1, Prey Exclusion (Illiterate/Uneducated) 1 (a taste aversion, see evelyn-roth#050), Arcane Curse ({TBD: unspecified}) 1 |
 | Backgrounds | Mentor 4, Library 4, Herd 3, Retainers 3, Contacts 3, Resources 3, Status 2, Influence 1, Prestigious Sire 1 |
 | Background Flaws | Enemy 2, Special Responsibility 2, Prestation Debts 1, Dark Secret 1 (Demonology) |
 | Virtues / Morality | Humanity 7; Self-Control 4, Conscience 3, Courage {TBD: not listed} |
 
-### [evelyn-roth#008] Defiance of the Fall status at Level 1 {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status | Defiance of the Fall | conflict: Q-004}
+### [evelyn-roth#008] Defiance of the Fall status at Level 1, before she receives Chosen {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status; questions.md > Q-004 | Defiance of the Fall}
 
 | Field | Value |
 | --- | --- |
@@ -47,7 +47,7 @@ Protagonist. Tremere thaumaturge flung from the World of Darkness onto Earth sho
 | Class | none |
 | Race | [F] Vampire (Cainite) |
 | Alignment | [Earth] Human |
-| Titles | Deliberate Death, Scholar of the Blood, Collector of Secrets (Chosen not listed, see Q-004) |
+| Titles | Deliberate Death, Scholar of the Blood, Collector of Secrets (snapshot from before she receives Chosen; the stats below exclude its All Stats +5) |
 | Strength | 5 |
 | Dexterity | 7 |
 | Endurance | 5 |
@@ -76,7 +76,7 @@ Protagonist. Tremere thaumaturge flung from the World of Darkness onto Earth sho
 - [evelyn-roth#016] [Major flaw] Ambition beats caution: she wants to master every kind of magic, and a new ritual, entity or system pulls her further than is wise. She will take a risky bargain, test on herself, or deal with someone dangerous if the payoff is knowledge she can't get otherwise. She weighs the risk honestly, then talks herself past it. Her Demonology is the proof (see evelyn-roth#043). {notes | StoryNotes.md > Character Notes > Evelyn Roth > Strengths & Failure Modes > Flaws}
 - [evelyn-roth#017] [Moderate flaw] Self-justifying blind spots: she privately sorts some people (bigots, zealots, the corrupt, the willfully ignorant) into "net negatives" who don't get the same moral protections. She won't make their end cruel, but she won't make it merciful either. She says she respects autonomy and believes it in principle, yet uses Dominate whenever a situation seems to call for it and treats it as a tool, not a violation. She sees no contradiction, so she won't predict how others react when they find out; allies can be alienated and enemies can use it against her. {notes | StoryNotes.md > Character Notes > Evelyn Roth > Strengths & Failure Modes > Flaws; StoryNotes.md > Character Notes > Evelyn Roth > Personality/Demeanor}
 - [evelyn-roth#018] [Minor flaw] Short with people: explains in shorthand, assumes others know what she knows, and gets visibly impatient when they don't. Her focus reads as distance and she is bad at small talk. People who don't know her often take her as dismissive or arrogant, and they're only half wrong. She isn't warm by default, but she isn't cold either. {notes | StoryNotes.md > Character Notes > Evelyn Roth > Strengths & Failure Modes > Flaws; StoryNotes.md > Character Notes > Evelyn Roth > Personality/Demeanor}
-- [evelyn-roth#019] [Minor/comedic flaw] Bad at naming things: she defaults to boring, literal names (she called her blood-drink ritual "Create Blood Draught" rather than something like "The Elixir of Sanguine Vivacity"). Running gag: when she does name something with care, she typically steals the name from history or myth. {notes | StoryNotes.md > Character Notes > Evelyn Roth > Strengths & Failure Modes > Flaws | conflict: Q-003}
+- [evelyn-roth#019] [Minor/comedic flaw] Bad at naming things: she defaults to boring, literal names (she called her blood-drink ritual "Create Blood Draught" rather than something like "The Elixir of Sanguine Vivacity"). Running gag: when she does name something with care, she typically steals the name from history or myth. {notes | StoryNotes.md > Character Notes > Evelyn Roth > Strengths & Failure Modes > Flaws; questions.md > Q-003}
 
 ## History
 
@@ -122,6 +122,7 @@ Protagonist. Tremere thaumaturge flung from the World of Darkness onto Earth sho
 - [evelyn-roth#044] She was flung into the Defiance of the Fall universe after disrupting a ritual by mages who had kidnapped the childer of important Kindred; she had promised to resolve the kidnapping. She arrived a bit under a week before the System Integration. {outlined:ep-001 | StoryNotes.md > Concept; StoryNotes.md > Plot Outline > Chapter 1}
 - [evelyn-roth#045] Possessions on her when transported to the Tutorial: job clothes, component pouch, Adelheid's athame, Adelheid's pendant, a Smith & Wesson M&P9 with one standard magazine and one special magazine (thaumaturgically enhanced via Blazing Shaft), and an iPhone 12 Pro Max. {outlined:ep-001 | StoryNotes.md > Plot Outline}
 - [evelyn-roth#046] Has memorized her personal copy of Veneficorum Artum Sanguis (see veneficorum-artum-sanguis). {notes | StoryNotes.md > Plot Notes > General}
-- [evelyn-roth#047] Takes Eye of Insight as her free Tutorial skill, installed in the pathways of her left eye (see skills). {outlined:ep-001 | StoryNotes.md > Plot Outline > Chapter 1 | conflict: Q-001}
+- [evelyn-roth#047] After her first Tutorial mission, takes Eye of Insight as her free Tutorial skill, installed in the pathways of her left eye (see skills). {outlined:ep-002 | StoryNotes.md > Plot Outline > Chapter 1; questions.md > Q-001}
 - [evelyn-roth#048] Chooses the Sanguine Magus class at level 25 from five offered options (see sanguine-magus; the other options are in lore/ideas.md). {notes | StoryNotes.md > Plot Ideas}
 - [evelyn-roth#049] Is a good deal stronger than her System status suggests. Unlike Zac Atwood's strength (from titles), hers comes from her Disciplines and vampiric nature, and the gap shrinks as she grows via the System, because Disciplines don't scale directly with System attributes the way System skills do. {notes | StoryNotes.md > Plot Notes > General}
+- [evelyn-roth#050] Her Prey Exclusion (Illiterate/Uneducated) is not like the Ventrue clan flaw: it is mostly a taste preference. She can drink blood from illiterate or uneducated people and it sustains her, but it tastes terrible (like hardtack), so she won't drink it unless she has to. Being forced to drink it for extended periods hurts her mentally. {notes | questions.md > Q-010}

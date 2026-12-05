@@ -16,7 +16,7 @@ Markers: see notation-legend.
 
 ## Tutorial titles
 
-- [titles#004] Chosen (-C-): "Chosen for the Tutorial." All Stats +5. Evelyn receives it when her guide explains titles. {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Titles; StoryNotes.md > Plot Outline > Chapter 1 | conflict: Q-004}
+- [titles#004] Chosen (-C-): "Chosen for the Tutorial." All Stats +5. Evelyn receives it when her guide explains titles. {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Titles; StoryNotes.md > Plot Outline > Chapter 1; questions.md > Q-004}
 - [titles#005] Tutorial Participant (-SC-): description {TBD}; no bonus at first. Given to every survivor of the first Tutorial mission. It upgrades as the participant completes missions with good grades. {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Titles; StoryNotes.md > Setting Notes > Defiance of the Fall > Tutorial > Rewards after the first mission}
 - [titles#006] Tutorial Participant upgrade chain (subject to change): Tutorial Participant → Tutorial Rookie ("Braved the Tutorial") → Tutorial Novice ({TBD}) → Tutorial Trainee ({TBD}) → Apex Trainee ("Highest performing Tutorial taker for their race", -C-). All upgrades give variable bonuses. {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Titles; StoryNotes.md > Setting Notes > Defiance of the Fall > Tutorial > Rewards after the first mission}
 

@@ -49,9 +49,10 @@ Source: StoryNotes.md > Plot Ideas (faction thesis), classified here as authoria
 
 ## Arc roadmap
 
-Provisional split (see Q-009).
+Three arcs, set by the author (Q-009). How the post-Tutorial Direction beats divide between arc-02 and arc-03 is open (Q-011).
 
 | Arc | File | Status | Summary |
 | --- | --- | --- | --- |
 | arc-01 | series/arcs/arc-01-the-tutorial.md | planned | Arrival on the alternate Earth, the Integration, and the 30-day Tutorial |
-| arc-02 | series/arcs/arc-02-enoch.md | planned | Post-Tutorial Underworld: founding and building Enoch, the Chicago trip, the NWG Auction |
+| arc-02 | series/arcs/arc-02-preparation.md | planned | Preparation (scope {TBD}, see Q-011) |
+| arc-03 | series/arcs/arc-03-enoch.md | planned | Enoch: founding and building it, the Chicago trip, the NWG Auction (scope provisional, see Q-011) |

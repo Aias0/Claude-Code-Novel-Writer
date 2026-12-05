@@ -1,12 +1,12 @@
 ---
-id: arc-02
+id: arc-03
 title: "Enoch (working title)"
 status: planned
 ---
 
-# Arc 02: Enoch (working title)
+# Arc 03: Enoch (working title)
 
-Source: StoryNotes.md > Plot Notes > Direction (order as given).
+Source: StoryNotes.md > Plot Notes > Direction (order as given). Which of these beats belong to arc-02 "Preparation" is open (Q-011).
 
 ## Arc question
 

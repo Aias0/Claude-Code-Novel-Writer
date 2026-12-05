@@ -6,9 +6,9 @@ Format: `.agents/reference/lore-format.md` > Ledgers.
 ## T-001 Eidetic memory must be set up before it is relied on
 - status: open
 - kind: craft
-- setup: evelyn-roth#014; first use in ep-001 s06 (memorizing her pathways)
+- setup: evelyn-roth#014; first use in ep-002 s02 (memorizing her pathways; moved from ep-001 by Q-001)
 - promise: Readers see the memory and its limits (needs intent, calm, focus) naturally, without overt exposition, before it solves a problem, so a perfect recall never breaks suspension of disbelief.
-- payoff: planned ep-001/ep-002 (pathway comparison), then ongoing
+- payoff: planned ep-002 (pathway comparison), then ongoing
 - notes: Source: StoryNotes.md > Plot Outline (author's reminder).
 
 ## T-002 What Adelheid's pendant really is
@@ -42,7 +42,7 @@ Format: `.agents/reference/lore-format.md` > Ledgers.
 - kind: promise
 - setup: evelyn-roth#042
 - promise: Her Noddist interest becomes Enoch, "the first city reborn".
-- payoff: planned arc-02 (founding of Enoch)
+- payoff: planned arc-03 (founding of Enoch)
 
 ## T-007 Cut off from home
 - status: open
@@ -61,7 +61,7 @@ Format: `.agents/reference/lore-format.md` > Ledgers.
 ## T-009 Understanding skill fractals
 - status: open
 - kind: promise
-- setup: evelyn-roth#012; ep-002 s01 (one fractal is not enough to decode)
+- setup: evelyn-roth#012; ep-002 s03 (one fractal is not enough to decode)
 - promise: Her proof-like approach to magic will crack the System's fractals (see titles#012–#015: Runebinder, Fractalbinder).
 - payoff: {TBD}
 
@@ -80,5 +80,5 @@ Format: `.agents/reference/lore-format.md` > Ledgers.
 ## T-012 Evelyn's Talisman staff
 - status: open
 - kind: promise
-- setup: evelyns-staff (planned design); arc-02 beat 4
-- payoff: planned arc-02 or later
+- setup: evelyns-staff (planned design); arc-03 beat 4
+- payoff: planned arc-03 or later

@@ -418,3 +418,20 @@ Generated lines: 342
 ## Run 2026-12-05: StoryNotes.md (re-ingest idempotency check)
 
 - SKIPPED inbox/StoryNotes.md already ingested (sha256 297a0fa13823); moved to inbox/processed/ (identical content, replaced in place); no lore changes
+
+## Run 2026-12-05: author answers to Q-001..Q-010
+
+- RESOLVED-BY-USER Q-001 -> version A (free skill after the first mission); facts changed: tutorial#008 (flag removed), evelyn-roth#047 (outlined:ep-001 -> outlined:ep-002), timeline#010 (now Day 1 evening only); outlines: ep-001 s06 moved to ep-002 s02, new ep-002 s01 first mission {TBD}; ep-001 closing hook and ep-002 opening hook now {TBD}; ledgers: T-001, T-009, hooks, reveals updated
+- ADDED timeline#012 -> lore/timeline.md (outlined:ep-002; src: questions.md > Q-001) skill choice after the first mission
+- RESOLVED-BY-USER Q-002 -> Politics (Camarilla) 2; facts changed: evelyn-roth#007 (discarded: Politics (Camarilla) 3)
+- RESOLVED-BY-USER Q-003 -> Create Blood Draught; facts changed: evelyn-roth#007, evelyn-roth#019, create-blood-draught#001; alias "Sanguine Draught" removed (discarded: "Sanguine Draught" from her ritual list)
+- RESOLVED-BY-USER Q-004 -> the Level 1 block predates Chosen; facts changed: evelyn-roth#008 (heading and titles row annotated), titles#004
+- RESOLVED-BY-USER Q-005 -> Hermetic honorifics first; facts changed: evelyn-roth#006
+- RESOLVED-BY-USER Q-006 -> book lost in the WoD haven; Chicago trip goes to the New Earth haven; facts changed: veneficorum-artum-sanguis#002, new-earth-chicago#002, thaumaturgical-rituals#003
+- RESOLVED-BY-USER Q-007 -> species Molekin, "Molemen" slang; entity world.molemen renamed Molekin (slug and fact IDs kept stable; aliases Molemen, Moleman); facts changed: molemen#001, underworld#004, new-earth#002
+- RESOLVED-BY-USER Q-008 -> intentional; facts changed: aurelith#001
+- RESOLVED-BY-USER Q-009 -> three arcs; series/arcs/arc-02-enoch.md renamed arc-03-enoch.md (id arc-03); new series/arcs/arc-02-preparation.md; series.md roadmap and threads T-006, T-012 updated; follow-up queued as Q-011
+- RESOLVED-BY-USER Q-010 -> no conflict, with the author's explanation; facts changed: blood-tax#001 (flag removed), evelyn-roth#007 (flaw annotated)
+- ADDED evelyn-roth#050 -> lore/characters/evelyn-roth.md (notes; src: questions.md > Q-010) Prey Exclusion is a taste aversion
+- ADDED blood-tax#004 -> lore/systems/blood-tax.md (notes; src: questions.md > Q-010) why the Blood Tax doesn't conflict with it
+- QUEUED Q-011 (decision) which Direction beats belong to arc-02 Preparation

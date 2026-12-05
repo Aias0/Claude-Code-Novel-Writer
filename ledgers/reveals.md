@@ -17,15 +17,16 @@ Format: `.agents/reference/lore-format.md` > Ledgers.
 
 ### Reader learns
 - Evelyn was flung across universes by disrupting a mages' ritual; she is alone on an Earth that seems to have no supernatural beings.
-- The System, the Integration, the Tutorial, cultivation, titles and skills (basics only).
+- The System, the Integration, the Tutorial, cultivation and titles (basics only).
 
 ### Character knowledge changes
-- evelyn-roth: learns the System exists, that she is a cultivator in the Tutorial, that the sun doesn't burn her there, the status screen, titles, cultivation and skills.
+- evelyn-roth: learns the System exists, that she is a cultivator in the Tutorial, that the sun doesn't burn her there, the status screen, titles and cultivation.
 - tutorial-guide: learns Evelyn is a vampire "of the kind that doesn't like the sun".
 
 ## ep-002 (outlined, partial)
 
 ### Reader learns
+- Skills: discrete abilities granted by fractals; one is free after the first mission (moved from ep-001, Q-001).
 - Skill fractals are wholly unlike WoD magic.
 
 ### Character knowledge changes
