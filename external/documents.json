@@ -1,0 +1,45 @@
+{
+  "_help": "Google documents linked to the project. Format: .agents/reference/external-documents.md. access: none | read | read-write. auto_update: push story changes automatically (needs read-write). Claude asks before editing this file.",
+  "documents": [
+    {
+      "id": "lyn-status",
+      "title": "DotF+VtM: Character Sheet",
+      "kind": "sheet",
+      "file_id": "1Lzz9-nhFjtb3g7UlQNsHELbSIft9d5ONDcZNDhvwpsw",
+      "url": "https://docs.google.com/spreadsheets/d/1Lzz9-nhFjtb3g7UlQNsHELbSIft9d5ONDcZNDhvwpsw/edit",
+      "purpose": "Evelyn Roth's live System status. The Status tab is her state as of the installment being worked on; its formulas compute every stat from the entries below.",
+      "character": "character.evelyn-roth",
+      "access": "read-write",
+      "auto_update": true,
+      "csv_tab": "Status",
+      "snapshots": "manuscript/status",
+      "write_ranges": ["Status!B2:B12", "Status!B23"],
+      "fields": {
+        "Level": {"cell": "Status!B2"},
+        "Class": {"cell": "Status!B3"},
+        "Race": {"cell": "Status!B4"},
+        "Alignment": {"cell": "Status!B5"},
+        "Titles": {"cell": "Status!B6", "list": ", "},
+        "Limited Titles": {"cell": "Status!B7", "list": ", "},
+        "Dao": {"cell": "Status!B8", "list": ", "},
+        "Cultivation Manual": {"cell": "Status!B9"},
+        "Body Tempering": {"cell": "Status!B10"},
+        "Soul Strengthening": {"cell": "Status!B11"},
+        "Heart Cultivation": {"cell": "Status!B12"},
+        "Nexus Coins": {"cell": "Status!B23"}
+      }
+    },
+    {
+      "id": "story-notes",
+      "title": "VtM + Defiance of the Fall",
+      "kind": "doc",
+      "file_id": "1qjHgKajIi-rWUNBGNvOjW4BGA-QAuBo08T8ussgdGMo",
+      "url": "https://docs.google.com/document/d/1qjHgKajIi-rWUNBGNvOjW4BGA-QAuBo08T8ussgdGMo/edit",
+      "purpose": "The author's master story notes. Pulled as Markdown and diff-ingested (tracked document).",
+      "access": "read",
+      "auto_update": false,
+      "edit_mode": "suggest",
+      "ingest_as": "VtM + Defiance of the Fall.md"
+    }
+  ]
+}
