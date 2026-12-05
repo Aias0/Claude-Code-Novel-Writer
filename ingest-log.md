@@ -414,3 +414,7 @@ Generated lines: 342
 ### Summary
 
 92 entities (12 characters, 15 items, 23 systems, 14 factions, 19 locations, 6 world, plus timeline, ideas, references) · 342 facts (328 canon-track facts, 7 ideas, 7 references) · 13 MERGED/SKIPPED-duplicate · 13 AUTO-RESOLVED · 10 QUEUED · 12 threads · 5 secrets · 2 outlines · 2 arcs
+
+## Run 2026-12-05: StoryNotes.md (re-ingest idempotency check)
+
+- SKIPPED inbox/StoryNotes.md already ingested (sha256 297a0fa13823); moved to inbox/processed/ (identical content, replaced in place); no lore changes
