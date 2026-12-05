@@ -13,7 +13,8 @@
       "auto_update": true,
       "csv_tab": "Status",
       "snapshots": "manuscript/status",
-      "write_ranges": ["Status!B2:B12", "Status!B23"],
+      "write_ranges": ["Status!B2:B12", "Status!B23", "Status!C14:C19"],
+      "agent_note": "Never write stats or formulas: add entries to the fields and let the sheet compute. Before adding limited titles or point-buy points, check the limits: Free Points (Status!B22) must not go below 0, and Limited Titles must not exceed the slots in 'Bonus Breakdown'!I16 (shown in the Status!A7 label as [used/slots]). plan-push enforces both and pushes limited fields only after the other fields have settled.",
       "fields": {
         "Level": {"cell": "Status!B2"},
         "Class": {"cell": "Status!B3"},
@@ -26,8 +27,31 @@
         "Body Tempering": {"cell": "Status!B10"},
         "Soul Strengthening": {"cell": "Status!B11"},
         "Heart Cultivation": {"cell": "Status!B12"},
-        "Nexus Coins": {"cell": "Status!B23"}
-      }
+        "Nexus Coins": {"cell": "Status!B23"},
+        "Point Buy: Strength": {"cell": "Status!C14"},
+        "Point Buy: Dexterity": {"cell": "Status!C15"},
+        "Point Buy: Endurance": {"cell": "Status!C16"},
+        "Point Buy: Vitality": {"cell": "Status!C17"},
+        "Point Buy: Intelligence": {"cell": "Status!C18"},
+        "Point Buy: Wisdom": {"cell": "Status!C19"}
+      },
+      "limits": [
+        {
+          "name": "Free Points",
+          "kind": "budget",
+          "read_from": "Status!B22",
+          "min": 0,
+          "fields": ["Point Buy: Strength", "Point Buy: Dexterity", "Point Buy: Endurance", "Point Buy: Vitality", "Point Buy: Intelligence", "Point Buy: Wisdom"]
+        },
+        {
+          "name": "Limited title slots",
+          "kind": "capacity",
+          "read_from": "Status!A7",
+          "regex": "\\[\\d+/(\\d+)\\]",
+          "authoritative": "'Bonus Breakdown'!I16",
+          "field": "Limited Titles"
+        }
+      ]
     },
     {
       "id": "story-notes",

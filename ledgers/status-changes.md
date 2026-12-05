@@ -5,7 +5,7 @@ Format: `.agents/reference/external-documents.md` > Status changes. The sheet co
 stat numbers are never written.
 
 ```
-- SC-NNN | <where: ep-NNN sNN, or - > | <document id> | <field> | <add|remove|replace|set> <value> | <state>
+- SC-NNN | <where: ep-NNN sNN, or - > | <document id> | <field> | <add|remove|replace|set|increase> <value> | <state>
 ```
 
 States: `pending` (not on the sheet yet), `applied YYYY-MM-DD`, `already-present YYYY-MM-DD`,
