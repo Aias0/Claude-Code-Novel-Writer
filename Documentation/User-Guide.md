@@ -52,6 +52,10 @@ that list. Details: `.agents/reference/external-documents.md`.
 - **Lyn's status sheet (read-write, auto-update):** when an installment gives her a title, class, level and so on,
   it is recorded in `ledgers/status-changes.md` and added to the right cell; the sheet's formulas update her stats.
   Stats and formulas are never written. If you edit the sheet yourself, your edit wins and the lore follows it.
+- **Other characters' status:** opt-in per character. A `## Status inputs` table in their lore file (level, race,
+  class, titles, Dao, base stats, a build for spending free points, who has read their status) produces a compact
+  `## Status` section, calculated with the same formulas as your sheet. The bonus tables are read from your sheet,
+  so add new titles, classes or Dao there. `.agents/reference/character-status.md` has the details.
 - **Snapshots:** plain copies of the Status tab at the start and end of every installment, in `manuscript/status/`.
 - Doc edits, if you ever allow them, arrive as suggestions you accept or reject.
 

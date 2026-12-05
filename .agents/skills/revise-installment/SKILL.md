@@ -18,6 +18,6 @@ Use the installment ID and revision goal supplied with the invocation.
 7. Update `drafted:ep-NNN` lore facts and ledger entries that the revision changed (a superseded fact gets `superseded_by`; nothing is deleted).
    For System status changes: mark a removed gain `cancelled` if still `pending`; if it was already applied, add a
    new `remove`/`set` line instead (applied lines are history). Push (`sync-docs` push) and refresh the end snapshot
-   (`external_docs.py snapshot <id> <csv> ep-NNN end`).
+   (`external_docs.py snapshot <id> <csv> ep-NNN end`). For `char:<slug>` lines, run `status_calc.py apply` instead of a push.
 8. Run `automation/quality-check.sh <path>` and `./sync-state.sh`. Recheck affected continuity.
 9. Report the story effects of the revision and any downstream unpublished installments or outlines that need adjustment.

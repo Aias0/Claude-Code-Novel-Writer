@@ -23,5 +23,8 @@ Use any installment ID (`ep-NNN` or a number) or constraints supplied with the i
      `ledgers/status-changes.md` as `pending` lines citing `ep-NNN sNN` (`.agents/reference/external-documents.md`);
      spending free points is `increase N` on a Point Buy field, and must fit the sheet's limits.
      Then push them (`sync-docs` push) and take the end snapshot (`... ep-NNN end`).
+   - Other characters with a `## Status inputs` table: record their status changes the same way with the document
+     `char:<slug>`, then run `python3 automation/status_calc.py apply` (`.agents/reference/character-status.md`).
+     A character who gains a status that matters for the first time gets an inputs table (character-developer rules).
 8. Run `automation/quality-check.sh manuscript/installments/ep-NNN.md` and `./sync-state.sh` (the SubagentStop hook may already have done this; verify).
 9. Report the file, word count, scenes, story-state changes, status changes pushed (SC IDs), ledger updates, outline deviations, and suggested continuity checks.

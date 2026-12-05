@@ -399,6 +399,10 @@ def validate(root: Path) -> list[str]:
         ids.add(c.id)
         if not STATE_RE.match(c.state):
             errors.append(f"{where}: {c.id} has invalid state '{c.state}'")
+        if c.doc.startswith("char:"):
+            import status_calc  # character status inputs in lore/characters (status_calc imports this module)
+            errors.extend(f"{where}: {e}" for e in status_calc.ledger_errors(root, c))
+            continue
         doc = by_id.get(c.doc)
         if not doc:
             errors.append(f"{where}: {c.id} names unknown document '{c.doc}'")

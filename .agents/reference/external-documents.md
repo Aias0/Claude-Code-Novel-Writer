@@ -26,6 +26,7 @@ Authored by the user. Claude edits it only on the user's request, and the canon 
 | `limits` (sheet) | caps the sheet computes, checked before every push (see Limits) |
 | `agent_note` | instructions every agent touching the document must follow |
 | `character` (sheet) | the lore entity whose status the sheet tracks |
+| `catalog` (sheet) | bonus tabs, settings cells and parity cells read by `status_calc.py` for other characters' status (`.agents/reference/character-status.md`) |
 
 ## What the guard enforces
 
@@ -104,6 +105,8 @@ refreshed after revisions and is locked once the installment is published.
 2. For each sheet with access other than `none`: `download_file_content` as CSV, then
    `external_docs.py sheet-read <id> "<saved path>" --save`. Reconcile every AUTHOR EDIT with the lore (the sheet wins).
    Fill in the `where` of new `from-sheet` lines if the author says which installment they belong to.
+3. For each sheet with a `catalog` key: export it as `.xlsx` (Drive `download_file_content`, `exportMimeType`
+   `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`) and run `status_calc.py catalog <id> "<path>"`.
 
 ### Push (sheets with `auto_update: true`)
 

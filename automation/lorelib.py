@@ -313,3 +313,18 @@ def section_paths(lines: list[str]) -> list[str]:
         out.append(" > ".join(title for _, title in stack if title))
     return out
 
+
+
+STATUS_MARKER = "<!-- status_calc.py:"
+
+
+def generated_status(text: str) -> str | None:
+    """The generated '## Status' section of a character file (written by status_calc.py), or None."""
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        if line.rstrip() == "## Status":
+            end = next((j for j in range(i + 1, len(lines)) if lines[j].startswith(("## ", "# "))), len(lines))
+            block = lines[i:end]
+            if any(l.startswith(STATUS_MARKER) for l in block):
+                return "\n".join(l.rstrip() for l in block).strip()
+    return None

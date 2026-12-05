@@ -1,0 +1,580 @@
+{
+  "doc": "lyn-status",
+  "saved_at": "2026-12-05T21:37:01Z",
+  "source_sha256": "8e6deba30529c834e01cd96f2108364ae7ce7b73958d0c00c3fa9369e16cc173",
+  "tabs": {
+    "Titles": [
+      [
+        "Title",
+        "Description",
+        "Limited",
+        "Bonus"
+      ],
+      [
+        "Deliberate Death",
+        "Willingly undergo transformation into an undead race with full understanding of its cost.",
+        "",
+        "Wisdom +5, Vitality +5"
+      ],
+      [
+        "Scholar of the Blood",
+        "You have mastered a Path of the Blood.",
+        "",
+        "Intelligence +10, Wisdom +5, +10% Growth Rate of [Blood] skills, +5% Growth Rate of [Arcane] skills"
+      ],
+      [
+        "Collector of Secrets",
+        "Obtain 10,000 secrets.",
+        "",
+        "Intelligence +5, Luck +5"
+      ],
+      [
+        "Chosen",
+        "Chosen for the Tutorial.",
+        "",
+        "All Stats +5"
+      ],
+      [
+        "Adventurer",
+        "Reach level 10.",
+        "",
+        "Strength +1, Endurance +1, Intelligence +1"
+      ],
+      [
+        "Giantsbane",
+        "Solo kill enemy 5 levels or more above you.",
+        "",
+        "All Stats +1"
+      ],
+      [
+        "Disciple of David",
+        "Solo kill enemy 10 levels or more above you.",
+        "",
+        "All Stats +2"
+      ],
+      [
+        "Overpowered",
+        "Solo kill enemy 25 levels or more above you.",
+        "",
+        "All Stats +3"
+      ],
+      [
+        "Slayer of Leviathans",
+        "Solo kill enemy 50 levels or more above you.",
+        "",
+        "All Stats +5, All Stats +10%"
+      ],
+      [
+        "Full of Class",
+        "Reach level 25 and attain a Class.",
+        "",
+        "All Stats +1"
+      ],
+      [
+        "Apex Hunter",
+        "Solo kill enemy one whole tier above you.",
+        "",
+        "Effect of Attributes +10%"
+      ],
+      [
+        "Rarified Being",
+        "Attain a Class graded as Rare.",
+        "",
+        "All Stats +1"
+      ],
+      [
+        "Invasion Breaker",
+        "Stop an Incursion.",
+        "",
+        "All Stats +5"
+      ],
+      [
+        "Omnidextrous",
+        "Attain over a hundred points in all attributes during F-Grade.",
+        "",
+        "Effect of Attributes +5%"
+      ],
+      [
+        "Achievement Hunter",
+        "Gain 25 Titles while in F-Grade.",
+        "",
+        "Effect of Attributes +5%"
+      ],
+      [
+        "Butcher",
+        "Kill 100,000 beings in solo battle.",
+        "",
+        "Strength +3, Dexterity +3, Intelligence +3"
+      ],
+      [
+        "Progeny of Dao",
+        "Second in world to attain enlightenment and create a Dao seed.",
+        "",
+        "All Stats +10, All Stats +10%"
+      ],
+      [
+        "Child of Dao",
+        "Third in world to attain enlightenment and create a Dao seed.",
+        "",
+        "All Stats +5, All Stats +5%"
+      ],
+      [
+        "Heir of Dao",
+        "First in world to attain enlightenment and create a Dao seed.",
+        "",
+        "All Stats +15, All Stats +15%"
+      ],
+      [
+        "Chosen of Dao",
+        "Attain enlightenment and create a Dao seed.",
+        "",
+        "All Stats +5"
+      ],
+      [
+        "Scion of Dao",
+        "Attain five different Dao Seeds while still at F-Grade.",
+        "",
+        "All Stats +5"
+      ],
+      [
+        "Genesis Primogenitor",
+        "First among your race to reproduce.",
+        "",
+        "Vitality +5, All Stats +1"
+      ],
+      [
+        "Progenitor Noblesse",
+        "First to become a Lord in your world.",
+        "",
+        "All Stats +10"
+      ],
+      [
+        "Crafting Savant",
+        "Craft a graded tool without having a crafting class.",
+        "",
+        "All Stats + 10, Effect of Attributes +5%"
+      ],
+      [
+        "Runebinder",
+        "Manually evolve a skill while in E-grade.",
+        "",
+        "Base Attributes +50"
+      ],
+      [
+        "Runebreaker",
+        "Evolved skills degraded to a lower tier.",
+        "",
+        "Base Attributes +25"
+      ],
+      [
+        "Runemaster",
+        "Evolved skill elevated to a higher tier.",
+        "",
+        "Base Attributes +75"
+      ],
+      [
+        "Rune Progenitor",
+        "First in your world to manually evolve a skill.",
+        "",
+        "Base Attributes +50, All stats +5%"
+      ],
+      [
+        "Fractalbinder",
+        "Manually create a new skill fractal.",
+        "",
+        "Base Attributes +100, All stats +5%"
+      ],
+      [
+        "Fractal Progenitor",
+        "First in your world to manually create a new skill fractal.",
+        "",
+        "Base Attributes +100, All stats +10%"
+      ]
+    ],
+    "Classes": [
+      [
+        "Class",
+        "Bonus",
+        "Level"
+      ],
+      [
+        "Sanguine Magus",
+        "Intelligence +10, Intelligence +10%, Vitality +5, Vitality +5%",
+        "+3 Intelligence, +1 Vitality, +1 Wisdom, +1 Free Point"
+      ]
+    ],
+    "Races": [
+      [
+        "Race",
+        "Grade",
+        "Attribute Cap",
+        "Lifespan",
+        "Bonus"
+      ],
+      [
+        "Vampire(Cainite)",
+        "F",
+        "200",
+        "Indefinite",
+        "+10% Efficacy of [Blood] skills"
+      ],
+      [
+        "",
+        "E",
+        "2650",
+        "Indefinite",
+        "+20% Efficacy of[Blood] skills"
+      ],
+      [
+        "Human",
+        "F",
+        "175",
+        "75-100",
+        ""
+      ],
+      [
+        "",
+        "E",
+        "2500",
+        "300-500",
+        ""
+      ]
+    ],
+    "Dao": [
+      [
+        "Dao",
+        "Stage",
+        "Proficiency",
+        "Bonus"
+      ],
+      [
+        "Inscription",
+        "Seed",
+        "Early",
+        "Intelligence +10, Dexterity +5"
+      ],
+      [
+        "",
+        "",
+        "Middle",
+        "Intelligence +25, Dexterity +5"
+      ],
+      [
+        "",
+        "",
+        "Late",
+        "Intelligence +40, Dexterity +10, Wisdom +5, Endurance +5"
+      ],
+      [
+        "",
+        "",
+        "Peak",
+        "Intelligence +90, Dexterity +20, Wisdom +5, Endurance +5"
+      ],
+      [
+        "Dissemination",
+        "Seed",
+        "Early",
+        "Vitality +10, Wisdom +5"
+      ],
+      [
+        "",
+        "",
+        "Middle",
+        "Vitality +25, Wisdom +5"
+      ],
+      [
+        "",
+        "",
+        "Late",
+        "Vitality +40, Wisdom +10, Intelligence +5, Endurance +5"
+      ],
+      [
+        "",
+        "",
+        "Peak",
+        "Vitality +85, Wisdom +20, Intelligence +10, Endurance +5"
+      ],
+      [
+        "Resonance",
+        "Seed",
+        "Early",
+        "Wisdom +10, Vitality +5"
+      ],
+      [
+        "",
+        "",
+        "Middle",
+        "Wisdom +25, Vitality +5"
+      ],
+      [
+        "",
+        "",
+        "Late",
+        "Wisdom +40, Vitality +10, Intelligence +10"
+      ],
+      [
+        "",
+        "",
+        "Peak",
+        "Wisdom +85, Vitality +20, Intelligence +15"
+      ],
+      [
+        "Shadows",
+        "Seed",
+        "Early",
+        "Dexterity +10, Wisdom +5"
+      ],
+      [
+        "",
+        "",
+        "Middle",
+        "Dexterity +25, Wisdom +5"
+      ],
+      [
+        "",
+        "",
+        "Late",
+        "Dexterity +40, Wisdom +10, Intelligence +5, Luck +5"
+      ],
+      [
+        "",
+        "",
+        "Peak",
+        "Dexterity +85, Wisdom +20, Intelligence +10, Luck +5"
+      ],
+      [
+        "Memory",
+        "Seed",
+        "Early",
+        "Intelligence +10, Wisdom +5"
+      ],
+      [
+        "",
+        "",
+        "Middle",
+        "Intelligence +25, Wisdom +5"
+      ],
+      [
+        "",
+        "",
+        "Late",
+        "Intelligence +40, Wisdom +15, Vitality +5"
+      ],
+      [
+        "",
+        "",
+        "Peak",
+        "Intelligence +80, Wisdom +30, Vitality +10"
+      ],
+      [
+        "Structure",
+        "Seed",
+        "Early",
+        "Endurance +10, Intelligence +5"
+      ],
+      [
+        "",
+        "",
+        "Middle",
+        "Endurance +25, Intelligence +5"
+      ],
+      [
+        "",
+        "",
+        "Late",
+        "Endurance +40, Intelligence +10, Wisdom +10"
+      ],
+      [
+        "",
+        "",
+        "Peak",
+        "Endurance +85, Intelligence +20, Wisdom +15"
+      ],
+      [
+        "Insight",
+        "Seed",
+        "Early",
+        "Wisdom +10, Intelligence +5"
+      ],
+      [
+        "",
+        "",
+        "Middle",
+        "Wisdom +25, Intelligence +5"
+      ],
+      [
+        "",
+        "",
+        "Late",
+        "Wisdom +40, Intelligence +10, Dexterity +5, Luck +5"
+      ],
+      [
+        "",
+        "",
+        "Peak",
+        "Wisdom +85, Intelligence +20, Dexterity +10, Luck +5"
+      ],
+      [
+        "Hunger",
+        "Seed",
+        "Early",
+        "Strength +10, Vitality +5"
+      ],
+      [
+        "",
+        "",
+        "Middle",
+        "Strength +25, Vitality +5"
+      ],
+      [
+        "",
+        "",
+        "Late",
+        "Strength +35, Vitality +15, Dexterity +10"
+      ],
+      [
+        "",
+        "",
+        "Peak",
+        "Strength +75, Vitality +30, Dexterity +15"
+      ],
+      [
+        "Blood ",
+        "Fragment",
+        "Early",
+        "All Attributes +10, Vitality +80, Wisdom +60, Intelligence +40, Endurance +25, Effect of Vitality +5%"
+      ],
+      [
+        "",
+        "",
+        "Middle",
+        "All Attributes +15, Vitality +120, Wisdom +90, Intelligence +60, Endurance +40, Effect of Vitality +10%"
+      ],
+      [
+        "",
+        "",
+        "Late",
+        "All Attributes +20, Vitality +170, Wisdom +130, Intelligence +85, Endurance +55, Effect of Vitality +15%"
+      ],
+      [
+        "",
+        "",
+        "Peak",
+        "All Attributes +30, Vitality +250, Wisdom +190, Intelligence +125, Endurance +85, Effect of Vitality +20%"
+      ],
+      [
+        "The Sigil",
+        "Fragment",
+        "Early",
+        "All Attributes +10, Intelligence +80, Endurance +55, Dexterity +45, Wisdom +25, Effect of Intelligence +5%"
+      ],
+      [
+        "",
+        "",
+        "Middle",
+        "All Attributes +15, Intelligence +120, Endurance +80, Dexterity +70, Wisdom +40, Effect of Intelligence +10%"
+      ],
+      [
+        "",
+        "",
+        "Late",
+        "All Attributes +20, Intelligence +170, Endurance +115, Dexterity +100, Wisdom +55, Effect of Intelligence +15%"
+      ],
+      [
+        "",
+        "",
+        "Peak",
+        "All Attributes +30, Intelligence +250, Endurance +170, Dexterity +145, Wisdom +85, Effect of Intelligence +20%"
+      ],
+      [
+        "Erudition",
+        "Fragment",
+        "Early",
+        "All Attributes +10, Wisdom +80, Intelligence +75, Vitality +25, Dexterity +15, Luck +10, Effect of Wisdom +5%"
+      ],
+      [
+        "",
+        "",
+        "Middle",
+        "All Attributes +15, Wisdom +120, Intelligence +110, Vitality +40, Dexterity +25, Luck +15, Effect of Wisdom +10%"
+      ],
+      [
+        "",
+        "",
+        "Late",
+        "All Attributes +20, Wisdom +170, Intelligence +155, Vitality +55, Dexterity +35, Luck +25, Effect of Wisdom +15%"
+      ],
+      [
+        "",
+        "",
+        "Peak",
+        "All Attributes +30, Wisdom +250, Intelligence +230, Vitality +80, Dexterity +55, Luck +35, Effect of Wisdom +20%"
+      ],
+      [
+        "The Eclipse",
+        "Fragment",
+        "Early",
+        "All Attributes +10, Dexterity +80, Strength +55, Vitality +40, Wisdom +20, Luck +10, Effect of Dexterity +5%"
+      ],
+      [
+        "",
+        "",
+        "Middle",
+        "All Attributes +15, Dexterity +120, Strength +85, Vitality +60, Wisdom +30, Luck +15, Effect of Dexterity +10%"
+      ],
+      [
+        "",
+        "",
+        "Late",
+        "All Attributes +20, Dexterity +170, Strength +120, Vitality +85, Wisdom +45, Luck +20, Effect of Dexterity +15%"
+      ],
+      [
+        "",
+        "",
+        "Peak",
+        "All Attributes +30, Dexterity +250, Strength +175, Vitality +125, Wisdom +65, Luck +35, Effect of Dexterity +20%"
+      ]
+    ],
+    "Cultivation": [
+      [
+        "Cultivation Manual",
+        "Grade",
+        "Bonus",
+        "",
+        "Body Tempering",
+        "Stage",
+        "Bonus",
+        "",
+        "Soul Strengthening",
+        "Stage",
+        "Bonus",
+        "",
+        "Heart Cultivation",
+        "Stage",
+        "Bonus"
+      ],
+      [
+        "F-Grade Cultivation Manual",
+        "F",
+        "All Stats +2%, Cosmic Energy Absorbtion +5%",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ]
+  },
+  "settings": {
+    "class_level": 25.0,
+    "limited_slots": 3.0
+  }
+}

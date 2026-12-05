@@ -42,6 +42,10 @@ lore/references.md           external links, art, research material (type: refer
 
 Slugs are lowercase ASCII words joined by hyphens: `evelyn-roth`, `create-blood-draught`.
 
+A character file may also hold a `## Status inputs` table and the generated `## Status` section that
+`automation/status_calc.py` writes after it (System status of characters other than Lyn). Neither holds fact
+bullets; the format is in `.agents/reference/character-status.md`.
+
 ### Front matter
 
 ```markdown

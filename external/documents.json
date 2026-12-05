@@ -51,7 +51,25 @@
           "authoritative": "'Bonus Breakdown'!I16",
           "field": "Limited Titles"
         }
-      ]
+      ],
+      "catalog": {
+        "purpose": "Bonus tables cached for automation/status_calc.py (the status of characters other than Lyn). Read-only: export the sheet as .xlsx and run status_calc.py catalog.",
+        "tabs": ["Titles", "Classes", "Races", "Dao", "Cultivation"],
+        "settings": {
+          "class_level": "'Bonus Breakdown'!I14",
+          "limited_slots": "'Bonus Breakdown'!I16"
+        },
+        "parity": {
+          "base": "Status!B14:B20",
+          "point_buy": "Status!C14:C19",
+          "total": "Status!F14:F20",
+          "effective": "Status!H14:H20",
+          "free_points": "Status!B22",
+          "attribute_cap": "Status!B25",
+          "lifespan": "Status!B26",
+          "other": "Status!B27:B60"
+        }
+      }
     },
     {
       "id": "story-notes",

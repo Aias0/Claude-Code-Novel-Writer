@@ -59,6 +59,7 @@ if python3 -m unittest discover -s automation/tests -q >/dev/null 2>&1; then pas
 ./sync-state.sh --quiet && pass "sync-state" || fail "sync-state"
 if python3 automation/lore_tool.py check --quiet; then pass "lore store check"; else fail "lore store check"; fi
 if python3 automation/external_docs.py check --quiet; then pass "linked documents check"; else fail "linked documents check (run: python3 automation/external_docs.py check)"; fi
+if python3 automation/status_calc.py render --check --quiet; then pass "character status sections current"; else fail "character status sections stale (run: ./sync-state.sh)"; fi
 if automation/system-health-check.sh --quiet; then pass "system health"; else fail "system health (run automation/system-health-check.sh)"; fi
 
 echo

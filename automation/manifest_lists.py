@@ -33,6 +33,8 @@ REQUIRED_FILES = [
     "ledgers/status-changes.md",
     "automation/external_docs.py",
     "automation/google_guard.py",
+    "automation/status_calc.py",
+    ".agents/reference/character-status.md",
     "sync-state.sh",
     "series/series.md",
     "questions.md",

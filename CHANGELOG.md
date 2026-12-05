@@ -1,5 +1,17 @@
 # Changelog
 
+## 5.3.0 - 2026-12-05
+
+### Status of other characters
+- `automation/status_calc.py`: computes a character's System status with the same formulas as the linked character
+  sheet, from a `## Status inputs` table in their lore file (opt-in), and writes a compact generated `## Status`
+  section. Free points are spent automatically by a build weighting (or given explicitly); base attributes follow the
+  1-5-10 scale. "Base Attributes" bonuses count as All Attributes.
+- The bonus tables are cached from the sheet (`catalog` key in `external/documents.json`, `.xlsx` export), and every
+  refresh checks the script against the sheet's own Status tab (parity).
+- Story changes use `ledgers/status-changes.md` with the document `char:<slug>` and `status_calc.py apply`.
+- The canon guard refuses hand edits to the generated section; `./sync-state.sh` re-renders it.
+
 ## 5.2.0 - 2026-12-05
 
 ### Linked Google documents
