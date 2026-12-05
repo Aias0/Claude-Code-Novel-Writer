@@ -18,3 +18,4 @@ Every fact here has status `idea`. Promote an idea to canon only when the user d
 - [ideas#005] Evelyn wonders whether Mind Spike could be used in tandem with Dominate to enhance its potency (a possible future skill purchase). {idea | StoryNotes.md > Plot Outline > Chapter 1}
 - [ideas#006] Gap in the Direction outline: "Does something, IDK" between the Chicago trip and the NWG Auction. {idea | StoryNotes.md > Plot Notes > Direction}
 - [ideas#007] The Underworld's third, flora-based light source is still to be designed. {idea | StoryNotes.md > World Notes > Underworld > Lighting}
+- [ideas#008] During her arc-02 exploration of the Underworld, maybe a quest with a reward. {idea | questions.md > Q-011}

@@ -49,10 +49,10 @@ Source: StoryNotes.md > Plot Ideas (faction thesis), classified here as authoria
 
 ## Arc roadmap
 
-Three arcs, set by the author (Q-009). How the post-Tutorial Direction beats divide between arc-02 and arc-03 is open (Q-011).
+Three arcs, set by the author (Q-009, Q-011).
 
 | Arc | File | Status | Summary |
 | --- | --- | --- | --- |
 | arc-01 | series/arcs/arc-01-the-tutorial.md | planned | Arrival on the alternate Earth, the Integration, and the 30-day Tutorial |
-| arc-02 | series/arcs/arc-02-preparation.md | planned | Preparation (scope {TBD}, see Q-011) |
-| arc-03 | series/arcs/arc-03-enoch.md | planned | Enoch: founding and building it, the Chicago trip, the NWG Auction (scope provisional, see Q-011) |
+| arc-02 | series/arcs/arc-02-preparation.md | planned | Dropped into the Underworld: exploration, level 25 and the class choice, gathering survivors; ends with founding the Outpost at the Gate |
+| arc-03 | series/arcs/arc-03-enoch.md | planned | Enoch: building its government and economy, the Chicago trip, the NWG Auction |

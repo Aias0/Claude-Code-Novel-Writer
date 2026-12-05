@@ -25,7 +25,7 @@ status: planned
 
 - Evelyn, stranded in an alternate Chicago, is pulled into the Tutorial by the Integration (ep-001).
 - The 30-day Tutorial structure (lore: tutorial) provides missions, rest days and a final mission (beats {TBD}).
-- She reaches level 25 and chooses Sanguine Magus. Whether that happens in the Tutorial is {TBD}.
+- She leaves the Tutorial below level 25; reaching 25 and choosing Sanguine Magus happen in arc-02 (Q-011).
 
 ## Threads opened / closed
 

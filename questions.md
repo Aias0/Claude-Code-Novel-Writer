@@ -92,9 +92,9 @@ Major conflicts and decisions that need the author. Format: `.agents/reference/l
 - answer: (1) no conflict. Author: Prey Exclusion isn't like the Ventrue flaw; it's mostly a taste preference. She can drink blood from the illiterate/uneducated and it sustains her, but it tastes terrible (like hardtack), she won't drink it unless she has to, and being forced to for extended periods hurts her mentally (filed as evelyn-roth#050) (2026-12-05)
 
 ## Q-011 Which beats belong to arc-02 "Preparation"?
-- status: open
+- status: answered
 - kind: decision
 - context: Per Q-009 the series has three arcs (Tutorial, Preparation, Enoch). The post-Tutorial Direction list (now in arc-03) has 8 beats: (1) dropped into the Underworld, (2) explores and finds the Outpost site, (3) builds Enoch's government and infrastructure, (4) starts the Talisman materials, (5) buys the mining company branch, (6) Chicago trip, (7) {TBD}, (8) NWG Auction.
 - affects: series/arcs/arc-02-preparation.md, series/arcs/arc-03-enoch.md, series/series.md
 - options: (1) Preparation = beats 1–2 (Underworld exploration up to finding the Outpost site); (2) Preparation = beats 1–5 (everything before the Chicago trip), Enoch = beats 6–8; (3) Preparation is new material not yet in the notes; (4) other
-- answer:
+- answer: (4) arc-02 starts with her being dropped into the Underworld and ends at the founding of the Outpost. Between: exploring the Underworld, maybe a quest with a reward, reaching level 25 there and choosing her class, and, near the end, finding survivors (a mix of Tutorial survivors and Underworld natives) and bringing them to found the Outpost. Purpose: set the stage narratively and in her readiness to make Enoch (2026-12-05)

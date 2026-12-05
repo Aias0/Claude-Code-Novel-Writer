@@ -8,6 +8,7 @@ aliases: [the First City reborn, Evelyn's Outpost]
 
 - [enoch#001] "The first city reborn." Evelyn's Outpost / Town / City, located in the Underworld. She named it purposefully to enshrine her founding principles: a city where vampires coexist with humans and where wisdom and knowledge are nurtured. {notes | StoryNotes.md > Location Notes > Enoch}
 - [enoch#002] Founded by Evelyn at the Gate (see the-gate) once she found a good site for an Outpost after exploring the Underworld post-Tutorial. {notes | StoryNotes.md > Location Notes > Enoch > Landmarks > The Gate; StoryNotes.md > Plot Notes > Direction}
+- [enoch#010] Founding population: survivors Evelyn came upon in the Underworld and brought with her, a mix of Tutorial survivors and Underworld natives. {notes | questions.md > Q-011}
 - [enoch#003] Architecture: primarily stone and metal, clad in white and gray marble and metalwork, using and blending with the slopes of the cavern walls. Similar in style to Eregion from Tolkien's legendarium, but underground and without the omnipresent forges and chimneys. {notes | StoryNotes.md > Location Notes > Enoch > Architecture}
 - [enoch#004] Lit for day-lighting by Aurelith, which Enoch mines and sells (see aurelith). {notes | StoryNotes.md > World Notes > Underworld > Lighting}
 - [enoch#005] Mineral wealth: Evelyn buys a mining company branch from the System (Dwarves) and negotiates a deal with them for extraction and sale of Enoch's mineral resources. {notes | StoryNotes.md > Plot Notes > Direction}

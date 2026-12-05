@@ -435,3 +435,13 @@ Generated lines: 342
 - ADDED evelyn-roth#050 -> lore/characters/evelyn-roth.md (notes; src: questions.md > Q-010) Prey Exclusion is a taste aversion
 - ADDED blood-tax#004 -> lore/systems/blood-tax.md (notes; src: questions.md > Q-010) why the Blood Tax doesn't conflict with it
 - QUEUED Q-011 (decision) which Direction beats belong to arc-02 Preparation
+
+## Run 2026-12-05: author answer to Q-011 and follow-ups
+
+- RESOLVED-BY-USER Q-011 -> other: arc-02 runs from the Underworld drop to the founding of the Outpost; follow-ups answered: the arc border is the founding itself, survivors are a mix of Tutorial survivors and Underworld natives, level 25 is reached in the Underworld
+- MOVED arc-03 beats 1-2 (Underworld drop, exploration) -> series/arcs/arc-02-preparation.md; arc-03 beats renumbered 1-6; T-012 setup reference updated (beat 4 -> beat 2)
+- CHANGED evelyn-roth#048 (+ reaches level 25 in the Underworld, arc-02); arc-01 beat updated to match
+- ADDED enoch#010 -> lore/locations/enoch.md (notes; src: questions.md > Q-011) founding population
+- ADDED timeline#013 -> lore/timeline.md (notes; src: questions.md > Q-011) arc-02 sequence
+- IDEA ideas#008 -> lore/ideas.md (idea; src: questions.md > Q-011) "maybe a quest with a reward"
+- RESOLVED-BY-USER nickname spelling: "Lyn" confirmed; "Lynn" in the Q-011 answer was a typo (no alias added)

@@ -80,5 +80,5 @@ Format: `.agents/reference/lore-format.md` > Ledgers.
 ## T-012 Evelyn's Talisman staff
 - status: open
 - kind: promise
-- setup: evelyns-staff (planned design); arc-03 beat 4
+- setup: evelyns-staff (planned design); arc-03 beat 2
 - payoff: planned arc-03 or later
