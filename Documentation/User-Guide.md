@@ -1,176 +1,97 @@
 # User Guide
 
-## 1. Initialize the project
+## 1. Initialise
 
 ```bash
 ./launch-novel.sh
 ```
 
-The launcher checks Python, prepares generated directories, synchronizes file-based state, and validates the Claude Code, Codex, and Pi adapters.
+This prepares the directories, synchronises derived state, and runs `./verify-system.sh`. Then open the folder in Claude Code.
 
-## 2. Choose a harness
+## 2. Feed it your notes: `/ingest`
 
-### Claude Code
+Drop any raw material into `inbox/`: notes, brainstorms, pasted chat logs, excerpts, or old drafts. Then run:
+
+```text
+/ingest
+```
+
+The lore-keeper:
+
+- splits each file into discrete facts and files each one in exactly one place under `lore/` (or `series/`, `ledgers/`, outlines)
+- resolves names through aliases, so "Kat", "Katherine" and "the captain" are one entity, and merges duplicates instead of adding them
+- tags every fact with its status (`published:ep-NNN`, `drafted:ep-NNN`, `outlined:ep-NNN`, `notes`) and source
+- sends speculation ("maybe…", "what if…") to `lore/ideas.md`, never into canon
+- auto-resolves minor conflicts (spelling variants, vague → specific, newer notes on unpublished material) and logs them
+- queues major conflicts (published canon, fate, relationships, abilities, motivation, timeline, ambiguous readings) in `questions.md`
+  and asks you about them at the end in batched multiple-choice questions
+- logs every action in `ingest-log.md`, so you can audit and undo
+- moves processed files to `inbox/processed/`. Re-ingesting the same content changes nothing.
+
+## 3. Plan: `/plan-series`, `/plan-arc`
+
+```text
+/plan-series
+/plan-arc 1
+```
+
+`plan-series` maintains `series/series.md` (premise, POV, tone, style, cadence, arc roadmap). `plan-arc` writes the arc
+file and one outline per installment in `manuscript/outlines/ep-NNN.md`, with scenes, hooks, threads, and planned reveals.
+
+## 4. Draft: `/write-installment`
+
+```text
+/write-installment          # the next one
+/write-installment ep-007
+```
+
+It reads the outline, the previous installment, the recaps, the ledgers, and the relevant lore, then writes
+`manuscript/installments/ep-NNN.md` with `status: drafted`. New facts from the prose go into the lore as `drafted:ep-NNN`.
+
+## 5. Revise and check: `/revise-installment`, `/continuity-pass`
+
+```text
+/revise-installment ep-007 tighten the confrontation
+/continuity-pass arc-02
+```
+
+Only unpublished installments can be revised. Continuity passes check everything against published canon first.
+
+## 6. Publish: `/publish-installment`
+
+```text
+/publish-installment ep-007 2027-01-10 https://example.com/thread/post-123
+/publish-installment ep-008 schedule 2027-01-17
+```
+
+This runs a pre-publish continuity check, then sets the status and date, writes the recap, updates threads, reveals and hooks,
+promotes the installment's facts to `published`, and locks it. From then on the installment and its facts are locked canon.
+
+## 7. Changing published canon
+
+Claude will refuse, because the canon guard blocks edits to published material. If you really want a retcon, tell
+Claude explicitly. It records the approved change in `ledgers/retcons.md`, and only then can that installment or fact
+be edited. You can also edit files by hand; `lore_tool.py check` will report drift from the lock until a retcon entry exists.
+
+## 8. Status and diagnostics
 
 ```bash
-claude
+python3 automation/dashboard.py           # arcs, installments, statuses, threads, questions, inbox
+./sync-state.sh                           # regenerate planning/ (derived; safe to delete)
+./verify-system.sh                        # full validation, including unit tests
+python3 automation/lore_tool.py lookup "Lyn"
+python3 automation/lore_tool.py check
 ```
 
-Use project slash commands such as `/plan-novel` and `/write-chapter`.
+## 9. Adding a workflow or role
 
-Claude loads `CLAUDE.md`, which imports the canonical `AGENTS.md`. Native specialists live under `.claude/agents/`.
+1. Add the canonical file: `.agents/skills/<name>/SKILL.md` or `.agents/roles/<name>.md`.
+2. Add the Claude adapter: `.claude/skills/<name>/SKILL.md` or `.claude/agents/<name>.md`.
+3. Add the name to `automation/manifest_lists.py` so the health and verify checks enforce it.
+4. Update `AGENTS.md`.
 
-### OpenAI Codex
+## 10. Adding another harness
 
-```bash
-codex
-```
-
-Mention a shared skill with `$`, for example:
-
-```text
-$plan-novel political fantasy about a disgraced cartographer
-$write-chapter 7
-```
-
-Use `/skills` to inspect skills and `/agent` to inspect active or completed subagent threads.
-
-Codex reads `AGENTS.md`, discovers `.agents/skills/`, and loads named specialists from `.codex/agents/`.
-
-Review project hooks with `/hooks`. Automatic session and chapter maintenance runs only after those hooks are trusted.
-
-### Pi
-
-```bash
-pi
-```
-
-Use the included prompt templates:
-
-```text
-/plan-novel political fantasy about a disgraced cartographer
-/write-chapter 7
-```
-
-Or invoke the shared skill directly:
-
-```text
-/skill:plan-novel
-/skill:write-chapter 7
-```
-
-Pi reads `AGENTS.md` and discovers `.agents/skills/` after the project is trusted. No third-party subagent extension is required. Pi can read a canonical role and perform it directly.
-
-## 3. Plan a novel
-
-Harness commands:
-
-```text
-Claude Code: /plan-novel [premise or constraints]
-Codex:       $plan-novel [premise or constraints]
-Pi:          /plan-novel [premise or constraints]
-```
-
-The shared skill inspects existing project state before planning, preserves drafted prose as canon, and updates `planning/novel-outline.json`.
-
-## 4. Draft chapters
-
-```text
-Claude Code: /write-chapter 7
-Codex:       $write-chapter 7
-Pi:          /write-chapter 7
-```
-
-The workflow reads the outline, previous chapter, character state, world state, and continuity notes before drafting.
-
-It refuses to overwrite substantial prose unless the request clearly calls for revision.
-
-After writing, it records mechanical signals and synchronizes tracking. Claude Code and Codex may also perform maintenance through lifecycle hooks.
-
-## 5. Review continuity
-
-```text
-Claude Code: /continuity-pass 4-9
-Codex:       $continuity-pass 4-9
-Pi:          /continuity-pass 4-9
-```
-
-The continuity role checks timeline, knowledge, physical state, names, world rules, setups, and payoffs. It reports findings before editing unless fixes were requested.
-
-## 6. Revise a chapter
-
-```text
-Claude Code: /revise-chapter 7 tighten the midpoint confrontation
-Codex:       $revise-chapter 7 tighten the midpoint confrontation
-Pi:          /revise-chapter 7 tighten the midpoint confrontation
-```
-
-The shared workflow distinguishes structural, prose, character, pacing, and continuity problems before editing.
-
-## 7. Finalize a manuscript
-
-```text
-Claude Code: /finalize-manuscript
-Codex:       $finalize-manuscript
-Pi:          /finalize-manuscript
-```
-
-This performs manuscript-level structural, continuity, arc, and completion review before broad polish.
-
-Automated checks do not certify publication readiness.
-
-## 8. State synchronization
-
-Manuscript files are ground truth.
-
-If tracking looks wrong:
-
-```bash
-./sync-state.sh
-```
-
-The command regenerates `planning/chapter-status.json` and updates `planning/plot-progress.json` from actual chapter files.
-
-## 9. Diagnostics
-
-```bash
-./verify-system.sh
-automation/system-health-check.sh
-automation/quality-check.sh manuscript/chapters/chapter-7.md
-python3 automation/dashboard.py
-```
-
-The verification command checks shared roles and skills plus all three harness adapters.
-
-## 10. Lifecycle behavior
-
-### Claude Code
-
-- `SessionStart` loads current workspace state.
-- `SubagentStop` for `chapter-writer` synchronizes and checks the latest chapter.
-- `PreCompact` creates a backup.
-- `SessionEnd` logs manuscript word change.
-
-### Codex
-
-The same lifecycle is configured in `.codex/hooks.json`. The Codex chapter hook uses a JSON-safe wrapper because successful `SubagentStop` hooks must emit JSON.
-
-### Pi
-
-Pi compatibility relies on shared skills and prompt templates rather than a bundled extension. Each writing workflow runs synchronization and writing-signal maintenance explicitly.
-
-## 11. Adding a workflow
-
-1. Add the canonical skill at `.agents/skills/<name>/SKILL.md`.
-2. Add a Claude adapter at `.claude/skills/<name>/SKILL.md`.
-3. Add a Pi prompt template at `.pi/prompts/<name>.md` when a short `/name` command is useful.
-4. Codex and Pi discover the canonical `.agents/skills/` skill automatically.
-5. Update `verify-system.sh` and documentation.
-
-## 12. Adding a specialist role
-
-1. Add the canonical role at `.agents/roles/<name>.md`.
-2. Add a Claude custom-agent adapter at `.claude/agents/<name>.md`.
-3. Add a Codex custom agent at `.codex/agents/<name>.toml`.
-4. Describe the direct-execution fallback in the relevant shared skill so Pi remains compatible.
-5. Update validation and documentation.
+The harness-neutral core is `AGENTS.md`, `.agents/roles/`, `.agents/skills/`, `.agents/reference/`, and the Python tooling.
+A new harness needs only thin adapters. Note that the canon lock is enforced at edit time only by the Claude Code `PreToolUse`
+hook. Elsewhere, rely on `lore_tool.py check` and `./verify-system.sh`.

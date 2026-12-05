@@ -1,5 +1,42 @@
 # Changelog
 
+## 5.0.0 - 2026-12-05
+
+Serial Fiction Writer. Breaking rework from single-novel to serialized fiction.
+
+### Structure
+- Replaced flat `manuscript/chapters/` with series → arc → installment (`ep-NNN`) → scene:
+  `series/series.md`, `series/arcs/`, `manuscript/outlines/`, `manuscript/installments/`, `manuscript/recaps/`.
+- Installment status (`idea/outlined/drafted/revised/scheduled/published`) is authored in front matter, not inferred from word count.
+- `planning/` is now derived-only and gitignored. Removed `novel-outline.json`, `chapter-status.json`, `plot-progress.json`,
+  `scene-tracker.json`, `style-guide.json`, `manuscript/metadata.json`, `characters/`, `worldbuilding/`.
+
+### Canon
+- Canon priority: published > drafted > outlined > notes > idea.
+- Published = locked canon: `automation/canon_guard.py` PreToolUse hook, append-only `ledgers/canon-lock.json`,
+  drift detection in `lore_tool.py check`, and `ledgers/retcons.md` as the only unlock.
+
+### Lore and ledgers
+- Lore store of Markdown entity files with stable fact IDs, aliases and provenance (`.agents/reference/lore-format.md`).
+- `automation/lore_tool.py`: index, alias lookup, fuzzy find, next-id, check, ingest manifest.
+- Ledgers: `threads.md`, `reveals.md`, `hooks.md`, `retcons.md`; plus `questions.md` and `ingest-log.md`.
+
+### Agents and skills
+- New `lore-keeper` role and `/ingest` skill (inbox → lore, conflict queue, audit log, idempotent).
+- `chapter-writer` → `installment-writer`; plot-architect, continuity-editor and smart-planner rewritten for serials.
+- Skills: `plan-novel` → `plan-series`; `write-chapter` → `write-installment`; `revise-chapter` → `revise-installment`;
+  `finalize-manuscript` → `publish-installment`; new `plan-arc` and `ingest`; `continuity-pass` adapted.
+- Output style renamed to Serial Novelist.
+
+### Removed
+- OpenAI Codex (`.codex/`) and Pi (`.pi/`) adapters. The `.agents/` core stays harness-neutral.
+- Unwired legacy scripts: duplicate-checker, auto-sync-progress, performance-monitor, auto-backup, backup,
+  codex-chapter-completed, setup-enhancements.
+
+### Tooling
+- `sync-state.sh` now runs `automation/series_state.py`. The dashboard, health, verify, session and backup scripts were rewritten.
+- Unit tests in `automation/tests/` for the lore tool, canon guard and series state; `verify-system.sh` runs them.
+
 ## 4.1.0 - 2026-08-21
 
 ### Shared multi-harness core

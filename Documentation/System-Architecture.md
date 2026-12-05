@@ -2,228 +2,112 @@
 
 ## Design goal
 
-v4.1 is a file-backed novel orchestration layer shared by Claude Code, OpenAI Codex, and Pi.
+v5 is a file-backed workspace for serialized fiction in Claude Code. It separates:
 
-It separates:
+- canonical creative instructions (`AGENTS.md`, `.agents/`)
+- harness adapters (`CLAUDE.md`, `.claude/`)
+- authored story state (source files)
+- derived tracking state (`planning/`, regenerated)
+- deterministic tooling that enforces formats and the canon lock (`automation/*.py`)
 
-- canonical creative instructions
-- harness-native adapters
-- deterministic maintenance
-- authored story state
-- derived tracking state
+## Story hierarchy
 
-The system avoids maintaining three divergent prompt stacks.
-
-## Shared core
-
-### AGENTS.md
-
-`AGENTS.md` contains stable harness-neutral rules, ground-truth precedence, role resolution, workflow expectations, and validation commands.
-
-Codex and Pi read it directly.
-
-Claude Code reads `CLAUDE.md`, whose first line imports `AGENTS.md`. Claude-specific instructions follow the import.
-
-### Canonical roles
-
-Role definitions live under:
-
-```text
-.agents/roles/
+```
+series/series.md                      series bible + arc roadmap
+series/arcs/arc-NN-<slug>.md          arc / season plan
+manuscript/outlines/ep-NNN.md         installment outline, scenes s01..sNN
+manuscript/installments/ep-NNN.md     installment prose; front matter carries status
+manuscript/recaps/ep-NNN.md           recap written at publish time
 ```
 
-They contain creative and editorial behavior without harness-specific frontmatter or tool names.
+Installment numbers are global, so an installment keeps its number when arcs are re-planned. Statuses:
+`idea | outlined` (outline files) and `drafted | revised | scheduled | published` (prose files).
 
-The seven roles are:
+## Source, script-owned, and derived
 
-| Role | Responsibility |
+| Path | Kind | Written by |
+| --- | --- | --- |
+| `series/`, `manuscript/`, `lore/`, `ledgers/*.md`, `questions.md`, `ingest-log.md`, `inbox/` | source | agents, user |
+| `ledgers/canon-lock.json` | script-owned, append-only | `series_state.py` (via `sync-state.sh`) |
+| `inbox/.manifest.json` | script-owned | `lore_tool.py manifest add` |
+| `planning/series-status.json`, `lore-index.json`, `quality-metrics.json`, `system-health.json` | derived (gitignored) | `sync-state.sh`, `quality-check.sh`, `system-health-check.sh` |
+
+The canon guard denies Edit/Write on derived and script-owned files.
+
+## Lore store
+
+One Markdown file per entity in `lore/{characters,locations,factions,items,systems,world}/`, plus `timeline.md`,
+`ideas.md`, and `references.md`. Each file has YAML front matter (`id`, `type`, `name`, `aliases`) and a body of facts:
+
+```
+- [evelyn-roth#014] Born in 1986 in Lincoln Square, Chicago. {notes | StoryNotes.md > Character Notes > Evelyn Roth > History}
+```
+
+Facts have stable per-entity IDs that are never reused, and provenance (status, sources, optional `secret`/`known_by`/
+`supersedes`/`conflict`). The full specification is in `.agents/reference/lore-format.md`.
+
+`automation/lorelib.py` parses the format. `automation/lore_tool.py` provides:
+
+| Command | Purpose |
 | --- | --- |
-| `chapter-writer` | Complete chapter drafting and substantive prose revision |
-| `plot-architect` | Structure, turning points, chapter beats, setup, and payoff |
-| `character-developer` | Motivation, arcs, relationships, voice, and knowledge |
-| `worldbuilder` | Setting rules, institutions, history, geography, and systems |
-| `continuity-editor` | Cross-file consistency and contradiction auditing |
-| `smart-planner` | Pacing and next-action analysis |
-| `error-recovery` | Tracking, JSON, scripts, and harness configuration recovery |
-
-### Canonical skills
-
-Skills live under:
-
-```text
-.agents/skills/<skill-name>/SKILL.md
-```
-
-These follow the Agent Skills directory format and provide the shared user workflows:
-
-- `plan-novel`
-- `write-chapter`
-- `continuity-pass`
-- `revise-chapter`
-- `finalize-manuscript`
-
-Each skill supports two execution paths:
-
-1. delegate to the matching named specialist when the harness exposes one
-2. read the canonical role file and perform the role directly
-
-The second path keeps Pi fully functional without requiring a third-party delegation extension.
-
-## Claude Code adapter
-
-### Instructions
-
-`CLAUDE.md` imports `AGENTS.md`.
-
-### Custom agents
-
-`.claude/agents/*.md` files preserve Claude-specific frontmatter, tool allowlists, model inheritance, and turn limits. Their bodies point to canonical role files.
-
-### Skills
-
-`.claude/skills/*/SKILL.md` files preserve Claude slash-command discovery and forward invocation arguments to canonical skills.
-
-### Output style
-
-`.claude/output-styles/autonomous-novelist.md` adjusts the main Claude conversation toward fiction work.
-
-### Hooks
-
-`.claude/settings.json` configures:
-
-- `SessionStart`
-- `SubagentStop` for `chapter-writer`
-- `PreCompact`
-- `SessionEnd`
-
-## OpenAI Codex adapter
-
-### Instructions
-
-Codex reads root `AGENTS.md` before work.
-
-### Skills
-
-Codex discovers the canonical `.agents/skills/` tree directly. Users can mention a skill with `$skill-name` or inspect skills through `/skills`.
-
-### Custom agents
-
-Project custom agents live under:
-
-```text
-.codex/agents/*.toml
-```
-
-Each TOML file declares `name`, `description`, and `developer_instructions`. The developer instructions load `AGENTS.md` and the corresponding canonical role file.
-
-`.codex/config.toml` enables agents and bounds concurrent subagent threads without pinning a model.
-
-### Hooks
-
-`.codex/hooks.json` configures project lifecycle hooks.
-
-Codex requires project hooks to be reviewed and trusted. The repository uses:
-
-- `SessionStart` for synchronization and current-state context
-- `SubagentStop` for `chapter-writer`
-- `PreCompact` for backup
-- `SessionEnd` for word-delta logging
-
-Codex expects valid JSON on successful `SubagentStop` stdout. `automation/codex-chapter-completed.sh` runs the shared chapter maintenance script and emits `{}` on success.
-
-## Pi adapter
-
-### Instructions and skills
-
-Pi reads `AGENTS.md` and discovers `.agents/skills/` after project trust.
-
-### Prompt templates
-
-Project templates live under:
-
-```text
-.pi/prompts/*.md
-```
-
-They provide short `/plan-novel`-style commands and forward `$ARGUMENTS` to the canonical skill.
-
-Pi also exposes canonical skills through `/skill:<name>`.
-
-### Role execution
-
-The repository does not bundle a Pi extension or third-party subagent package. Shared skills explicitly fall back to reading `.agents/roles/<name>.md` and executing the role in the current Pi session.
-
-This keeps compatibility native and minimizes version-sensitive extension code.
-
-## Deterministic maintenance
-
-Scripts under `automation/` handle:
-
-- state synchronization
-- chapter writing signals
-- chapter completion logging
-- session word deltas
-- backups
-- health checks
-- dashboard display
-
-Creative judgment remains in the conversation, canonical roles, and skills.
-
-## State model
-
-### Source of truth
-
-`manuscript/chapters/chapter-N.md` files are authoritative for drafted prose and actual word counts.
-
-### Derived state
-
-`sync-state.sh` updates:
-
-- `planning/chapter-status.json`
-- `planning/plot-progress.json`
-
-The synchronizer preserves user planning metadata where possible.
-
-### Authored creative state
-
-These are authored or semi-authored sources, not purely generated state:
-
-- `planning/novel-outline.json`
-- `characters/`
-- `worldbuilding/`
-
-## Quality signals
-
-`automation/quality-check.sh` measures mechanical signals such as:
-
-- word count
-- paragraph count
-- average and maximum paragraph length
-- approximate dialogue share
-- anomaly warnings
-
-These signals do not constitute a literary-quality score.
+| `index` | build `planning/lore-index.json` (alias → entity, fact → file); detect alias collisions and duplicate IDs |
+| `lookup <name>` | resolve any alias (case, punctuation, and leading "the" ignored) and print the entity's facts |
+| `find <text>` | fuzzy fact search, used to dedupe before adding |
+| `next-id <slug>` | next unused fact ID (also scans `ingest-log.md`, so removed IDs are never reused) |
+| `check` | format, provenance, idea/canon separation, ledgers present, canon-lock drift |
+| `manifest has/add <file>` | content-hash record of ingested files (idempotent ingest) |
+
+## Canon lock
+
+Priority: `published > drafted > outlined > notes > idea`. The lock is enforced in three places:
+
+1. **Edit time.** `automation/canon_guard.py` is a `PreToolUse` hook on `Edit|Write|MultiEdit`. It denies edits to
+   installments whose front matter says `published`, and any change that alters or removes a fact line tagged
+   `published:ep-NNN` in `lore/` or `ledgers/`. Additions are allowed.
+2. **Sync time.** `series_state.py` appends each newly published installment (SHA-256) and its published fact lines
+   to `ledgers/canon-lock.json`. It never overwrites an entry, except for IDs listed in `ledgers/retcons.md`.
+3. **Check time.** `lore_tool.py check` compares current files with the lock. It catches changes made outside
+   Claude (by hand, or with other tools).
+
+`ledgers/retcons.md` is the only unlock. Agents add entries only when the user explicitly approves a specific retcon.
+
+## Ledgers
+
+- `threads.md`: setups, promises, and mysteries with status `open | paid | dropped` and planned or actual payoff
+- `reveals.md`: an author-only secrets table, then per installment what the reader learns and what each character learns
+- `hooks.md`: opening and closing hooks per installment, and where each was answered
+- `retcons.md`: approved exceptions to the canon lock
+
+## Ingestion (lore-keeper)
+
+`/ingest` runs the `lore-keeper` procedure (`.agents/roles/lore-keeper.md`) over `inbox/`. It checks the manifest,
+segments and classifies the material, looks up each entity, dedupes and merges, files each fact in one home, auto-resolves
+minor conflicts, queues major ones in `questions.md`, logs everything to `ingest-log.md`, then moves the file and records it
+in the manifest. The `SubagentStop` hook for `lore-keeper` runs `lore_tool.py check` and returns any errors to the agent
+once, so it can fix them before finishing.
+
+## Roles and skills
+
+Canonical roles live in `.agents/roles/` and canonical skills in `.agents/skills/`. Claude adapters (`.claude/agents/`,
+`.claude/skills/`) only point at them. `automation/manifest_lists.py` is the single list that the health and verify checks enforce.
+
+## Hooks
+
+| Event | Script | Effect |
+| --- | --- | --- |
+| SessionStart | `session-init.sh` | sync, health check, series summary as context |
+| PreToolUse Edit/Write/MultiEdit | `canon_guard.py` | canon lock and derived-file protection |
+| SubagentStop `installment-writer` | `installment-completed.sh` | sync, writing signals, completion log |
+| SubagentStop `lore-keeper` | `lore-keeper-completed.sh` | sync, lore check (errors returned to the agent once) |
+| PreCompact | `pre-compact-backup.sh` | copy of all source directories to `backups/` |
+| SessionEnd | `session-summary.sh` | word-delta log |
 
 ## Validation
 
-`verify-system.sh` checks:
+`./verify-system.sh` checks required files and directories, role and skill adapters and metadata, shell and Python
+syntax, JSON validity, hook wiring, stale references, unit tests (`automation/tests/`), sync, lore check, and health.
 
-- canonical roles and skills
-- Claude agent and skill adapters
-- Codex agent TOML and hook JSON
-- Pi prompt templates
-- shell and Python syntax
-- stale v3 references
-- synchronized state and health
+## Quality signals
 
-Missing harness CLIs produce warnings rather than failures. The repository can be prepared on a machine that has only one supported harness installed.
-
-## Trust and security
-
-Harness-specific project resources are executable or instruction-bearing content.
-
-- Claude Code uses its workspace trust and permission flow.
-- Codex requires project hook review through `/hooks`.
-- Pi loads project resources after project trust.
-
-The repository does not require permission bypass modes.
+`automation/quality-check.sh` records mechanical signals (words, scenes, paragraph lengths, dialogue share).
+They flag anomalies. They do not measure literary quality.
