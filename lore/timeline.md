@@ -16,7 +16,7 @@ Dated events in story-world order. One fact per event; begin each fact with the 
 - [timeline#004] c. 2004 (aged 18; derived): Evelyn has exhausted the Primer, puts off college, and finds Chicago's hedge community. {notes | StoryNotes.md > Character Notes > Evelyn Roth > History}
 - [timeline#005] 2006: Evelyn starts studying mathematics at UIC. {notes | StoryNotes.md > Character Notes > Evelyn Roth > History}
 - [timeline#006] Spring of her first university year (2007; derived): Martin Roth dies at 51. Over the following weeks Evelyn locates the Tremere chantry; she is Embraced by Abraham DuSable at age 21. {notes | StoryNotes.md > Character Notes > Evelyn Roth > History}
-- [timeline#007] Present day of the story (Evelyn aged 35; year not stated, derived as c. 2021): Evelyn has been Court Ritualist at the Prince's side for nine years. {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status | World of Darkness; StoryNotes.md > Character Notes > Evelyn Roth > Strengths & Failure Modes}
+- [timeline#007] Present day of the story (Evelyn aged 35; year not stated, derived as c. 2021): Evelyn has been Court Ritualist at the Prince's side for nine years. {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status / World of Darkness; StoryNotes.md > Character Notes > Evelyn Roth > Strengths & Failure Modes}
 
 ## Arrival and Integration
 

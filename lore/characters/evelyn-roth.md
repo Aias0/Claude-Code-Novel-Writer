@@ -10,17 +10,17 @@ Protagonist. Tremere thaumaturge flung from the World of Darkness onto Earth sho
 
 ## Identity
 
-- [evelyn-roth#001] Full name Evelyn Adele Roth. Close friends and family call her "Lyn" (diminutive). {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status | World of Darkness}
-- [evelyn-roth#002] Female; 35 years old; apparent age 21. {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status | World of Darkness}
-- [evelyn-roth#003] Kindred of Clan Tremere, 9th Generation, sired by Abraham DuSable (see abraham-dusable). Affiliation: Camarilla / Tremere Pyramid. {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status | World of Darkness}
-- [evelyn-roth#004] Concept: Reluctant Court Ritualist / Hermetic Prodigy. Nature: Visionary. Demeanor: Scientist. Predator Type: Osiris. {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status | World of Darkness}
+- [evelyn-roth#001] Full name Evelyn Adele Roth. Close friends and family call her "Lyn" (diminutive). {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status / World of Darkness}
+- [evelyn-roth#002] Female; 35 years old; apparent age 21. {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status / World of Darkness}
+- [evelyn-roth#003] Kindred of Clan Tremere, 9th Generation, sired by Abraham DuSable (see abraham-dusable). Affiliation: Camarilla / Tremere Pyramid. {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status / World of Darkness}
+- [evelyn-roth#004] Concept: Reluctant Court Ritualist / Hermetic Prodigy. Nature: Visionary. Demeanor: Scientist. Predator Type: Osiris. {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status / World of Darkness}
 
 ## Names and titles
 
-- [evelyn-roth#005] Titles held in the World of Darkness: Court Ritualist (given by the Camarilla); Lady of Ars Obscura (by the patrons of Ars Obscura); The Prince's Witch (by the Anarchs, derogatory); The Regent's Pet (by resentful Tremere, derogatory). {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status | World of Darkness}
-- [evelyn-roth#006] Hermetic True Name: "Magus Scholae Evelyn Adele Roth bani Tremere, Ritualist of the Court, Lady of Ars Obscura, Collector of Secrets, Scholar of the Blood; In Caligne Abditus, Teloch Torzu Zir Ananael Om". The Enochian means roughly "From death arisen I am secret wisdom understood". "Collector of Secrets" and "Scholar of the Blood" were Hermetic honorifics she already held in the World of Darkness; the System echoed them as her titles. Structure: see hermetic-true-names. {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status; questions.md > Q-005 | World of Darkness}
+- [evelyn-roth#005] Titles held in the World of Darkness: Court Ritualist (given by the Camarilla); Lady of Ars Obscura (by the patrons of Ars Obscura); The Prince's Witch (by the Anarchs, derogatory); The Regent's Pet (by resentful Tremere, derogatory). {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status / World of Darkness}
+- [evelyn-roth#006] Hermetic True Name: "Magus Scholae Evelyn Adele Roth bani Tremere, Ritualist of the Court, Lady of Ars Obscura, Collector of Secrets, Scholar of the Blood; In Caligne Abditus, Teloch Torzu Zir Ananael Om". The Enochian means roughly "From death arisen I am secret wisdom understood". "Collector of Secrets" and "Scholar of the Blood" were Hermetic honorifics she already held in the World of Darkness; the System echoed them as her titles. Structure: see hermetic-true-names. {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status / World of Darkness; questions.md > Q-005}
 
-### [evelyn-roth#007] World of Darkness character sheet (V20 with V5 elements) {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status; questions.md > Q-002; questions.md > Q-003 | World of Darkness}
+### [evelyn-roth#007] World of Darkness character sheet (V20 with V5 elements) {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status / World of Darkness; questions.md > Q-002; questions.md > Q-003}
 
 | Trait | Rating |
 | --- | --- |
@@ -39,7 +39,7 @@ Protagonist. Tremere thaumaturge flung from the World of Darkness onto Earth sho
 | Background Flaws | Enemy 2, Special Responsibility 2, Prestation Debts 1, Dark Secret 1 (Demonology) |
 | Virtues / Morality | Humanity 7; Self-Control 4, Conscience 3, Courage {TBD: not listed} |
 
-### [evelyn-roth#008] Defiance of the Fall status at Level 1, before she receives Chosen {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status; questions.md > Q-004 | Defiance of the Fall}
+### [evelyn-roth#008] Defiance of the Fall status at Level 1, before she receives Chosen {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status / Defiance of the Fall; questions.md > Q-004}
 
 | Field | Value |
 | --- | --- |
@@ -68,7 +68,7 @@ Protagonist. Tremere thaumaturge flung from the World of Darkness onto Earth sho
 
 - [evelyn-roth#012] [Major strength] Ritual magic and thaumaturgical theory: a deep, systematic grasp of Thaumaturgy and Hermetic theory with a mathematician's habits of mind. She treats magic as structure with rules to find, like working a proof, so she can take apart, adapt and build on workings she doesn't yet fully understand. This is how she approaches skill fractals and the System, and she learns new magic systems faster than almost anyone. {notes | StoryNotes.md > Character Notes > Evelyn Roth > Strengths & Failure Modes > Strengths}
 - [evelyn-roth#013] [Moderate strength] Institutions and patronage: nine years at the Prince's side taught her how institutions actually run as opposed to how they claim to. Good at designing systems that work without her, anticipating abuse, and building soft power through favors and a reputation for being right. Spots capable people early and keeps them, because she holds up her end and protects what's hers. {notes | StoryNotes.md > Character Notes > Evelyn Roth > Strengths & Failure Modes > Strengths}
-- [evelyn-roth#014] [Minor strength] Memory and mental math. Memory: when calm and deliberately committing something, she recalls it perfectly later (a text, ritual diagram, face, her own pathways before and after a change). Mechanically it is the Eidetic Memory merit, and it comes from years of practicing the Notary Art (see notary-art). It never gave her Solomon's fabled clairvoyance, but it left her with a near-eidetic memory. The catch is intent: she must commit something as it happens, and it only works reliably when calm and clear-headed. Mental impairment, overt supernatural influence, life-or-death stress, distraction, or focus elsewhere can throw it off. Mental math: runs numbers quickly and accurately, so she is fast at costing rituals, resources and odds (Lightning Calculator merit). {notes | StoryNotes.md > Character Notes > Evelyn Roth > Strengths & Failure Modes > Strengths; StoryNotes.md > Character Notes > Evelyn Roth > Miscellaneous > Memory; StoryNotes.md > Character Notes > Evelyn Roth > Status | World of Darkness}
+- [evelyn-roth#014] [Minor strength] Memory and mental math. Memory: when calm and deliberately committing something, she recalls it perfectly later (a text, ritual diagram, face, her own pathways before and after a change). Mechanically it is the Eidetic Memory merit, and it comes from years of practicing the Notary Art (see notary-art). It never gave her Solomon's fabled clairvoyance, but it left her with a near-eidetic memory. The catch is intent: she must commit something as it happens, and it only works reliably when calm and clear-headed. Mental impairment, overt supernatural influence, life-or-death stress, distraction, or focus elsewhere can throw it off. Mental math: runs numbers quickly and accurately, so she is fast at costing rituals, resources and odds (Lightning Calculator merit). {notes | StoryNotes.md > Character Notes > Evelyn Roth > Strengths & Failure Modes > Strengths; StoryNotes.md > Character Notes > Evelyn Roth > Miscellaneous > Memory; StoryNotes.md > Character Notes > Evelyn Roth > Status / World of Darkness}
 - [evelyn-roth#015] [Minor/comedic strength] Explaining why it can't be done: years advising the Prince gave her a polished, endlessly patient routine for telling powerful people no (the rule, the reason, the cost of trying anyway, the one thing that might work instead). She gives the same speech in the same tone to a System-empowered warlord as to a Prince, and it works more often than it should. {notes | StoryNotes.md > Character Notes > Evelyn Roth > Strengths & Failure Modes > Strengths}
 
 ## Flaws

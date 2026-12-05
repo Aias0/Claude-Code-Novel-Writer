@@ -445,3 +445,9 @@ Generated lines: 342
 - ADDED timeline#013 -> lore/timeline.md (notes; src: questions.md > Q-011) arc-02 sequence
 - IDEA ideas#008 -> lore/ideas.md (idea; src: questions.md > Q-011) "maybe a quest with a reward"
 - RESOLVED-BY-USER nickname spelling: "Lyn" confirmed; "Lynn" in the Q-011 answer was a typo (no alias added)
+
+## Run 2026-12-05: VtM + Defiance of the Fall.md (sha256 297a0fa13823), first tracked copy of the story notes
+
+- SKIPPED inbox/VtM + Defiance of the Fall.md already ingested (sha256 297a0fa13823, identical to StoryNotes.md); moved to inbox/processed/; no lore changes
+- BASELINE "VtM + Defiance of the Fall.md" saved (sha256 297a0fa13823), aka StoryNotes.md: the author's story notes are now a tracked document; future copies under this name are diff-ingested against this baseline
+- ANCHOR-FIX 15 facts: source heading "Status | World of Darkness" / "Status | Defiance of the Fall" rewritten as "Status / ..." because "|" separates provenance fields (abraham-dusable#001, anarchs#001, dotf-system#007, evelyn-roth#001-#008, evelyn-roth#014, kindred#001, thaumaturgical-rituals#001, timeline#007); evelyn-roth#006/#007/#008 also had their Q-00N answer sources reattached correctly. No fact text changed.
