@@ -17,7 +17,8 @@ Use any document IDs, or `pull`, `push`, or `snapshot ep-NNN start|end`, supplie
      citing `"<sheet title>" > <tab> > <field>`), and log `UPDATED-FROM-SHEET` lines in `ingest-log.md`;
    - if it contradicts a published installment, queue a question instead (published text needs a retcon).
 4. **Push.** For each sheet with `auto_update: true` and pending changes (`external_docs.py pending`), follow the
-   Push procedure. Never write stat cells or formulas; the guard refuses them, so do not try another route.
+   Push procedure, including the document's `agent_note` and its limits (Free Points never below 0, Limited Titles
+   within the slots). If a limit would be broken, ask the author instead of adjusting the entries yourself. Never write stat cells or formulas; the guard refuses them, so do not try another route.
 5. **Snapshot** only when asked (the installment skills take their own snapshots).
 6. Run `./sync-state.sh` and `python3 automation/lore_tool.py check`. Report what was pulled, ingested, recorded
    as author edits, pushed (with SC IDs), and anything not applied.

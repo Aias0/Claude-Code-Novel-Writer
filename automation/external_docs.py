@@ -45,10 +45,11 @@ LEDGER = "ledgers/status-changes.md"
 ACCESS = {"none", "read", "read-write"}
 KINDS = {"doc", "sheet"}
 EDIT_MODES = {"suggest", "edit"}
-OPS = {"add", "remove", "replace", "set"}
+OPS = {"add", "remove", "replace", "set", "increase"}
+LIMIT_KINDS = {"budget", "capacity"}
 SC_RE = re.compile(
     r"^- (?P<id>SC-\d{3,}) \| (?P<where>[^|]+?) \| (?P<doc>[^|]+?) \| (?P<field>[^|]+?) \| "
-    r"(?P<op>add|remove|replace|set) (?P<value>[^|]*?) \| (?P<state>[^|]+?)\s*$"
+    r"(?P<op>add|remove|replace|set|increase) (?P<value>[^|]*?) \| (?P<state>[^|]+?)\s*$"
 )
 STATE_RE = re.compile(r"^(pending|cancelled|(applied|already-present|from-sheet) \d{4}-\d{2}-\d{2})$")
 
@@ -191,9 +192,66 @@ def split_list(value: str, sep: str) -> list[str]:
     return [item.strip() for item in value.split(sep.strip() or ",") if item.strip()] if value.strip() not in ("", "—", "-") else []
 
 
+NUMBER_RE = re.compile(r"^-?\d+(\.\d+)?$")
+
+
+def to_number(text: str) -> float:
+    text = str(text).strip().replace(",", "")
+    if text in ("", "—", "-"):
+        return 0.0
+    if not NUMBER_RE.match(text):
+        raise ValueError(f"not a number: {text!r}")
+    return float(text)
+
+
+def format_number(value: float) -> str:
+    return str(int(value)) if float(value).is_integer() else str(value)
+
+
+def cell_json(value: str):
+    """Numbers go to the sheet as numbers (a text '2' would break the sheet's sums)."""
+    return (int(float(value)) if float(value).is_integer() else float(value)) if NUMBER_RE.match(value.strip()) else value
+
+
+def limit_value(doc: dict, rows: list[list[str]], limit: dict) -> float | None:
+    raw = cell_value(rows, limit["read_from"])
+    if limit.get("regex"):
+        match = re.search(limit["regex"], raw)
+        if not match:
+            return None
+        raw = match.group(1)
+    try:
+        return to_number(raw)
+    except ValueError:
+        return None
+
+
+def check_limits(doc: dict, rows: list[list[str]], current: dict, values: dict) -> list[str]:
+    """Problems with a planned set of field values against the sheet's limits (see external-documents.md > Limits)."""
+    problems = []
+    for limit in doc.get("limits", []):
+        available = limit_value(doc, rows, limit)
+        if available is None:
+            problems.append(f"cannot read {limit['name']} from {limit['read_from']} (authoritative: {limit.get('authoritative', limit['read_from'])})")
+            continue
+        if limit["kind"] == "budget":
+            spent = sum(to_number(values[f]) - to_number(current[f]) for f in limit["fields"])
+            if available - spent < limit.get("min", 0):
+                problems.append(f"{limit['name']}: the plan spends {format_number(spent)} but only {format_number(available)} available "
+                                f"(would leave {format_number(available - spent)}, minimum {limit.get('min', 0)})")
+        elif limit["kind"] == "capacity":
+            field = limit["field"]
+            count = len(split_list(values[field], doc["fields"][field]["list"]))
+            if count > available:
+                problems.append(f"{limit['name']}: {count} entries in {field} but only {format_number(available)} slot(s)")
+    return problems
+
+
 def apply_op(value: str, spec: dict, op: str, arg: str) -> str:
     sep = spec.get("list")
     if sep is None:
+        if op == "increase":
+            return format_number(to_number(value) + to_number(arg))
         if op != "set":
             raise ValueError(f"'{op}' needs a list field")
         return arg.strip()
@@ -316,6 +374,20 @@ def validate(root: Path) -> list[str]:
                     errors.append(f"{did}: field '{name}' ({spec['cell']}) is outside write_ranges")
                 if tab and rect.sheet != tab:
                     errors.append(f"{did}: field '{name}' is not on csv_tab '{tab}' (the CSV export only covers the first tab)")
+            fields = d.get("fields", {})
+            for lim in d.get("limits", []):
+                lname = lim.get("name", "?")
+                if lim.get("kind") not in LIMIT_KINDS:
+                    errors.append(f"{did}: limit '{lname}' kind must be one of {sorted(LIMIT_KINDS)}")
+                rect = parse_a1(lim.get("read_from", ""))
+                if rect is None or rect.sheet is None or (tab and rect.sheet != tab):
+                    errors.append(f"{did}: limit '{lname}' read_from must be a single cell on csv_tab '{tab}'")
+                names = lim.get("fields", []) if lim.get("kind") == "budget" else [lim.get("field")]
+                for f in names:
+                    if f not in fields:
+                        errors.append(f"{did}: limit '{lname}' names unknown field '{f}'")
+                    elif lim.get("kind") == "capacity" and fields[f].get("list") is None:
+                        errors.append(f"{did}: limit '{lname}' needs a list field, '{f}' is single-value")
     changes, ledger_errors = load_changes(root)
     errors.extend(ledger_errors)
     by_id = {d.get("id"): d for d in docs}
@@ -334,8 +406,12 @@ def validate(root: Path) -> list[str]:
         spec = doc.get("fields", {}).get(c.field)
         if spec is None:
             errors.append(f"{where}: {c.id} names unknown field '{c.field}' of {c.doc}")
-        elif spec.get("list") is None and c.op != "set":
-            errors.append(f"{where}: {c.id} uses '{c.op}' on single-value field '{c.field}' (use set)")
+        elif spec.get("list") is None and c.op not in ("set", "increase"):
+            errors.append(f"{where}: {c.id} uses '{c.op}' on single-value field '{c.field}' (use set or increase)")
+        elif spec.get("list") is not None and c.op == "increase":
+            errors.append(f"{where}: {c.id} uses 'increase' on list field '{c.field}'")
+        elif c.op == "increase" and not NUMBER_RE.match(c.value):
+            errors.append(f"{where}: {c.id} increase needs a number (negative to refund)")
         elif c.op == "replace" and "->" not in c.value:
             errors.append(f"{where}: {c.id} replace needs 'old -> new'")
     return errors
@@ -406,7 +482,10 @@ def cmd_sheet_read(root: Path, args) -> int:
     expected = plan.get("expected", {})
     author: list[tuple[str, str, str]] = []
     for k, v in fields.items():
-        old = previous.get(k, "")
+        if k not in previous:
+            print(f"NEW FIELD  {k}: {v!r} (newly registered; baseline only)")
+            continue
+        old = previous[k]
         if v == old:
             continue
         if k in expected and v == expected[k]:
@@ -466,16 +545,32 @@ def cmd_plan_push(root: Path, args) -> int:
     if errors:
         print("\n".join(f"ERROR: {e}" for e in errors))
         return 2
+    pending = [c for c in changes if c.doc == doc["id"] and c.state == "pending"]
+    # Limited fields (point buy, limited titles) depend on values the sheet computes from the other fields
+    # (level, titles, class...). Push the other fields first, re-read, then the limited ones.
+    limited = {f for lim in doc.get("limits", []) for f in (lim.get("fields") or [lim.get("field")]) if f}
+    others = [c for c in pending if c.field not in limited]
+    deferred = [c for c in pending if c.field in limited] if others else []
     values = dict(current)
     entries = {}
-    for c in changes:
-        if c.doc != doc["id"] or c.state != "pending":
+    for c in pending:
+        if c in deferred:
             continue
         spec = doc["fields"][c.field]
         before = values[c.field]
-        values[c.field] = apply_op(before, spec, c.op, c.value)
+        try:
+            values[c.field] = apply_op(before, spec, c.op, c.value)
+        except ValueError as exc:
+            print(f"ERROR: {c.id}: {exc}")
+            return 2
         entries[c.id] = "applied" if values[c.field] != before else "already-present"
-    writes = [{"range": doc["fields"][k]["cell"], "values": [[v]]} for k, v in values.items() if v != current[k]]
+    problems = check_limits(doc, rows, current, values)
+    if problems:
+        for p in problems:
+            print(f"LIMIT: {p}")
+        print("Nothing planned. Fix the pending changes in ledgers/status-changes.md (or ask the author) and plan again.")
+        return 3
+    writes = [{"range": doc["fields"][k]["cell"], "values": [[cell_json(v)]]} for k, v in values.items() if v != current[k]]
     expected = {k: v for k, v in values.items() if v != current[k]}
     for w in writes:
         if not range_allowed(w["range"], doc.get("write_ranges", [])):
@@ -483,7 +578,11 @@ def cmd_plan_push(root: Path, args) -> int:
             return 2
     state["plan"] = {"entries": entries, "expected": expected, "planned_at": now()}
     save_state(root, doc["id"], state)
-    print(json.dumps({"spreadsheetId": doc["file_id"], "writes": writes, "entries": entries}, indent=2, ensure_ascii=False))
+    result = {"spreadsheetId": doc["file_id"], "writes": writes, "entries": entries}
+    if deferred:
+        result["deferred"] = [c.id for c in deferred]
+        result["note"] = "Limited fields wait for this push: after it, re-read the sheet (sheet-read --save) and run plan-push again."
+    print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
 
 

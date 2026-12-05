@@ -23,17 +23,23 @@ REGISTRY = {
     "documents": [
         {
             "id": "lyn-status", "title": "Sheet", "kind": "sheet", "file_id": SHEET_ID, "access": "read-write",
-            "auto_update": True, "csv_tab": "Status", "write_ranges": ["Status!B2:B6"],
+            "auto_update": True, "csv_tab": "Status", "write_ranges": ["Status!B2:B6", "Status!C7", "Status!B9"],
             "fields": {
                 "Level": {"cell": "Status!B2"},
                 "Class": {"cell": "Status!B3"},
                 "Titles": {"cell": "Status!B6", "list": ", "},
+                "Point Buy: Strength": {"cell": "Status!C7"},
+                "Limited Titles": {"cell": "Status!B9", "list": ", "},
             },
+            "limits": [
+                {"name": "Free Points", "kind": "budget", "read_from": "Status!B8", "min": 0, "fields": ["Point Buy: Strength"]},
+                {"name": "Limited title slots", "kind": "capacity", "read_from": "Status!A9", "regex": r"\[\d+/(\d+)\]", "field": "Limited Titles"},
+            ],
         },
         {"id": "notes", "title": "Notes", "kind": "doc", "file_id": DOC_ID, "access": "read", "ingest_as": "Notes.md"},
     ]
 }
-CSV = 'Lyn,,\nLevel:,1,\nClass:,—,\nRace:,Vampire,\nAlignment:,Human,\nTitles:,"Deliberate Death, Collector of Secrets",\nStrength:,5,=formula\n'
+CSV = 'Lyn,,\nLevel:,1,\nClass:,—,\nRace:,Vampire,\nAlignment:,Human,\nTitles:,"Deliberate Death, Collector of Secrets",\nStrength:,5,0\nFree Points:,2,\nLimited Titles [0/1]:,,\n'
 LEDGER_HEAD = "# Status changes\n\n```\n- SC-NNN | where | doc | field | op value | state\n```\n\n## Entries\n\n"
 
 
@@ -94,7 +100,7 @@ class ExternalDocsTests(unittest.TestCase):
         self.assertEqual(code, 0)
         plan = json.loads(out)
         writes = {w["range"]: w["values"][0][0] for w in plan["writes"]}
-        self.assertEqual(writes, {"Status!B6": "Deliberate Death, Collector of Secrets, Adventurer", "Status!B2": "2"})
+        self.assertEqual(writes, {"Status!B6": "Deliberate Death, Collector of Secrets, Adventurer", "Status!B2": 2})
         self.assertEqual(plan["entries"]["SC-002"], "already-present")
         self.csv.write_text(CSV.replace('"Deliberate Death, Collector of Secrets"', '"Deliberate Death, Collector of Secrets, Adventurer"').replace("Level:,1", "Level:,2"), encoding="utf-8")
         code, out = run(self.root, "sheet-read", "lyn-status", str(self.csv), "--save")
@@ -123,6 +129,55 @@ class ExternalDocsTests(unittest.TestCase):
         self.assertIn("no previous read", out)
         code, out = run(self.root, "plan-push", "notes", str(self.csv))
         self.assertNotEqual(code, 0)
+
+    def test_point_buy_within_free_points(self):
+        run(self.root, "sheet-read", "lyn-status", str(self.csv), "--save")
+        self.add_change("- SC-001 | ep-004 | lyn-status | Point Buy: Strength | increase 2 | pending")
+        code, out = run(self.root, "plan-push", "lyn-status", str(self.csv))
+        self.assertEqual(code, 0, out)
+        self.assertEqual(json.loads(out)["writes"], [{"range": "Status!C7", "values": [[2]]}])
+
+    def test_point_buy_over_budget_refused(self):
+        run(self.root, "sheet-read", "lyn-status", str(self.csv), "--save")
+        self.add_change("- SC-001 | ep-004 | lyn-status | Point Buy: Strength | increase 3 | pending")
+        code, out = run(self.root, "plan-push", "lyn-status", str(self.csv))
+        self.assertEqual(code, 3)
+        self.assertIn("LIMIT: Free Points", out)
+        self.assertIn("pending", self.ledger())
+
+    def test_limited_titles_over_capacity_refused(self):
+        run(self.root, "sheet-read", "lyn-status", str(self.csv), "--save")
+        self.add_change("- SC-001 | ep-004 | lyn-status | Limited Titles | add First | pending")
+        self.add_change("- SC-002 | ep-004 | lyn-status | Limited Titles | add Second | pending")
+        code, out = run(self.root, "plan-push", "lyn-status", str(self.csv))
+        self.assertEqual(code, 3)
+        self.assertIn("2 entries in Limited Titles but only 1 slot", out)
+
+    def test_limited_fields_wait_for_other_fields(self):
+        run(self.root, "sheet-read", "lyn-status", str(self.csv), "--save")
+        self.add_change("- SC-001 | ep-004 | lyn-status | Level | set 2 | pending")
+        self.add_change("- SC-002 | ep-004 | lyn-status | Point Buy: Strength | increase 4 | pending")
+        code, out = run(self.root, "plan-push", "lyn-status", str(self.csv))
+        self.assertEqual(code, 0, out)
+        plan = json.loads(out)
+        self.assertEqual(plan["deferred"], ["SC-002"])
+        self.assertEqual([w["range"] for w in plan["writes"]], ["Status!B2"])
+
+    def test_new_field_is_baseline_not_author_edit(self):
+        run(self.root, "sheet-read", "lyn-status", str(self.csv), "--save")
+        state_file = self.root / "external" / "state" / "lyn-status.json"
+        state = json.loads(state_file.read_text(encoding="utf-8"))
+        del state["fields"]["Point Buy: Strength"]
+        state_file.write_text(json.dumps(state), encoding="utf-8")
+        code, out = run(self.root, "sheet-read", "lyn-status", str(self.csv), "--save")
+        self.assertIn("NEW FIELD", out)
+        self.assertNotIn("SC-001", self.ledger())
+
+    def test_check_rejects_increase_on_list(self):
+        self.add_change("- SC-001 | ep-004 | lyn-status | Titles | increase 1 | pending")
+        code, out = run(self.root, "check")
+        self.assertEqual(code, 1)
+        self.assertIn("'increase' on list field", out)
 
     def test_snapshot_written_and_locked_after_publish(self):
         code, out = run(self.root, "snapshot", "lyn-status", str(self.csv), "ep-003", "start")

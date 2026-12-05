@@ -20,7 +20,8 @@ Use any installment ID (`ep-NNN` or a number) or constraints supplied with the i
    - Record new story facts the prose establishes in the lore as `drafted:ep-NNN` (lore format; lookup first; conflicts with existing facts go to `questions.md`).
    - Update `ledgers/threads.md` (advanced, paid, opened), `ledgers/reveals.md` (this installment's section), and `ledgers/hooks.md`.
    - Record every change to a tracked character's System status (titles, class, level, Dao, ...) in
-     `ledgers/status-changes.md` as `pending` lines citing `ep-NNN sNN` (`.agents/reference/external-documents.md`).
+     `ledgers/status-changes.md` as `pending` lines citing `ep-NNN sNN` (`.agents/reference/external-documents.md`);
+     spending free points is `increase N` on a Point Buy field, and must fit the sheet's limits.
      Then push them (`sync-docs` push) and take the end snapshot (`... ep-NNN end`).
 8. Run `automation/quality-check.sh manuscript/installments/ep-NNN.md` and `./sync-state.sh` (the SubagentStop hook may already have done this; verify).
 9. Report the file, word count, scenes, story-state changes, status changes pushed (SC IDs), ledger updates, outline deviations, and suggested continuity checks.

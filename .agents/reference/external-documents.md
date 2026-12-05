@@ -23,6 +23,8 @@ Authored by the user. Claude edits it only on the user's request, and the canon 
 | `write_ranges` (sheet) | the only cells the project may write (A1 notation with the tab name) |
 | `fields` (sheet) | named input cells: `{"cell": "Status!B6"}`, plus `"list": ", "` for comma-separated list cells |
 | `snapshots` (sheet) | folder for installment snapshots (`manuscript/status`) |
+| `limits` (sheet) | caps the sheet computes, checked before every push (see Limits) |
+| `agent_note` | instructions every agent touching the document must follow |
 | `character` (sheet) | the lore entity whose status the sheet tracks |
 
 ## What the guard enforces
@@ -56,10 +58,27 @@ Nexus Coins...), record it as one line per change:
 ```
 
 - **where**: the installment and scene that causes it (`-` if unknown, e.g. an edit the author made on the sheet).
-- **field**: a key of the sheet's `fields`. **op**: `add`, `remove`, or `replace Old -> New` for list fields; `set` for single-value fields.
+- **field**: a key of the sheet's `fields`. **op**: `add`, `remove`, or `replace Old -> New` for list fields; `set` for
+  single-value fields; `increase N` for numeric fields such as point buy (negative N refunds points).
 - **state**: `pending` → `applied YYYY-MM-DD` / `already-present YYYY-MM-DD` after a push; `from-sheet YYYY-MM-DD`
   for an author edit found on the sheet; `cancelled` when a revision removes a pending change.
 - Applied lines are history: never edit them. To undo an applied change, add a new line (`remove`, or `set` back).
+
+## Limits
+
+Some entries are capped by values the sheet computes. `limits` names them, and `plan-push` refuses (exit 3, nothing
+planned) any plan that breaks one:
+
+- **budget**: `read_from` holds what is available (Lyn: Free Points, `Status!B22`); the plan's total increase of the
+  listed `fields` (the Point Buy cells `Status!C14:C19`) must leave at least `min` (0).
+- **capacity**: the number of entries in a list `field` (Limited Titles) must not exceed the count read from
+  `read_from` (Lyn: the `[used/slots]` in the `Status!A7` label, which the sheet computes from the authoritative
+  `'Bonus Breakdown'!I16`).
+
+Limited fields wait their turn: when a plan also changes other fields (level, titles, class), which can change the
+budget or the slot count, `plan-push` defers the limited entries (`"deferred"` in its output). Push, re-read, and run
+`plan-push` again. When a limit is hit, do not trim the change yourself: tell the author which entries exceed which
+limit and ask how to resolve it (spend fewer points, drop a limited title, or a change in the story).
 
 ## The sheet wins
 
@@ -89,10 +108,12 @@ refreshed after revisions and is locked once the installment is published.
 ### Push (sheets with `auto_update: true`)
 
 1. Pull and read the sheet first (step 2 above).
-2. `external_docs.py plan-push <id> "<csv path>"` prints the exact writes and records the plan.
+2. Read the document's `agent_note`. `external_docs.py plan-push <id> "<csv path>"` prints the exact writes and
+   records the plan. Exit 3 means a limit would be broken: report it to the author and stop.
 3. Send each write with Sheets `update_values` (`spreadsheetId`, `range`, `values` exactly as printed).
 4. Export the CSV again and run `sheet-read <id> "<new csv>" --save`: planned changes are marked `applied`; a
    `NOT APPLIED` line means the write did not land. Report it and do not retry blindly.
+5. If the plan listed `deferred` entries, repeat from step 2 with the new CSV.
 
 ### Snapshot
 
