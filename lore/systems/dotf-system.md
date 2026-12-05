@@ -1,0 +1,15 @@
+---
+id: system.dotf-system
+type: system
+name: The System
+aliases: [System, Multiverse System, Defiance of the Fall System]
+---
+# The System (Defiance of the Fall mechanics)
+
+- [dotf-system#001] F-Grade classes give three skills at level 25, one at level 35, one at level 50, one at level 60, and two at level 75. {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > General}
+- [dotf-system#002] Stat modifiers and bonuses are additive unless otherwise specified, except for Efficacy, which is always multiplicative. {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > General}
+- [dotf-system#003] "Efficacy" is this story's name for what canon calls "efficiency", changed because "efficacy" better describes what the stat actually does. {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > General}
+- [dotf-system#004] Skills are discrete abilities granted by having a skill fractal embedded into one's pathways. A person's pathways can support only a limited number of skills. Beyond the free Tutorial skill, skills come from Nexus Coin purchases (e.g. at a Nexus Node) or from a class. {outlined:ep-001 | StoryNotes.md > Plot Outline > Chapter 1; StoryNotes.md > Setting Notes > Defiance of the Fall > Tutorial}
+- [dotf-system#005] The System displays information (status, manuals, menus) in virtual blue windows. {outlined:ep-001 | StoryNotes.md > Plot Outline > Chapter 1}
+- [dotf-system#006] Cosmic Energy is the System's name for the ambient energy cultivators absorb. To Evelyn it feels distantly like Quintessence, with a slight electric buzz when drawn in. {outlined:ep-001 | StoryNotes.md > Plot Outline > Chapter 1}
+- [dotf-system#007] Status attributes: Strength, Dexterity, Endurance, Vitality, Intelligence, Wisdom, Luck, plus Free Points; status also shows Level, Class, Race, Alignment, Titles and Nexus Coins (see evelyn-roth#008). {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status | Defiance of the Fall}

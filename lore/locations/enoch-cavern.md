@@ -1,0 +1,15 @@
+---
+id: location.enoch-cavern
+type: location
+name: Enoch's cavern
+aliases: [Enoch cavern, Lamech outcropping, Adah, Zillah, Adah outcropping, Zillah outcropping]
+---
+# Enoch's cavern (geography)
+
+- [enoch-cavern#001] About 5¾ miles long from entrance to the far cliff edge; ceiling roughly 1,000 feet high on average. Width: about a quarter mile at the entrance, widening steadily over the first 1¾ miles to about two miles, staying near two miles for the next 2½ miles, then spreading over the last 1½ miles to about four miles at the cliff. {notes | StoryNotes.md > Location Notes > Enoch > Geography}
+- [enoch-cavern#002] A river floods nearly the whole floor. The only exposed floor is a small stretch of dry ground beside the water near the narrow entrance. Everything else above the waterline is bare rock: long, narrow, steep-sided ridges with uneven tops running with the current, as if deep crevices had split the bedrock lengthwise and the river had flooded in. Some barely clear the water; others narrow to a point and vanish under the surface before the cavern's end. {notes | StoryNotes.md > Location Notes > Enoch > Geography}
+- [enoch-cavern#003] Two outcroppings, Adah (left) and Zillah (right), are far bigger than the rest. They run nearly the full length and in several places reach and join the ceiling, forming solid walls from water to roof, with open air above the outcroppings between them. {notes | StoryNotes.md > Location Notes > Enoch > Geography; StoryNotes.md > Location Notes > Enoch > Districts}
+- [enoch-cavern#004] Adah and Zillah divide the river into three channels. The middle channel is a little more than twice as wide as either side channel and runs between the two giants as a long, broad water corridor with cliffs on both sides and a clear view to the far end. The side channels are narrower and broken up further by smaller ridges. {notes | StoryNotes.md > Location Notes > Enoch > Geography}
+- [enoch-cavern#005] The cavern ends at a cliff over an underground ocean. The third-largest outcropping, Lamech, an oblong mass much smaller than the two giants but bigger than any minor ridge, sits centered on the cliff edge, covering about a third of its four-mile width (about 1¼ to 1½ miles). Aligned with the middle channel, it is visible from the center of the cavern. {notes | StoryNotes.md > Location Notes > Enoch > Geography; StoryNotes.md > Location Notes > Enoch > Districts}
+- [enoch-cavern#006] The middle channel hits Lamech's upstream face and splits; each half curves around one side and goes over the edge. The two side channels also spill over the cliff: four separate waterfalls into the ocean. The middle channel carries about twice the water of each side channel and splits evenly, so all four falls are roughly the same size. {notes | StoryNotes.md > Location Notes > Enoch > Geography}
+- [enoch-cavern#007] A small cove lies to the right of the cliff face at ocean level (home of the Port District). {notes | StoryNotes.md > Location Notes > Enoch > Districts > Port District}
