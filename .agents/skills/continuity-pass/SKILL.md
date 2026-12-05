@@ -1,19 +1,19 @@
 ---
 name: continuity-pass
-description: Audit a chapter range or current manuscript for contradictions, timeline errors, knowledge leaks, rule violations, and unresolved continuity risks.
+description: Audit installments, outlines and lore (an installment range, an arc, or the latest work) for contradictions with published canon, timeline errors, knowledge leaks, rule violations, and broken threads or hooks.
 ---
 
 # Continuity Pass
 
-Use any chapter range or priorities supplied with the invocation.
+Use any installment range (`ep-004..ep-009`), arc (`arc-02`), or priorities supplied with the invocation.
 
-1. Resolve the requested scope. If none is supplied, use the most recent three completed chapters plus earlier chapters they directly depend on.
-2. Read `.agents/roles/continuity-editor.md`.
-3. If the harness exposes a named `continuity-editor` specialist, delegate the bounded audit to it. Otherwise perform that role directly.
-4. Check findings against manuscript prose, character state, world state, and the accepted outline.
-5. Group findings as critical contradiction, likely inconsistency, possible concern, and intentional or ambiguous.
-6. Require exact manuscript file references for every finding.
-7. Do not edit prose unless the user requested fixes.
-8. If fixes are requested, make the smallest changes that restore continuity, then recheck the affected scope.
-9. Clear `planning/continuity-flag.txt` only after the requested review has actually been completed.
-10. Report what was checked, findings, fixes made, and remaining uncertainty.
+1. Run `./sync-state.sh --quiet` and `python3 automation/lore_tool.py check`. Lore check errors are findings too.
+2. Resolve the scope. Default: the unpublished installments plus the last three published ones they depend on.
+3. Read `.agents/roles/continuity-editor.md`. Delegate the bounded audit to `continuity-editor`, or perform it directly.
+4. Check, in order: published canon (prose and `published:` facts), the timeline, the knowledge and reveal state per installment,
+   physical state, names and aliases, system rules and numbers, threads and hooks.
+5. Group findings: **critical** (contradicts published canon), **likely inconsistency**, **possible concern**, **intentional or ambiguous**.
+   Every finding needs an exact file and line or fact-ID reference.
+6. Do not edit unless the user asked for fixes. When fixing, change only unpublished material, with the smallest change that restores consistency, then recheck.
+   Conflicts that need a creative decision go to `questions.md`.
+7. Report what was checked, the findings, fixes made, and remaining uncertainty.
