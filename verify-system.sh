@@ -16,6 +16,7 @@ command -v claude >/dev/null 2>&1 && pass "claude CLI available" || warn "claude
 
 if grep -q '^@AGENTS\.md' CLAUDE.md; then pass "CLAUDE.md imports AGENTS.md"; else fail "CLAUDE.md does not import AGENTS.md"; fi
 
+manifest="$(python3 automation/manifest_lists.py)"
 while IFS= read -r line; do
   case "$line" in
     FILE\ *) f="${line#FILE }"; [[ -f "$f" ]] && pass "exists: $f" || fail "missing: $f" ;;
@@ -28,15 +29,7 @@ while IFS= read -r line; do
       if [[ -f ".agents/skills/$s/SKILL.md" ]] && grep -q "^name: $s$" ".agents/skills/$s/SKILL.md" && grep -q '^description:' ".agents/skills/$s/SKILL.md"; then
         pass "skill metadata: $s"; else fail "invalid skill metadata: $s"; fi ;;
   esac
-done < <(python3 - <<'PY'
-import sys; sys.path.insert(0, "automation")
-import manifest_lists as M
-for f in M.REQUIRED_FILES: print("FILE", f)
-for d in M.REQUIRED_DIRS: print("DIR", d)
-for r in M.ROLES: print("ROLE", r)
-for s in M.SKILLS: print("SKILL", s)
-PY
-)
+done <<< "$manifest"
 
 for script in launch-novel.sh sync-state.sh verify-system.sh automation/*.sh; do
   if bash -n "$script" 2>/dev/null; then pass "shell syntax: $script"; else fail "shell syntax: $script"; fi

@@ -68,3 +68,11 @@ REQUIRED_DIRS = [
     "inbox/processed",
     "templates",
 ]
+
+
+if __name__ == "__main__":
+    import sys
+
+    for kind, items in (("FILE", REQUIRED_FILES), ("DIR", REQUIRED_DIRS), ("ROLE", ROLES), ("SKILL", SKILLS)):
+        for item in items:
+            sys.stdout.buffer.write(f"{kind} {item}\n".encode())
