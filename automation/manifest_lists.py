@@ -66,6 +66,7 @@ REQUIRED_DIRS = [
     "lore/systems",
     "lore/world",
     "inbox/processed",
+    "inbox/baselines",
     "templates",
 ]
 

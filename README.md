@@ -43,7 +43,7 @@ series/                       series bible, arcs
 manuscript/outlines|installments|recaps/
 lore/                         characters, locations, factions, items, systems, world, timeline, ideas, references
 ledgers/                      threads, reveals, hooks, retcons, canon-lock.json
-inbox/                        drop raw notes here; processed/ archive
+inbox/                        drop raw notes here; processed/ archive; baselines/ last copy of tracked documents
 questions.md  ingest-log.md
 planning/                     derived only (gitignored)
 automation/                   lorelib, lore_tool, canon_guard, series_state, hooks, dashboard, tests

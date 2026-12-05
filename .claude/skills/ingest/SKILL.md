@@ -1,6 +1,6 @@
 ---
 name: ingest
-description: File raw material dropped in inbox/ (notes, brainstorms, pasted text, excerpts, draft prose) into the canonical lore store. Dedupes at the fact level, records provenance, auto-resolves minor conflicts, queues major ones, and logs every action. Re-ingesting the same file changes nothing.
+description: File raw material dropped in inbox/ (notes, brainstorms, pasted text, excerpts, draft prose) into the canonical lore store. Dedupes at the fact level, records provenance, auto-resolves minor conflicts, queues major ones, and logs every action. Re-ingesting the same file changes nothing; a new copy of a tracked document (such as the master story notes) is ingested from its diff only.
 argument-hint: "[optional inbox file names]"
 ---
 

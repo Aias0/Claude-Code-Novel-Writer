@@ -28,6 +28,19 @@ The lore-keeper:
 - logs every action in `ingest-log.md`, so you can audit and undo
 - moves processed files to `inbox/processed/`. Re-ingesting the same content changes nothing.
 
+### Documents you keep updating (your story notes)
+
+Export your notes under the **same file name** every time and drop the new copy into `inbox/`. The file is a
+*tracked document*: the last ingested copy is kept in `inbox/baselines/`, and `/ingest` only reads what changed
+since then. Additions are filed as new facts, edits update the facts they came from (or become questions if they
+touch fate, relationships, abilities, motivation or the timeline), and renamed sections just re-point the sources.
+Deleted lines never delete lore silently: you get one question listing the facts that lost their only source
+(delete / move to ideas / keep).
+
+To see what changed before ingesting: `python3 automation/lore_tool.py baseline diff "inbox/<file>"`.
+To list tracked documents: `python3 automation/lore_tool.py baseline list`.
+To start tracking another recurring document, ask for it when you ingest it the first time.
+
 ## 3. Plan: `/plan-series`, `/plan-arc`
 
 ```text

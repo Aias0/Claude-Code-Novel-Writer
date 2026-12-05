@@ -26,6 +26,7 @@ SPECIAL_FILES = {
 STATUS_RE = re.compile(r"^(published|drafted|outlined):ep-\d{3,}$|^notes$|^idea$")
 CANON_ORDER = ["idea", "notes", "outlined", "drafted", "published"]
 INSTALLMENT_STATUSES = ["idea", "outlined", "drafted", "revised", "scheduled", "published"]
+KNOWN_FLAGS = {"secret", "known_by", "conflict", "supersedes", "superseded_by"}
 
 FACT_ID = r"[a-z0-9]+(?:-[a-z0-9]+)*#\d{3,}"
 LINE_FACT_RE = re.compile(r"^\s*[-*] \[(?P<id>" + FACT_ID + r")\]\s+(?P<text>.*?)\s*\{(?P<prov>[^{}]*)\}\s*$")
@@ -281,3 +282,34 @@ def read_installment_meta(path: Path) -> dict:
 
 def word_count(text: str) -> int:
     return len(re.findall(r"\b[\w'’-]+\b", text))
+
+
+SOURCE_HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
+
+
+def heading_title(raw: str) -> str:
+    """Normalise a source-document heading for use in a source anchor (see lore-format.md > Source anchors).
+    Markdown emphasis and escapes are dropped, a trailing colon is removed, and '|' becomes '/'
+    because '|' separates provenance fields."""
+    title = raw.replace("\\", "")
+    title = re.sub(r"[*_`]+", "", title)
+    title = re.sub(r"\s*\|\s*", " / ", title)
+    title = re.sub(r"\s+", " ", title).strip().rstrip(":").strip()
+    return title
+
+
+def section_paths(lines: list[str]) -> list[str]:
+    """Section path ('A > B > C') in effect at each line of a markdown document."""
+    stack: list[tuple[int, str]] = []
+    out = []
+    in_fence = False
+    for line in lines:
+        if line.lstrip().startswith("```"):
+            in_fence = not in_fence
+        match = None if in_fence else SOURCE_HEADING_RE.match(line)
+        if match:
+            level = len(match.group(1))
+            stack = [item for item in stack if item[0] < level] + [(level, heading_title(match.group(2)))]
+        out.append(" > ".join(title for _, title in stack if title))
+    return out
+

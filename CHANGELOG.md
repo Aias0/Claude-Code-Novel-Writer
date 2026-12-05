@@ -1,5 +1,19 @@
 # Changelog
 
+## 5.1.0 - 2026-12-05
+
+### Tracked documents (diff ingest)
+- `lore_tool.py baseline diff|save|list`: keeps the last ingested copy of a recurring document in `inbox/baselines/`
+  and reports only what changed (by section, with the facts citing each section; renamed sections and moved lines
+  detected; line endings ignored). Former document names are kept as `aka`.
+- `/ingest` and the lore-keeper diff-ingest tracked documents: UPDATED, SOURCE-REMOVED and ANCHOR-UPDATED log actions;
+  removed text never deletes lore without a question.
+- `inbox/baselines/` is script-owned (canon guard).
+
+### Fixes
+- A `|` in a source heading broke provenance parsing; source anchors now write it as `/` and `lore_tool.py check`
+  rejects unknown provenance fields.
+
 ## 5.0.0 - 2026-12-05
 
 Serial Fiction Writer. Breaking rework from single-novel to serialized fiction.

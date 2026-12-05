@@ -183,5 +183,86 @@ class LoreToolTests(unittest.TestCase):
         self.assertEqual(data["aliases"], ["A", "B, C", "D"])
 
 
+    def test_unknown_provenance_field_is_error(self):
+        add_character(self.root, "kat-vale", "Katherine Vale", "Kat")
+        path = self.root / "lore" / "characters" / "kat-vale.md"
+        path.write_text(path.read_text(encoding="utf-8").replace("notes.md > Characters}", "notes.md > Status | World}"), encoding="utf-8")
+        code, out = run(self.root, "check")
+        self.assertEqual(code, 1)
+        self.assertIn("unknown provenance field 'World'", out)
+
+    def test_section_paths_normalise_headings(self):
+        lines = ["# Notes", "## **Status \\| World:**", "text", "```", "# not a heading", "```", "### Sub", "more"]
+        paths = L.section_paths(lines)
+        self.assertEqual(paths[2], "Notes > Status / World")
+        self.assertEqual(paths[4], "Notes > Status / World")
+        self.assertEqual(paths[7], "Notes > Status / World > Sub")
+
+
+class BaselineTests(unittest.TestCase):
+    DOC = "# Characters\n## Kat\nKat is a pilot.\nShe was born in 1986.\n## Places\nThe Gate.\n"
+
+    def setUp(self):
+        self.root = make_workspace()
+        add_character(self.root, "kat-vale", "Katherine Vale", "Kat")
+        path = self.root / "lore" / "characters" / "kat-vale.md"
+        path.write_text(path.read_text(encoding="utf-8").replace("notes.md > Characters}", "Old Notes.md > Characters > Kat}"), encoding="utf-8")
+        self.doc = self.root / "inbox" / "Story Notes.md"
+
+    def tearDown(self):
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def test_untracked_document_has_no_baseline(self):
+        self.doc.write_text(self.DOC, encoding="utf-8")
+        code, out = run(self.root, "baseline", "diff", str(self.doc))
+        self.assertEqual(code, 3)
+        self.assertIn("NO BASELINE", out)
+
+    def test_save_then_unchanged_ignores_line_endings(self):
+        self.doc.write_text(self.DOC, encoding="utf-8")
+        self.assertEqual(run(self.root, "baseline", "save", str(self.doc), "--aka", "Old Notes.md")[0], 0)
+        self.doc.write_bytes(self.DOC.replace("\n", "  \r\n").encode())
+        code, out = run(self.root, "baseline", "diff", str(self.doc))
+        self.assertEqual(code, 0)
+        self.assertIn("UNCHANGED", out)
+        index = json.loads((self.root / "inbox" / "baselines" / "index.json").read_text(encoding="utf-8"))
+        self.assertEqual(index["Story Notes.md"]["aka"], ["Old Notes.md"])
+
+    def test_diff_reports_changes_with_citing_facts(self):
+        self.doc.write_text(self.DOC, encoding="utf-8")
+        run(self.root, "baseline", "save", str(self.doc), "--aka", "Old Notes.md")
+        self.doc.write_text(self.DOC.replace("a pilot", "a navigator") + "New line.\n", encoding="utf-8")
+        code, out = run(self.root, "baseline", "diff", str(self.doc))
+        self.assertEqual(code, 1)
+        self.assertIn("CHANGED  Characters > Kat", out)
+        self.assertIn("- Kat is a pilot.", out)
+        self.assertIn("+ Kat is a navigator.", out)
+        self.assertIn("kat-vale#001", out)
+        self.assertIn("ADDED  Characters > Places", out)
+
+    def test_renamed_section_and_moved_line(self):
+        self.doc.write_text(self.DOC, encoding="utf-8")
+        run(self.root, "baseline", "save", str(self.doc), "--aka", "Old Notes.md")
+        moved = self.DOC.replace("## Kat", "## Kat Vale").replace("The Gate.\n", "").replace("# Characters\n", "# Characters\nThe Gate.\n")
+        self.doc.write_text(moved, encoding="utf-8")
+        code, out = run(self.root, "baseline", "diff", str(self.doc))
+        self.assertEqual(code, 1)
+        self.assertIn("SECTION RENAMED/MOVED  Characters > Kat  ->  Characters > Kat Vale", out)
+        self.assertIn("facts citing the old path: kat-vale#001", out)
+        self.assertIn("MOVED LINES", out)
+
+    def test_save_under_new_name_keeps_former_name(self):
+        old = self.root / "inbox" / "Old Notes.md"
+        old.write_text(self.DOC, encoding="utf-8")
+        run(self.root, "baseline", "save", str(old))
+        self.doc.write_text(self.DOC, encoding="utf-8")
+        run(self.root, "baseline", "save", str(self.doc), "--aka", "Old Notes.md")
+        index = json.loads((self.root / "inbox" / "baselines" / "index.json").read_text(encoding="utf-8"))
+        self.assertEqual(list(index), ["Story Notes.md"])
+        self.assertFalse((self.root / "inbox" / "baselines" / "Old Notes.md").exists())
+        code, out = run(self.root, "baseline", "list")
+        self.assertIn("formerly: Old Notes.md", out)
+
+
 if __name__ == "__main__":
     unittest.main()

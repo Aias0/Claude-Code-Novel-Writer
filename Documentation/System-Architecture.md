@@ -30,6 +30,7 @@ Installment numbers are global, so an installment keeps its number when arcs are
 | `series/`, `manuscript/`, `lore/`, `ledgers/*.md`, `questions.md`, `ingest-log.md`, `inbox/` | source | agents, user |
 | `ledgers/canon-lock.json` | script-owned, append-only | `series_state.py` (via `sync-state.sh`) |
 | `inbox/.manifest.json` | script-owned | `lore_tool.py manifest add` |
+| `inbox/baselines/` (last ingested copy of each tracked document, plus `index.json`) | script-owned | `lore_tool.py baseline save` |
 | `planning/series-status.json`, `lore-index.json`, `quality-metrics.json`, `system-health.json` | derived (gitignored) | `sync-state.sh`, `quality-check.sh`, `system-health-check.sh` |
 
 The canon guard denies Edit/Write on derived and script-owned files.
@@ -56,6 +57,7 @@ Facts have stable per-entity IDs that are never reused, and provenance (status, 
 | `next-id <slug>` | next unused fact ID (also scans `ingest-log.md`, so removed IDs are never reused) |
 | `check` | format, provenance, idea/canon separation, ledgers present, canon-lock drift |
 | `manifest has/add <file>` | content-hash record of ingested files (idempotent ingest) |
+| `baseline diff/save/list` | tracked documents: section-level diff against the last ingested copy, with the facts citing each changed section |
 
 ## Canon lock
 
@@ -83,7 +85,14 @@ Priority: `published > drafted > outlined > notes > idea`. The lock is enforced 
 `/ingest` runs the `lore-keeper` procedure (`.agents/roles/lore-keeper.md`) over `inbox/`. It checks the manifest,
 segments and classifies the material, looks up each entity, dedupes and merges, files each fact in one home, auto-resolves
 minor conflicts, queues major ones in `questions.md`, logs everything to `ingest-log.md`, then moves the file and records it
-in the manifest. The `SubagentStop` hook for `lore-keeper` runs `lore_tool.py check` and returns any errors to the agent
+in the manifest.
+
+A **tracked document** (one the author re-sends under the same name, such as the master story notes) is diff-ingested:
+`lore_tool.py baseline diff` compares the new copy with `inbox/baselines/<name>` and the lore-keeper processes only the
+added, changed and removed hunks, renamed sections and moved lines. Removed text never deletes lore on its own; facts
+whose only source disappeared are put to the author as one question. After the run, `baseline save` stores the new copy.
+
+The `SubagentStop` hook for `lore-keeper` runs `lore_tool.py check` and returns any errors to the agent
 once, so it can fix them before finishing.
 
 ## Roles and skills

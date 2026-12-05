@@ -35,6 +35,9 @@ A gap stays a visible `{TBD}`.
    Anything that contradicts one is a MAJOR conflict.
 8. **Idempotent.** Before processing a file run `lore_tool.py manifest has <file>`. If it was already ingested,
    log SKIPPED, move it to `inbox/processed/`, and change nothing else. Identical facts are no-ops, never re-added.
+   For a tracked document, run `lore_tool.py baseline diff <file>` next and ingest only what changed (see
+   "Tracked documents" below).
+9. **Never write `inbox/baselines/`** by hand; only `lore_tool.py baseline save` writes it, after the run's lore is filed.
 
 ## What goes where
 
@@ -86,10 +89,40 @@ question. Never write both as current facts. If neither version is clearly stron
 Each question records both versions with sources, the affected fact IDs and installments, and 2–4
 concrete answer options.
 
+## Tracked documents (diff ingest)
+
+When `lore_tool.py baseline diff` reports changes for a tracked document, work from its output only. Unchanged
+text was filed by an earlier run; don't re-read it except as context for a hunk. Cite every action's hunk (`diff H3`)
+in the log. New and re-anchored facts cite the document's **current** file name and section path.
+
+- **ADDED lines:** the normal procedure (classify, look up, dedupe, file, conflicts). New text often restates a
+  fact filed earlier, so `find` before adding.
+- **CHANGED lines:** the author revised their notes. Find the fact(s) the old text produced among the listed citing
+  facts (match by content; there may be none, in which case treat the new text as ADDED).
+  - If the fact came from this very text (its source is this section) and it is `notes` or `outlined`, the author is
+    revising their own material: update the fact in place and log `UPDATED` with the before and after text.
+    The exception is a change in a MAJOR category (fate, relationships, abilities, core motivation, timeline):
+    queue it in `questions.md`, keeping the current fact with `| conflict: Q-NNN`.
+  - If the fact is `drafted` or `published`, or it was filed from a different, higher-status source, the usual
+    conflict rules apply: published is always MAJOR.
+  - A revision that only fixes spelling or formatting is a no-op for facts whose text already has the fix.
+- **REMOVED lines:** never delete lore just because the notes dropped a line.
+  - A fact that still has another source: remove only this source anchor and log `SOURCE-REMOVED`.
+  - A fact at `outlined` or a higher status: keep it (outlines and prose outrank notes) and log the removal.
+  - A fact whose only source was the removed text: keep it, and add it to one question for the run,
+    "Removed from <document>", that lists every such fact with the options delete, move to `lore/ideas.md`,
+    or keep. Apply the answer later as usual; until then the facts stay unchanged.
+- **SECTION RENAMED/MOVED:** rewrite the source anchors of the listed facts to the new path under the current
+  document name and log one `ANCHOR-UPDATED` line per section. That is a minor change.
+- **MOVED LINES:** the content is unchanged. If the line's section changed, re-anchor the facts that cite it;
+  otherwise do nothing. Log a single summary line.
+- **Large diffs:** if the tool notes that most of the document changed (a restructure or a different document),
+  tell the main session; a full ingest may be safer.
+
 ## Logging
 
-Append one run section to `ingest-log.md` per run (format in the spec). Log every ADDED, MERGED,
-AUTO-RESOLVED, QUEUED, IDEA, THREAD, REFERENCE and SKIPPED action with the fact ID, file and source, so
+Append one run section to `ingest-log.md` per run (format in the spec). Log every ADDED, MERGED, UPDATED,
+AUTO-RESOLVED, SOURCE-REMOVED, ANCHOR-UPDATED, QUEUED, IDEA, THREAD, REFERENCE and SKIPPED action with the fact ID, file and source, so
 any action can be audited and undone. Summary counts go at the end of the run section.
 
 ## Finish

@@ -9,7 +9,7 @@ parses exactly this format, so deviations are reported by `lore_tool.py check`.
 | --- | --- | --- |
 | `series/`, `manuscript/`, `lore/`, `ledgers/*.md`, `questions.md`, `ingest-log.md`, `inbox/` | SOURCE | agents and the user |
 | `planning/` (everything) | DERIVED | `sync-state.sh`, `lore_tool.py index`, other scripts |
-| `ledgers/canon-lock.json`, `inbox/.manifest.json` | SCRIPT-OWNED | only `sync-state.sh` and `lore_tool.py` |
+| `ledgers/canon-lock.json`, `inbox/.manifest.json`, `inbox/baselines/` | SCRIPT-OWNED | only `sync-state.sh` and `lore_tool.py` |
 
 Never edit DERIVED or SCRIPT-OWNED files by hand or with Edit/Write tools. The canon guard hook denies it.
 
@@ -97,10 +97,33 @@ The `{...}` at the end of every fact holds pipe-separated fields:
 - **status**: `published:ep-NNN`, `drafted:ep-NNN`, `outlined:ep-NNN`, `notes`, or `idea` (only in `lore/ideas.md`).
 - **source**: where the fact came from. Use `ep-NNN` for prose, or `<file> > <section path>` for notes.
   When a fact is merged from several sources, list them all separated by `; `.
+  The section path is the document's heading titles joined with ` > `, normalised the way
+  `lorelib.heading_title` does it: drop markdown emphasis and escapes and a trailing colon, and write a `|` in a
+  heading as `/` (`### **Status \| World of Darkness**` becomes `Status / World of Darkness`), because `|`
+  separates provenance fields. A source may go one level deeper than the headings to name a bold label or list
+  item (`... > Tutorial > Rewards after the first mission`). `lore_tool.py check` rejects unknown provenance fields.
 - **secret**: author-only truth that the reader has not been told. Track its reveal in `ledgers/reveals.md`.
 - **known_by**: which characters (by slug) know a secret. `nobody` is allowed.
 - **supersedes / superseded_by**: links between an old fact and the fact that replaced it.
   Superseded facts stay in the file and are marked, never deleted.
+
+### Tracked documents
+
+A document the author keeps editing and re-sends under the same file name (for example the master story notes)
+can be **tracked**. Its last ingested copy is kept in `inbox/baselines/<file name>`, listed in
+`inbox/baselines/index.json` with its hash and any former names (`aka`). Both are script-owned:
+
+```bash
+python3 automation/lore_tool.py baseline diff "inbox/<file>"            # what changed since the last ingest
+python3 automation/lore_tool.py baseline save "inbox/processed/<file>" [--aka "<former name>"]
+python3 automation/lore_tool.py baseline list
+```
+
+`baseline diff` exits 0 when nothing changed, 1 with changes, and 3 when the file is not tracked. It ignores line
+endings and trailing spaces, and reports changes by section: `ADDED`, `REMOVED` and `CHANGED` hunks, renamed or
+moved sections, and moved lines. For each section it lists the facts whose sources cite it, under the current name
+and every former name. Facts keep the document name they were filed under; new and re-anchored facts cite the
+current name.
 
 ### Placeholders
 
@@ -183,4 +206,11 @@ Append-only. One section per run, one line per action:
 - IDEA ideas#007 phone-charging ritual
 - SKIPPED inbox/StoryNotes.md already ingested (sha256 1a2b3c4d)
 - RESOLVED-BY-USER Q-001 -> version B ; facts changed: tutorial-structure#012
+- UPDATED evelyn-roth#007 (diff H3) ; before: "Politics 3" ; after: "Politics 2"
+- SOURCE-REMOVED evelyn-roth#014 (diff H5) ; dropped source "Notes.md > Merits" ; other sources remain
+- ANCHOR-UPDATED evelyn-roth#001..#007 "Notes.md > Status" -> "Notes.md > Status (V20)" (section renamed)
+- BASELINE "VtM + Defiance of the Fall.md" saved (sha256 297a0fa13823)
 ```
+
+A diff-ingest run section names the baseline it compared against and the hunk count, and every action
+in it cites its hunk (`diff H3`).
