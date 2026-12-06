@@ -28,7 +28,9 @@ Order is provisional except where stated; more beats between them are {TBD}.
 4. Near the end of the arc she comes upon survivors, a mix of Tutorial survivors and Underworld natives, and takes them with her.
 5. Ends: she finds a good site at the Gate and creates the Outpost. The arc ends at the founding itself.
 
-Possible additions are in lore/ideas.md (e.g. ideas#008, a quest with a reward).
+Possible additions are in lore/ideas.md (e.g. ideas#008, a quest with a reward; ideas#003, the phone-charging ritual, which the author placed in arc-02 per Q-014).
+
+Carried in from arc-01: her deeper study of skill fractals starts here, after she acquires her class (evelyn-roth#052, T-009).
 
 ## Threads opened / closed
 

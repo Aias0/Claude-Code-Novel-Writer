@@ -21,5 +21,6 @@ Publishing is irreversible without a user-approved retcon, so confirm with the u
    and `ledgers/hooks.md` (final opening and closing hooks; mark the previous closing hook as answered).
 8. Promote lore facts: every `drafted:ep-NNN` fact becomes `published:ep-NNN`. Add any fact the prose establishes that the lore lacks (lookup first).
    Any `outlined`/`notes` fact the published prose contradicts gets `superseded_by` pointing to the new published fact. Log promotions in `ingest-log.md` under a "Publish ep-NNN" section.
+   DotF wiki facts the prose uses that are not yet in lore follow `.agents/reference/dotf-wiki.md`: promote them if used wholesale, otherwise queue a question.
 9. Run `./sync-state.sh` (this locks the installment and its published facts in `ledgers/canon-lock.json`), then `python3 automation/lore_tool.py check`.
 10. Report: the published file, the recap, the ledger changes, facts promoted, and the next action.

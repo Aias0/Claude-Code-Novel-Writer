@@ -60,6 +60,11 @@ if python3 -m unittest discover -s automation/tests -q >/dev/null 2>&1; then pas
 if python3 automation/lore_tool.py check --quiet; then pass "lore store check"; else fail "lore store check"; fi
 if python3 automation/external_docs.py check --quiet; then pass "linked documents check"; else fail "linked documents check (run: python3 automation/external_docs.py check)"; fi
 if python3 automation/status_calc.py render --check --quiet; then pass "character status sections current"; else fail "character status sections stale (run: ./sync-state.sh)"; fi
+if [[ -f reference/dotf-wiki/INDEX.md && -f reference/dotf-wiki/aliases.json ]]; then
+  pass "DotF wiki reference built ($(ls reference/dotf-wiki/pages 2>/dev/null | wc -l | tr -d ' ') pages)"
+else
+  warn "DotF wiki reference missing (build: python3 automation/dotf_wiki.py build <dump-current.xml>)"
+fi
 if automation/system-health-check.sh --quiet; then pass "system health"; else fail "system health (run automation/system-health-check.sh)"; fi
 
 echo

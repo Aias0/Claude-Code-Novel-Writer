@@ -18,6 +18,9 @@ Use any installment ID (`ep-NNN` or a number) or constraints supplied with the i
 6. The draft goes to `manuscript/installments/ep-NNN.md` with `status: drafted`.
 7. After drafting:
    - Record new story facts the prose establishes in the lore as `drafted:ep-NNN` (lore format; lookup first; conflicts with existing facts go to `questions.md`).
+   - DotF wiki facts the prose used (the writer's handoff lists them): promote the ones used wholesale
+     automatically, and queue a question for ones used in part or in conflict with the project
+     (`.agents/reference/dotf-wiki.md` > Promoting wiki facts into lore).
    - Update `ledgers/threads.md` (advanced, paid, opened), `ledgers/reveals.md` (this installment's section), and `ledgers/hooks.md`.
    - Record every change to a tracked character's System status (titles, class, level, Dao, ...) in
      `ledgers/status-changes.md` as `pending` lines citing `ep-NNN sNN` (`.agents/reference/external-documents.md`);

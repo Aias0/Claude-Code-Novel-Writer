@@ -451,3 +451,13 @@ Generated lines: 342
 - SKIPPED inbox/VtM + Defiance of the Fall.md already ingested (sha256 297a0fa13823, identical to StoryNotes.md); moved to inbox/processed/; no lore changes
 - BASELINE "VtM + Defiance of the Fall.md" saved (sha256 297a0fa13823), aka StoryNotes.md: the author's story notes are now a tracked document; future copies under this name are diff-ingested against this baseline
 - ANCHOR-FIX 15 facts: source heading "Status | World of Darkness" / "Status | Defiance of the Fall" rewritten as "Status / ..." because "|" separates provenance fields (abraham-dusable#001, anarchs#001, dotf-system#007, evelyn-roth#001-#008, evelyn-roth#014, kindred#001, thaumaturgical-rituals#001, timeline#007); evelyn-roth#006/#007/#008 also had their Q-00N answer sources reattached correctly. No fact text changed.
+
+## Run 2026-12-06: author answers to Q-012..Q-014
+
+- RESOLVED-BY-USER Q-012 -> (1) Apex Trainee by default; amused, not insulted
+- ADDED evelyn-roth#051 -> lore/characters/evelyn-roth.md (notes; src: questions.md > Q-012)
+- RESOLVED-BY-USER Q-013 -> other: Tutorial study limited to observing Eye of Insight (effects, not causes); deeper fractal study in arc-02 after her class
+- ADDED evelyn-roth#052 -> lore/characters/evelyn-roth.md (notes; src: questions.md > Q-013)
+- RESOLVED-BY-USER Q-014 -> (3) arc-02; facts changed: ideas#003 (placement note, source added)
+- Plan proposals in ep-002..ep-006 kept as proposals at the author's request; ep-003..ep-006 and arc-01 revised to fit Q-013
+

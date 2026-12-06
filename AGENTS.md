@@ -26,6 +26,7 @@ series  ->  arc / season  ->  installment (ep-NNN)  ->  scene (s01, s02, ...)
 | Open conflicts and decisions for the author | `questions.md` | source |
 | Audit trail of lore changes | `ingest-log.md` | source |
 | Raw material waiting to be filed | `inbox/` (archived in `inbox/processed/`) | source |
+| Defiance of the Fall wiki, converted to Markdown (reference only, ranks below notes) | `reference/dotf-wiki/` (`.agents/reference/dotf-wiki.md`) | **generated, read-only** |
 | Linked Google documents and their permissions (set by the author) | `external/documents.json` | source (ask before editing) |
 | Character status changes pushed to linked sheets (or `char:<slug>` for other characters) | `ledgers/status-changes.md` | source |
 | Other characters' System status: inputs table plus generated `## Status` section | `lore/characters/<slug>.md` (`.agents/reference/character-status.md`) | inputs source, section derived |
@@ -47,8 +48,25 @@ When sources disagree, use this order unless the user says otherwise:
 3. **Drafted** (and revised or scheduled) installments and `drafted:` facts
 4. **Outlined** material and `outlined:` facts
 5. **Notes** (`notes` facts)
-6. Ideas (`lore/ideas.md`), which are never canon
-7. Derived state in `planning/`, logs, and metrics
+6. The **Defiance of the Fall wiki** (`reference/dotf-wiki/`): fan-maintained reference, used only to fill gaps
+   for DotF. Anything above it wins without question; divergence from it is intended, not an error.
+7. Ideas (`lore/ideas.md`), which are never canon
+8. Derived state in `planning/`, logs, and metrics
+
+## Defiance of the Fall wiki (reference)
+
+Read `.agents/reference/dotf-wiki.md` before using it. In short:
+
+- Look up the project first (`lore_tool.py`), then the wiki: `python3 automation/dotf_wiki.py lookup "<name>"`
+  and `find "<phrase>"`, or grep `reference/dotf-wiki/INDEX.md`.
+- **Facts** (how the System, Classes, cultivation and the world work; history before the Integration) may be used
+  whichever book revealed them, unless the project contradicts them. Characters still know only what they've learned.
+- **Events and states** from the DotF plot (what happens, what people gain or become, infobox "current" values)
+  are not used or assumed until the project's story has reached that point, and not at all if the project contradicts them.
+- A wiki fact becomes lore only when the story uses it. If used wholesale, it is promoted automatically (source
+  `ep-NNN; dotf-wiki > Page > Section`). If used only in part, or if it conflicts with the project, ask before
+  importing the whole fact.
+- Never edit `reference/`. Rebuild it from a newer dump with `python3 automation/dotf_wiki.py build <dump.xml>`.
 
 ## Published = locked canon
 
@@ -130,6 +148,8 @@ python3 automation/lore_tool.py next-id evelyn-roth
 python3 automation/lore_tool.py check
 python3 automation/dashboard.py
 python3 automation/status_calc.py show <slug>     # a character's System status, bonus by bonus
+python3 automation/dotf_wiki.py lookup "Zac"      # DotF wiki page for a name (reference, below notes)
+python3 automation/dotf_wiki.py find "first mission"  # DotF wiki phrase search with provenance anchors
 automation/quality-check.sh manuscript/installments/ep-001.md
 python3 -m unittest discover automation/tests
 ```

@@ -1,5 +1,17 @@
 # Changelog
 
+## 5.4.0 - 2026-12-06
+
+### Defiance of the Fall wiki reference
+- `automation/dotf_wiki.py build <dump.xml>` converts the fandom wiki dump (main-namespace articles only) into
+  `reference/dotf-wiki/`: one Markdown page per article, `INDEX.md`, redirect and infobox aliases. `lookup` and
+  `find` search it and print provenance anchors (`dotf-wiki > Page > Section`).
+- The wiki ranks below notes in the ground-truth order. Timeless facts are usable whichever book revealed them.
+  DotF events and states are used only once the project's story reaches them. A wiki fact used wholesale in story
+  material is promoted to lore automatically; partial or conflicting use is queued for the author
+  (`.agents/reference/dotf-wiki.md`).
+- The canon guard denies edits under `reference/`. Roles and skills (write, revise, publish, continuity) apply the rules.
+
 ## 5.3.0 - 2026-12-05
 
 ### Status of other characters

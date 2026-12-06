@@ -98,3 +98,27 @@ Major conflicts and decisions that need the author. Format: `.agents/reference/l
 - affects: series/arcs/arc-02-preparation.md, series/arcs/arc-03-enoch.md, series/series.md
 - options: (1) Preparation = beats 1–2 (Underworld exploration up to finding the Outpost site); (2) Preparation = beats 1–5 (everything before the Chicago trip), Enoch = beats 6–8; (3) Preparation is new material not yet in the notes; (4) other
 - answer: (4) arc-02 starts with her being dropped into the Underworld and ends at the founding of the Outpost. Between: exploring the Underworld, maybe a quest with a reward, reaching level 25 there and choosing her class, and, near the end, finding survivors (a mix of Tutorial survivors and Underworld natives) and bringing them to found the Outpost. Purpose: set the stage narratively and in her readiness to make Enoch (2026-12-05)
+
+## Q-012 Does Evelyn earn Apex Trainee?
+- status: answered
+- kind: decision
+- context: Apex Trainee is "Highest performing Tutorial taker for their race" (titles#006, -C-). If she is the only [F] Vampire (Cainite) in any tutorial, she wins it by default.
+- affects: titles#006, ep-006 s02
+- options: (1) yes, by default as the only vampire, played as a dry joke; (2) yes, but "race" counts as Human (her alignment is [Earth] Human, evelyn-roth#008), so she had to outperform every human tutorial; (3) no, she ends at a lower upgrade
+- answer: (1) yes, by default as the only vampire. She finds it a bit amusing, not insulting (filed as evelyn-roth#051) (2026-12-06)
+
+## Q-013 How does Evelyn gather more skill fractals to study?
+- status: answered
+- kind: decision
+- context: T-009 needs more than one fractal. arc-01 is mostly solo (author, 2026-12-05).
+- affects: ep-004 s01, T-009
+- options: (1) she watches other participants' skills activate with Auspex and memorizes the shapes (proposal in ep-004); (2) she buys F-Grade skills with Nexus Coins, if the Tutorial offers a shop; (3) Tutorial rewards include skill crystals; (4) a mix
+- answer: other. Deeper examination of skill fractals waits until arc-02, after she acquires her class. In the Tutorial she can only map Eye of Insight and observe it while it functions: minor, surface-level insights (e.g. which parts consume more Cosmic Energy under which conditions), effects but not causes (filed as evelyn-roth#052; ep-003 to ep-006 proposals revised) (2026-12-06)
+
+## Q-014 When does the phone-charging ritual appear?
+- status: answered
+- kind: decision
+- context: ideas#003 says "early on". ep-003's Day 5 rest is proposed as a natural spot.
+- affects: ideas#003, ep-003 s03
+- options: (1) ep-003 Day 5; (2) later in arc-01; (3) arc-02; (4) not used
+- answer: (3) arc-02 (noted on ideas#003 and in the arc-02 plan) (2026-12-06)

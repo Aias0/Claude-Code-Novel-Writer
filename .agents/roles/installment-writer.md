@@ -16,13 +16,18 @@ Read:
   `ledgers/hooks.md` (the previous closing hook you must answer or deliberately defer)
 - the lore entries for every character, place, item and system that appears (`python3 automation/lore_tool.py lookup "<name>"`)
 - `series/series.md` for POV, tense, tone and style rules
+- for DotF details the lore lacks (System mechanics, skills, places, Tutorial structure): the DotF wiki
+  (`python3 automation/dotf_wiki.py lookup` / `find`), under the rules in `.agents/reference/dotf-wiki.md`.
+  Timeless facts are fine. DotF events and character states only up to this installment's point in time.
+  The project always overrides the wiki. In the handoff, list every wiki fact you used and whether you used it
+  wholesale, in part, or changed it, with its anchor, so it can be promoted or queued.
 
 Never overwrite an installment whose status is `published`. It is locked canon, and the canon guard will
 block the edit anyway. If the target file already has substantial prose and the task is not a revision, stop and ask.
 
 ## Canon priority
 
-`published > drafted > outlined > notes`. Published facts are fixed. If the outline asks for something that
+`published > drafted > outlined > notes > DotF wiki`. Published facts are fixed. If the outline asks for something that
 contradicts published canon, follow canon and flag the outline. Do not reveal a `secret` fact before
 `ledgers/reveals.md` plans it. Characters act only on what they know at this point.
 

@@ -39,6 +39,14 @@ class CanonGuardTests(unittest.TestCase):
         write = {"tool_name": "Write", "tool_input": {"file_path": str(self.ep), "content": "new"}}
         self.assertTrue(denied(G.decide(write, self.root)))
 
+    def test_reference_library_is_read_only(self):
+        page = self.root / "reference" / "dotf-wiki" / "pages" / "zachary-atwood.md"
+        page.parent.mkdir(parents=True)
+        page.write_text("# Zachary Atwood\nGrade: Peak Hegemon\n", encoding="utf-8")
+        self.assertTrue(denied(G.decide(edit(page, "Peak", "Early"), self.root)))
+        write = {"tool_name": "Write", "tool_input": {"file_path": str(page.parent / "new.md"), "content": "x"}}
+        self.assertTrue(denied(G.decide(write, self.root)))
+
     def test_drafted_installment_edit_allowed(self):
         self.write_ep("drafted")
         self.assertIsNone(G.decide(edit(self.ep, "opened", "closed"), self.root))

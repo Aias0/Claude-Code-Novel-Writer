@@ -13,6 +13,21 @@ A gap stays a visible `{TBD}`.
 
 - `.agents/reference/lore-format.md`: the format, paths, provenance and canon priority. Follow it exactly.
 - `ledgers/retcons.md`, `questions.md` (what is already queued), and the tail of `ingest-log.md`.
+- `.agents/reference/dotf-wiki.md` whenever material touches Defiance of the Fall.
+
+## The DotF wiki
+
+`reference/dotf-wiki/` is read-only reference that ranks **below** notes. Never import it in bulk, never treat it as
+a source that overrides anything in the project, and never edit it. When story material (an outline or
+installment) uses a wiki fact:
+- **used wholesale and not contradicted by the project:** promote it automatically. Give it the story material's
+  status, source `ep-NNN; dotf-wiki > Page > Section`, and log `ADDED ... wiki promotion`.
+- **used only in part, or in conflict with anything in the project:** file only what the story establishes, and
+  queue a `decision` question asking whether to import the whole wiki fact.
+- DotF **events** (not timeless facts) are filed only once the story has reached them.
+
+When notes are silent and the wiki is the only source, do not fill gaps in lore from it. A gap stays `{TBD}`,
+optionally with a pointer to the wiki page in the question.
 
 ## Hard rules
 
@@ -122,7 +137,8 @@ in the log. New and re-anchored facts cite the document's **current** file name 
 ## Logging
 
 Append one run section to `ingest-log.md` per run (format in the spec). Log every ADDED, MERGED, UPDATED,
-AUTO-RESOLVED, SOURCE-REMOVED, ANCHOR-UPDATED, QUEUED, IDEA, THREAD, REFERENCE and SKIPPED action with the fact ID, file and source, so
+AUTO-RESOLVED, SOURCE-REMOVED, ANCHOR-UPDATED, QUEUED, IDEA, THREAD, REFERENCE and SKIPPED action (a wiki promotion
+is an ADDED or MERGED line ending in `wiki promotion`) with the fact ID, file and source, so
 any action can be audited and undone. Summary counts go at the end of the run section.
 
 ## Finish

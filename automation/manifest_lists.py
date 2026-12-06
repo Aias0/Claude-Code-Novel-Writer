@@ -60,6 +60,8 @@ REQUIRED_FILES = [
     "automation/pre-compact-backup.sh",
     "automation/system-health-check.sh",
     "automation/dashboard.py",
+    "automation/dotf_wiki.py",
+    ".agents/reference/dotf-wiki.md",
 ]
 
 REQUIRED_DIRS = [

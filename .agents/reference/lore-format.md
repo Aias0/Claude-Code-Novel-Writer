@@ -21,6 +21,10 @@ When two facts disagree, the higher status wins unless the user decides otherwis
 published  >  drafted  >  outlined  >  notes  >  idea
 ```
 
+The Defiance of the Fall wiki (`reference/dotf-wiki/`) ranks below `notes` and is not lore. A wiki fact enters
+`lore/` only when story material uses it; see `.agents/reference/dotf-wiki.md` for when it is promoted
+automatically and when to ask first.
+
 `published` facts are **locked canon**. They are never edited or removed. A later correction is a new fact,
 an errata note, or a story event, unless the user approves a retcon entry in `ledgers/retcons.md`.
 
@@ -101,6 +105,8 @@ The `{...}` at the end of every fact holds pipe-separated fields:
 - **status**: `published:ep-NNN`, `drafted:ep-NNN`, `outlined:ep-NNN`, `notes`, or `idea` (only in `lore/ideas.md`).
 - **source**: where the fact came from. Use `ep-NNN` for prose, or `<file> > <section path>` for notes.
   When a fact is merged from several sources, list them all separated by `; `.
+  A fact promoted from the DotF wiki cites the story material and the wiki anchor:
+  `{drafted:ep-003 | ep-003; dotf-wiki > Tutorial > New Earth's Tutorial}` (anchor from `dotf_wiki.py find`).
   The section path is the document's heading titles joined with ` > `, normalised the way
   `lorelib.heading_title` does it: drop markdown emphasis and escapes and a trailing colon, and write a `|` in a
   heading as `/` (`### **Status \| World of Darkness**` becomes `Status / World of Darkness`), because `|`

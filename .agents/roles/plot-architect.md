@@ -24,3 +24,7 @@ and everything already published.
 - Mark open creative decisions as questions in `questions.md`, not as hidden assumptions.
 - Use the lore (`lore_tool.py lookup`) rather than memory. New facts you invent during planning are
   proposals: put them in the outline, and tag them `outlined:ep-NNN` only when the user accepts the plan.
+- For Defiance of the Fall background, consult the DotF wiki (`automation/dotf_wiki.py`), which ranks below notes
+  (`.agents/reference/dotf-wiki.md`). DotF plot events later than an installment's point in time are never assumed
+  or foreshadowed as certain. Offer them as explicit proposals for the author. When an accepted outline uses a wiki
+  fact, promote it, or ask first, per that file.
