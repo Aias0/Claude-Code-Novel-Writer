@@ -16,6 +16,8 @@ series  ->  arc / season  ->  installment (ep-NNN)  ->  scene (s01, s02, ...)
 | What | Where | Kind |
 | --- | --- | --- |
 | Series bible: premise, POV, tone, style, cadence, arc roadmap | `series/series.md` | source |
+| Story-agnostic prose style guide, binding for all prose (author-owned: change only with approval) | `series/style-guide.md` | source |
+| Optional voice samples for tone calibration | `series/style-samples/` | source |
 | Arc plans | `series/arcs/arc-NN-<slug>.md` | source |
 | Installment outlines with scenes | `manuscript/outlines/ep-NNN.md` | source |
 | Installment prose (front matter holds status) | `manuscript/installments/ep-NNN.md` | source |

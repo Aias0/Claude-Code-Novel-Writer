@@ -122,3 +122,47 @@ Major conflicts and decisions that need the author. Format: `.agents/reference/l
 - affects: ideas#003, ep-003 s03
 - options: (1) ep-003 Day 5; (2) later in arc-01; (3) arc-02; (4) not used
 - answer: (3) arc-02 (noted on ideas#003 and in the arc-02 plan) (2026-12-06)
+
+## Q-015 arc-01 replan decisions
+- status: answered
+- kind: decision
+- context: /plan-arc 1 (2026-12-06) put the open proposals of the 2026-12-05 plan to the author.
+- affects: series/arcs/arc-01-the-tutorial.md, ep-002 to ep-006, T-009, T-013, T-014, T-015, T-016, evelyn-roth#052, evelyn-roth#053
+- answer: (2026-12-06) ep-002's first mission: hold a ruin or bridge until a timer runs out. ep-003: Cosmic Energy and Vitae are separate economies, but Vitality enlarges her blood pool. ep-004: she is seen feeding, then an information skill names her race aloud. No fractal experiments of any kind until arc-02. Evelyn won't take a 99% mission: curiosity and greed can overcome her caution, but a flat statement that a mission will almost certainly kill her cannot. ep-005: "someone worth keeping", a participant she starts to collect. ep-006: the System rewards strength above all; because she played the Tutorial safe, Day 30 is a one-on-one fight with no preparation against a far stronger enemy; she barely wins with a poor grade. She ends around level 20. (Plan-arc consequence: the ep-004 anchor mission is Normal, not Hard.)
+
+## Q-016 Who is the participant Evelyn starts to collect?
+- status: open
+- kind: decision
+- context: ep-004 closes on a knock at her door; ep-005 is about this person (T-016), who should come back among the survivors she gathers in arc-02.
+- affects: ep-004 closing hook, ep-005, T-016, arc-02
+- options: (1) a scared, curious survivor of the ep-004 Normal mission (plan proposal), details by the author; (2) the participant whose information skill read her race; (3) someone from her first mission (ep-002) who noticed her early; (4) other
+- answer:
+
+## Q-017 The Tutorial Guide's name
+- status: answered
+- kind: decision
+- affects: tutorial-guide#001, ep-001 to ep-006
+- options: (1) Tansy; (2) Lirra; (3) Pim; (4) Sorrel; (5) Fen; (6) other
+- answer: (1) Tansy (2026-12-06)
+
+## Q-018 How much weight Evelyn's traits carry
+- status: answered
+- kind: decision
+- context: Alignment review of Evelyn (2026-12-06). The notes and outlines lean hard on a few defining traits and on Adelheid as the source of her drive.
+- affects: evelyn-roth (characterization), series/series.md > Narrative voice, T-005, all outlines
+- answer: (author, 2026-12-06) (1) Adelheid and her grimoire are an origin point, not the sole source of her motivation: Evelyn is curious by nature and would want to learn regardless. (2) Her traits are real and *might* shape what she does in a given moment, but they are not a constant driving force; leaning on them makes her a cliché. Overemphasized, most to least severe: Demonology; Adelheid's grimoire; her ethics and Dominate; her logical personality; others along the same lines. Let them come through when a scene calls for them; otherwise she is a whole person. (3) She isn't a monster: Humanity 7, a relatively young Kindred without time to grow a truly inhuman personality. Mildly sociopathic, practising enlightened self-interest; a few slightly inhuman mental qualities, but not that different from a human, and she should read that way (filed as evelyn-roth#054 to #056)
+
+## Q-019 Evelyn alignment, second pass
+- status: answered
+- kind: decision
+- context: Second alignment review of Evelyn (2026-12-06): inner life, relationships, texture, arc.
+- affects: evelyn-roth, abraham-dusable, catherine-roth, evelyns-brother, ars-obscura-circle, ep-001 s01, T-017
+- answer: (author, 2026-12-06) (1) Stranded: on the surface mostly practical (annoyed, adapts fast; maybe in Chapter 1 she complains about establishing herself all over again); underneath she avoids real grief for her established life, Ars Obscura, and her mortal family, now as distant from her as she is from them. (2) Series arc: mostly the same person; part of her change resembles cultivation, a more refined, perfected version of who she already is; a more conventional development alongside it, direction to be found as the story goes. (3) Inhuman tell: when distracted or concentrating she sometimes forgets to blink or breathe. (4) DuSable: to him she is almost the model childe (quick, fairly independent while still beholden, powerful for her age) but doesn't fully share his political ambitions; to her he is a pretty good sire, largely hands-off, giving her access to thaumaturgical knowledge she'd never have reached otherwise; she chafes under his expectations and his insistence that she involve herself in the Camarilla's inner workings. (5) Family: distant but loving; covertly tips the scales for her mother and her brother (two years younger); distanced herself more as she didn't age, excused by a busy, well-paid, engaging job; calls her mother monthly, her brother every so often; has never missed a Christmas, using a complex, costly ritual to age herself up for the night; knows she can keep this up a decade at most and hasn't decided what to do. (6) Ars Obscura: friendly, not deeply attached; would mourn them like a friend unseen for years; closest is her right hand, who ran the shop by day, whom she genuinely liked and saw a fraction of herself in, but would grieve about as one grieves a pet. (7) Hobbies: reading, small creative woodcraft projects, a guilty pleasure for Japanese shoujo-ai anime. (8) Fears: Final Death (less potent than her old fear of death); being forced under someone's thumb and made to serve. (9) Affection: hard to express openly; shows it by doing things that benefit people and including them in her activities. (10) Pet peeve: fools, triply those who choose to act foolish when capable of better. (11) Romance: on the table and wanted; she is a lesbian; never been in a relationship, so it will be awkward; her partner will have to do the work or it could take decades. (12) No regrets about the Embrace: the benefits far outweigh the downsides.
+
+## Q-020 Removed from VtM + Defiance of the Fall.md
+- status: answered
+- kind: decision
+- context: The 2026-12-08 copy of the story notes dropped the line "If a cainite evolves its race via the system it lowers its generation by three." (Setting Notes > Crossover > General, diff H15). The fact's only source was that line; it is kept unchanged until you decide.
+- affects: crossover-rules#001
+- options: (1) delete the fact; (2) move it to lore/ideas.md; (3) keep it as canon notes
+- answer: (1) delete the fact (author, 2026-12-08)

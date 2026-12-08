@@ -20,7 +20,7 @@ Dated events in story-world order. One fact per event; begin each fact with the 
 
 ## Arrival and Integration
 
-- [timeline#008] A bit under a week before the Integration: Evelyn disrupts the mages' ritual and is flung onto the Defiance of the Fall Earth. She spends at least two days trying to contact home, then establishes a new haven in Chicago. Exact day count {TBD}. {outlined:ep-001 | StoryNotes.md > Concept; StoryNotes.md > Plot Outline > Chapter 1}
+- [timeline#008] Slightly less than a week before the Integration: Evelyn disrupts the mages' ritual and is forcibly transported to the Defiance of the Fall Earth. She spends at least two days trying to contact home, then establishes a new haven in Chicago. Exact day count {TBD}. {outlined:ep-001 | StoryNotes.md > Concept; StoryNotes.md > Plot Outline > Chapter 1}
 - [timeline#009] Integration day: near daybreak in Chicago, the System Integration begins and Evelyn is transported to the Tutorial, where it is midday (Tutorial Day 1). {outlined:ep-001 | StoryNotes.md > Plot Outline > Chapter 1}
 - [timeline#010] Tutorial Day 1 evening: Evelyn cultivates until sunset and watches the twin suns set. {outlined:ep-001 | StoryNotes.md > Plot Outline > Chapter 1; StoryNotes.md > Plot Outline > Chapter 2; questions.md > Q-001}
 - [timeline#012] After the first Tutorial mission (Day 2 or later; exact timing {TBD}): Evelyn picks her free skill (Eye of Insight) and studies its fractal until the twin suns rise. {outlined:ep-002 | StoryNotes.md > Plot Outline > Chapter 1; StoryNotes.md > Plot Outline > Chapter 2; questions.md > Q-001}

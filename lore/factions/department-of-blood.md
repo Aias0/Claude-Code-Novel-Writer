@@ -6,7 +6,7 @@ aliases: [Blood department]
 ---
 # Department of Blood (Enoch)
 
-- [department-of-blood#001] Evelyn knows vampire society tends toward pointless infighting and power-hungry backstabbing. When she decided to spread her vitae she vowed to secure her position as Enoch's sole ruler and make sure her vampire citizens wouldn't burn the house down while she was away. The Department of Blood is her solution: it manages vampires and ghouls and collects the Blood Tax. {notes | StoryNotes.md > Location Notes > Enoch > Vampires and Ghouls}
+- [department-of-blood#001] Evelyn knows vampire society tends toward pointless infighting and power-seeking betrayal. When she decided to spread her vitae she resolved to secure her position as Enoch's sole ruler and to ensure her vampire citizens would not wreck the city while she was away. The Department of Blood is her solution: it manages vampires and ghouls and collects the Blood Tax. {notes | StoryNotes.md > Location Notes > Enoch > Vampires and Ghouls}
 
 ### [department-of-blood#002] Rules for vampires and ghouls in Enoch {notes | StoryNotes.md > Location Notes > Enoch > Vampires and Ghouls}
 

@@ -264,5 +264,26 @@ class BaselineTests(unittest.TestCase):
         self.assertIn("formerly: Old Notes.md", out)
 
 
+    def test_archived_copy_with_timestamp_updates_the_tracked_document(self):
+        self.doc.write_text(self.DOC, encoding="utf-8")
+        run(self.root, "baseline", "save", str(self.doc), "--aka", "Old Notes.md")
+        archived = self.root / "inbox" / "processed" / "Story Notes-20261208-0121.md"
+        archived.parent.mkdir(parents=True, exist_ok=True)
+        archived.write_text(self.DOC + "New line.\n", encoding="utf-8")
+        self.assertEqual(run(self.root, "baseline", "save", str(archived))[0], 0)
+        index = json.loads((self.root / "inbox" / "baselines" / "index.json").read_text(encoding="utf-8"))
+        self.assertEqual(list(index), ["Story Notes.md"])
+        self.assertEqual(index["Story Notes.md"]["aka"], ["Old Notes.md"])
+        self.assertFalse((self.root / "inbox" / "baselines" / archived.name).exists())
+        self.doc.write_text(self.DOC + "New line.\n", encoding="utf-8")
+        self.assertEqual(run(self.root, "baseline", "diff", str(self.doc))[0], 0)
+
+    def test_save_cleans_archive_names_from_former_names(self):
+        self.doc.write_text(self.DOC, encoding="utf-8")
+        run(self.root, "baseline", "save", str(self.doc), "--aka", "Old Notes.md", "--aka", "Story Notes-20261208-0121.md")
+        run(self.root, "baseline", "save", str(self.doc))
+        index = json.loads((self.root / "inbox" / "baselines" / "index.json").read_text(encoding="utf-8"))
+        self.assertEqual(index["Story Notes.md"]["aka"], ["Old Notes.md"])
+
 if __name__ == "__main__":
     unittest.main()

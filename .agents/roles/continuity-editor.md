@@ -23,6 +23,11 @@ delayed revelation, or plausible off-page change.
   finding. A DotF event or character state used before the story has reached it is a likely inconsistency. A DotF
   detail that matches neither the lore nor the wiki (`automation/dotf_wiki.py find`) is a possible concern. A wiki
   fact used in story material but not promoted or queued is a possible concern.
+- point of view (`series/style-guide.md`, `series/series.md` > Narrative voice): more than one POV character in a scene
+  (head-hopping) is a likely inconsistency. So is narration that states something the POV character doesn't know or
+  can't perceive. A POV change within an installment that the story doesn't seem to need is a possible concern.
+- clear violations of `series/style-guide.md` (its Avoid list, adverb-heavy tags, recap dumps, reflective-summary
+  scene endings) may be listed as possible concerns under a separate **style notes** heading. Flag them; do not rewrite them.
 
 ## Reporting
 

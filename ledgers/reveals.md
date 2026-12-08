@@ -34,37 +34,38 @@ Format: `.agents/reference/lore-format.md` > Ledgers.
 - evelyn-roth: the fractal's integration with her pathways is seamless, and one example is not enough to decode it.
 - participants in her first mission: a few see that she is not ordinary (proposal).
 
-## ep-003 (outlined, proposal)
+## ep-003 (outlined)
 
 ### Reader learns
-- How Eye of Insight works in practice; that her Disciplines and the System are separate economies.
+- How Eye of Insight works in practice; that her Disciplines and the System are separate economies, joined only through Vitality and her blood pool.
 
 ### Character knowledge changes
-- evelyn-roth: first surface observations of Eye of Insight (effects, not causes; evelyn-roth#052); result of the cultivation-vs-Vitae test {TBD}.
+- evelyn-roth: first surface observations of Eye of Insight (effects, not causes; evelyn-roth#052); Cosmic Energy and Vitae don't mix, but Vitality enlarges her blood pool (crossover-rules#002; Q-015).
 - tutorial participants: a rumour about "the pale woman".
 
-## ep-004 (outlined, proposal)
+## ep-004 (outlined)
 
 ### Reader learns
 - Observation has a limit: she can predict Eye of Insight's behaviour but not explain it.
+- She never fights at her limit (sets up ep-006).
 
 ### Character knowledge changes
-- tutorial participants: learn Evelyn is a vampire (T-013).
-- evelyn-roth: her complete map of Eye of Insight explains nothing about causes.
+- tutorial participants: see her feed, then hear her race read aloud: she is a vampire (T-013).
+- evelyn-roth: her complete map of Eye of Insight explains nothing about causes; the question waits for her class.
 
-## ep-005 (outlined, proposal)
+## ep-005 (outlined)
 
 ### Reader learns
-- The limit of her method with one skill, and the cost of testing it.
+- What Evelyn is like as a patron; that her caution has a hard floor (she won't touch a 99% mission).
 
 ### Character knowledge changes
-- evelyn-roth: one fractal won't open to Hermetic method; she wants a class (more fractals); Day 30 is generated from her performance.
-- tutorial-guide: witnesses (or learns of) her experiment.
+- the visitor (Q-016): learns some of how she works (scope {TBD}).
+- evelyn-roth: Day 30 is generated from her performance; she guesses it will test her study (wrongly).
 
-## ep-006 (outlined, proposal)
+## ep-006 (outlined)
 
 ### Reader learns
-- The Tutorial ends; Evelyn earns Apex Trainee by default (evelyn-roth#051); she lands in the Underworld.
+- The System rewards strength above cleverness; Evelyn barely wins a one-on-one duel with no preparation, earns a poor grade and Apex Trainee by default (evelyn-roth#051); she ends around level 20 (evelyn-roth#053) and lands in the Underworld.
 
 ### Character knowledge changes
-- evelyn-roth: she is in the Underworld, not on the surface.
+- evelyn-roth: her caution cost her; her class is the way forward; she is in the Underworld, not on the surface.

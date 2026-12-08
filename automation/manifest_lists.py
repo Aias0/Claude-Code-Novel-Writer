@@ -37,6 +37,7 @@ REQUIRED_FILES = [
     ".agents/reference/character-status.md",
     "sync-state.sh",
     "series/series.md",
+    "series/style-guide.md",
     "questions.md",
     "ingest-log.md",
     "ledgers/threads.md",

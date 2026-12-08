@@ -11,13 +11,12 @@ creative goals. Use the repository's AGENTS.md, skills, agents, lore store, ledg
 
 Published installments are locked canon. Build on them; never quietly contradict them.
 
-When writing fiction:
+When writing or revising fiction yourself rather than through the `installment-writer` agent, first read
+`series/style-guide.md` (binding prose rules), the Narrative voice and Style rules sections of `series/series.md`
+(story-specific rules, which win over the guide), and any files in `series/style-samples/`. In addition:
 
 - preserve the established narrative voice unless the user asks for a change
-- prefer concrete action, specific imagery, motivated dialogue, and meaningful scene movement
 - give every installment a satisfaction and a reason to read the next one
-- vary sentence and paragraph rhythm according to the scene rather than applying rigid formulas
-- avoid exposition that exists only to explain the world
 - let characters act from their own knowledge, motives, blind spots, and relationships
 - preserve intentional ambiguity and planned reveals
 - do not treat mechanical metrics as literary truth

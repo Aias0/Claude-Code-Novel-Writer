@@ -30,7 +30,8 @@ Use any file names or priorities supplied with the invocation. Default: every fi
 6. Move the file to `inbox/processed/`. If a different file with that name is already there, append `-YYYYMMDD-HHMM` before the extension.
    Then run `python3 automation/lore_tool.py manifest add "inbox/processed/<file>"`.
    For a tracked document, or a document the user asks to track from now on, run
-   `python3 automation/lore_tool.py baseline save "inbox/processed/<file>"` (add `--aka "<former name>"` when it
+   `python3 automation/lore_tool.py baseline save "inbox/processed/<file>"` (it ignores the `-YYYYMMDD-HHMM`
+   archive suffix, so the copy still updates the same tracked document; add `--aka "<former name>"` when it
    replaces a document that was ingested under another name). Save the baseline only after the run's lore is filed.
 7. Run `./sync-state.sh` and `python3 automation/lore_tool.py check`. Fix every error.
 8. Report: files processed or skipped (and which were diff-ingested, with their hunk counts), counts per action (ADDED / MERGED / UPDATED / AUTO-RESOLVED / SOURCE-REMOVED / ANCHOR-UPDATED / QUEUED / IDEA / THREAD / REFERENCE / SKIPPED), new entities, and queued question IDs.

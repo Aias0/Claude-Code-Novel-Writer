@@ -91,6 +91,10 @@ runs until the next heading of the same or higher level.
 Fact ID: `<slug>#NNN`, where `<slug>` is the file's slug and `NNN` is a zero-padded counter of at least three digits.
 IDs are never reused, even after a fact is superseded. Get the next ID with `python3 automation/lore_tool.py next-id <slug>`.
 
+Fact text is written in a flat, factual, clinical register: plain statements of what is true, no figurative
+language, dramatic phrasing or narrative voice (verbatim block facts excepted). Lore is read while drafting, and
+flair in it leaks into the prose. Full rules: "Fact wording" in `.agents/roles/lore-keeper.md`.
+
 Plain headings without an ID (`## History`) only group facts. Outside a block fact, every bullet in an entity
 file must be a fact with an ID.
 

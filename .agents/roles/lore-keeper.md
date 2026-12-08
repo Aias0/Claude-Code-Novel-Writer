@@ -54,6 +54,30 @@ optionally with a pointer to the wiki page in the question.
    "Tracked documents" below).
 9. **Never write `inbox/baselines/`** by hand; only `lore_tool.py baseline save` writes it, after the run's lore is filed.
 
+## Fact wording: factual and clinical
+
+Lore is a reference record, not prose. Writers read it while drafting, so any flair in a lore entry can leak into
+the story's voice. Write every fact in a flat, factual, clinical register:
+
+- State the fact plainly and as briefly as possible: subject, what is true, and any figures, dates or conditions.
+  Telegraphic sentences and fragments are fine.
+- No figurative language, imagery, idioms, hyperbole, dramatic phrasing, rhetorical flourishes, or narrative voice.
+  No evaluative or emotive adjectives ("haunting", "tragic", "formidable", "ancient and terrible") unless the
+  adjective is itself the fact (a character *is* described in canon as cruel: write "Described as cruel.").
+- Do not reproduce the source's stylistic phrasing. Extract the information and restate it neutrally. Keep the
+  information intact: neutral wording must not drop, soften or add meaning. If the source's meaning is vague,
+  keep it vague in plain words (or ask); don't sharpen it into something more specific than the source says.
+- Characterisation is still recorded, as observable or stated traits ("Short-tempered with subordinates."),
+  not as atmosphere.
+- Exceptions: verbatim block facts (system messages, prophecies, quoted dialogue) keep the source text exactly,
+  and names, titles and in-world terms keep their canonical spelling.
+
+Example: source "from an old Anglo-American family with English roots older than anyone could remember" →
+fact "From an old Anglo-American family (Ashby) of English descent; the English lineage predates family memory."
+
+When you touch an existing fact for any other reason (merge, update, enrich), also bring its wording into this
+register. That is a formatting change, not a conflict; log it as part of the same action.
+
 ## What goes where
 
 | Material | Destination |
@@ -65,7 +89,9 @@ optionally with a pointer to the wiki page in the question.
 | Rules: magic, rituals, classes, skills, titles, game mechanics, crossover rules | `lore/systems/` |
 | Cosmology, species, eras, abstract regions | `lore/world/` |
 | Dated events | `lore/timeline.md` (also keep the fact on the entity if it defines that entity) |
-| Premise, tone, POV, themes, style rules | `series/series.md` |
+| Premise, tone, POV, themes, story-specific style rules | `series/series.md` |
+| General prose-style rules (not tied to this story) | `series/style-guide.md`, only after the author approves the exact change (queue it in `questions.md` otherwise) |
+| Prose passages offered as voice examples | `series/style-samples/`, with the author's approval |
 | Arc-level direction | `series/arcs/arc-NN-<slug>.md` (status planned) |
 | Beat outlines for a specific installment | `manuscript/outlines/ep-NNN.md` (status outlined); individual facts the outline establishes are also filed as `outlined:ep-NNN` facts |
 | "Make sure to set up X", promises, mysteries | `ledgers/threads.md` |

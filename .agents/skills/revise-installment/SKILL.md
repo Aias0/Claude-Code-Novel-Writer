@@ -14,6 +14,8 @@ Use the installment ID and revision goal supplied with the invocation.
 4. For continuity-heavy work, read `.agents/roles/continuity-editor.md` and audit first, checking against published canon before anything else.
 5. Read `.agents/roles/installment-writer.md`. Delegate the bounded revision to `installment-writer`, or perform it directly.
    Preserve good existing material, and do not rewrite the whole installment merely to normalise style.
+   For prose revisions, bring the passages you touch in line with `series/style-guide.md` and `series/series.md`.
+   Do a full style pass over the whole installment only when the user asks for one.
 6. Set `status: revised` (keep `scheduled` if it was scheduled and the user wants to keep the date).
 7. Update `drafted:ep-NNN` lore facts and ledger entries that the revision changed (a superseded fact gets `superseded_by`; nothing is deleted).
    DotF wiki facts newly used, or now used differently, follow `.agents/reference/dotf-wiki.md` (promote if used wholesale, otherwise ask).

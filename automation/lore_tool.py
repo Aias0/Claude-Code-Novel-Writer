@@ -11,7 +11,8 @@ Commands:
   manifest add <file>    record the file's content hash as ingested
   baseline diff <file>   tracked document: show only what changed since the last ingested copy,
                          by section, with the facts that cite each changed section
-  baseline save <file>   store this copy as the tracked document's new baseline (--aka OLDNAME for a former name)
+  baseline save <file>   store this copy as the tracked document's new baseline (--aka OLDNAME for a former name);
+                         an archive suffix -YYYYMMDD-HHMM in the file name is ignored
   baseline list          list tracked documents
 """
 
@@ -287,6 +288,15 @@ def load_baselines(root: Path) -> dict:
         return {}
 
 
+ARCHIVE_SUFFIX = re.compile(r"-\d{8}-\d{4}(?=\.[^.]+$|$)")
+
+
+def document_name(file_name: str) -> str:
+    """The tracked document name of a file: drops the -YYYYMMDD-HHMM suffix the ingest workflow adds when it
+    archives a copy into inbox/processed/ next to an older copy of the same name."""
+    return ARCHIVE_SUFFIX.sub("", file_name)
+
+
 def find_baseline(root: Path, name: str) -> tuple[str, dict] | None:
     """Return (tracked document name, index entry) for a file name or any of its former names."""
     index = load_baselines(root)
@@ -351,17 +361,21 @@ def cmd_baseline(root: Path, args) -> int:
         bdir = baseline_dir(root)
         bdir.mkdir(parents=True, exist_ok=True)
         index = load_baselines(root)
-        found = find_baseline(root, target.name)
-        doc = target.name
+        doc = document_name(target.name)
+        found = find_baseline(root, doc)
         entry = index.pop(found[0], {}) if found else {}
-        aka = list(entry.get("aka", []))
+        # archived copies (Name-YYYYMMDD-HHMM.md) are the same document, never a former name
+        aka = [name for name in entry.get("aka", []) if document_name(name) != doc]
+        stray = index.pop(target.name, None) if target.name != doc else None  # tracked by mistake under the archive name
+        if stray is not None and (bdir / target.name).is_file():
+            (bdir / target.name).unlink()
         if found and found[0] != doc:
             aka.append(found[0])
             old_copy = bdir / found[0]
             if old_copy.is_file():
                 old_copy.unlink()
         for name in args.aka or []:
-            if name == doc:
+            if document_name(name) == doc:
                 continue
             aka.append(name)
             if name in index:  # the former name was tracked on its own: fold it into this document
@@ -380,7 +394,7 @@ def cmd_baseline(root: Path, args) -> int:
         base_path = Path(args.against)
         doc_names = [target.name, base_path.name]
     else:
-        found = find_baseline(root, target.name)
+        found = find_baseline(root, target.name) or find_baseline(root, document_name(target.name))
         if not found:
             print(f"NO BASELINE for {target.name}: this is not a tracked document. Ingest the whole file.")
             return 3

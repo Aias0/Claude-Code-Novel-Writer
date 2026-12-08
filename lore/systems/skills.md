@@ -2,7 +2,7 @@
 id: system.skills
 type: system
 name: Skill catalog
-aliases: [Eye of Insight, Blood Sacrifice, Haemic Lance, Fireball, Chop, Sanguine Communion, Axe Mastery, Elemental Mastery, Hemomantic Mastery, Bloodmist Stride, Crimson Aegis, Exsanguination, Arterial Sanctum, Mana Bolt, Arcane Chains, Elemental Ward, Mind Spike, Mending Light, Gale Step, skill fractal, skill fractals]
+aliases: [Eye of Insight, Blood Sacrifice, Haemic Lance, Fireball, Chop, Sanguine Communion, Axe Mastery, Bow Mastery, Elemental Mastery, Hemomantic Mastery, Bloodmist Stride, Crimson Aegis, Exsanguination, Arterial Sanctum, Mana Bolt, Arcane Chains, Elemental Ward, Mind Spike, Mending Light, Gale Step, skill fractal, skill fractals]
 ---
 # Skill catalog
 
@@ -34,7 +34,7 @@ Condenses cosmic energy into a rolling ball of flame launched in an arc. Class u
 
 ### [skills#008] Chop: F-Grade. "There is greatness in simplicity." [*Class*] [Martial] [Axe]. Markers -X-C- {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Skills}
 
-Class unlock requirements: "First chop wood. Then their bodies." 10,000 (Hatchetman).
+Condenses cosmic energy along the edge of the user's axe, extending the blade somewhat, then swings. Class unlock requirements: "First chop wood. Then their bodies." 10,000 (Hatchetman).
 
 ### [skills#009] Sanguine Communion: F-Grade. "What the blood carries, you keep." [Class] [Blood] [Passive], Dao Vision (Dissemination) {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Skills}
 
@@ -43,6 +43,10 @@ When the user drinks blood, the skill extracts its cosmic energy into the user's
 ### [skills#010] Axe Mastery: F-Grade. "Mastery is born through battle." [*Class*] [Martial] [Axe] [Mastery] [Passive] [*Dao Vision (Heaviness)*]. Markers -X-C- {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Skills}
 
 A Mastery Skill providing a guidance system to train manipulating cosmic energy to use an [Axe] as a weapon, and at higher proficiency to incorporate appropriate Daos and other skills. Class unlock requirements: fell 1,000 enemies (Hatchetman).
+
+### [skills#017] Bow Mastery: F-Grade. Flavor {TBD}. [*Class*] [Martial] [Bow] [Mastery] [Passive] [*Dao Vision (Precision)*]. Marker -X- {notes | VtM + Defiance of the Fall.md > Setting Notes > Defiance of the Fall > Skills}
+
+Description {TBD}. Class skill of blood-hunter at level 25.
 
 ### [skills#011] Elemental Mastery: F-Grade. Flavor {TBD}. [*Class*] [Arcane] [Elemental] [Mastery] [Passive]. Marker -X- {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Skills}
 

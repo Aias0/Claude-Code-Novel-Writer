@@ -20,22 +20,52 @@ A Tremere thaumaturge(Evelyn) ends up on Earth a bit under a week before the Int
 
 \-Narrative rules for Thaumaturgy and its paths and rituals. A character must have the requisite dots in a Thaumaturgical Path to activate a power at that level as a discrete, instantaneous action. However, a character with Thaumaturgy who knows a Path power exists may attempt to reproduce it through ritual casting, regardless of their rating in that Path. Ritual difficulty and complexity depend on how many dots the character has in the Path relative to the power's level. Having fewer dots increases the difficulty; having none makes the ritual exceptionally difficult. Restriction: A character cannot ritualistically cast a Path power whose dot level exceeds their maximum Trait rating or their Occult rating whichever is lower. A Thaumatruge can attempt to replicate other Disciplines as rituals or path powers this way; but they will find it harder. Additionally replicating a path power this way is easier if the path follows a hermetic/thaumaturgic paradigm, if not it is harder and the resulting ritual needs to be modified to follow the hermetic/thaumaturgic paradigm. Any power path or discipline replicated this way is not learned by the character as a path or discipline and can only be used as a ritual.
 
+\-Narrative powers of Thaumaturgical Paths:  
+Path of Blood:  
+As written in the rules expect it also grants minor telekinetic control over and sensing of blood that scales as the user has more dots(mastery) in the path.
+
+Thaumaturgical Countermagic:  
+As written in the rules expect its performance is worse against anything that isn’t Thaumaturgy or Hermetic Magic.
+
+Movement of the Mind:  
+As written in the rules.  
+Path of Warding:  
+As written in the rules.
+
+Path of Shadowcrafting:  
+See Setting Notes \> World of Darkness \> Homebrew \> Path of Shadowcrafting
+
 \-Hermetic True Name structure: \[Title\] \[Full Name\] bani \[House/Clan\], \[Titles\]; In Caligne Abditus, \[10 Enochian Syllables\]
 
 ### **Homebrew:**
 
 #### Create Blood Draught
 
-Thaumaturgy Ritual 2  
+Thaumaturgy Ritual ••  
 Developer: Evelyn Roth \| Tremere (Adopted/Modified from: Aku\[Typhon's Brew\])
 
 This draught sustains ghouls as if it were true vampiric vitae. Vampires can drink it, too, with similar results. The alchemical process can be performed using any sufficiently complex beverage as its base, including wine, beer, spirits, coffee, or tea.
 
 By itself, the draught has no other properties. It cannot be used to Embrace a mortal, nor to blood bond. The preparation strips the vitae of such resonances and sympathetic connections.
 
-*System:* The ritual takes twenty one days. For every batch prepared, the alchemist includes one blood point's worth of his own vitae. The alchemical process multiplies the vitae, so that a ghoul can gain one blood point per quarter batch of the finished draught.
+*System:* The ritual takes twenty one days. For every batch prepared, the alchemist includes one blood point's worth of their own vitae. The alchemical process multiplies the vitae, so that a ghoul can gain one blood point per quarter batch of the finished draught.
 
 Vampires, however, gain only one blood point per full batch consumed. The draught's magic is limited to the fact that they can drink it without immediately regurgitating it. They can even experience the effects of the base of the draught.
+
+#### Path of Shadowcrafting
+
+Thaumaturgy Path  
+Developer: Tremere
+
+• *Out Light*: The thaumaturge dims or snuffs out nearby light sources, from a single candle up to a whole building's worth of light. Electric lights return when the power ends, but smothered fires stay out. Sunlight can't be touched.
+
+•• *Puppet Shadows*: The thaumaturge animates visible shadows so they move independently of their sources. Whatever a shadow does to another shadow carries over to the real object with feeble strength, enough to trip someone, flip a switch, or fire an unattended gun, but not to harm a person directly.
+
+••• *The Wandering Shade*: The thaumaturge's own shadow detaches and roams up to their path  rating miles away as a scout. The thaumaturge can see through it and use Puppet Shadows from its location, but their body stands motionless while they control it. Light hurts the shadow, and sunlight destroys it.
+
+•••• *Night's Veil*: The thaumaturge spreads a shadow into a zone of true night where sunlight does no harm and vampires count as being in darkness. This lets Kindred act or shelter during the day, though they still fight daytime drowsiness. At night, the zone becomes deep darkness that overrides ordinary light.
+
+••••• *Shadow Remnant*: The thaumaturge tears the shadow from an object, animal, or minor magical item, and the source crumbles to dust. The thaumaturge keeps the stolen shadow and can wield it in the shadow world, stabbing, binding, or unlocking other shadows so the effects hit their real sources. Stolen animal shadows act as semi-independent familiars. Such shadows dissipate at dawn.
 
 ## **Defiance of the Fall:**
 
@@ -94,15 +124,50 @@ There is one last mission. Participants can’t choose its difficulty. Instead, 
 
 ### **Classes:**
 
-Archivist – F Grade, Common. Keeper of what was written. Improved memory and comprehension of recorded knowledge. Upgradeable. \-X-
+Archivist – F Grade, Common. *Keeper of what was written. Improved memory and comprehension of recorded knowledge.* Upgradeable. \-X-
 
-Acolyte – F Grade, Common. Fledgling wielder of the elements. Initial proficiency with elemental magic. Upgradeable. \-XC-
+Acolyte – F Grade, Common. *Fledgling wielder of the elements. Initial proficiency with elemental magic.* Upgradeable. \-XC-
 
-Seeker – F Grade, Uncommon. Knowledge, Treasure, Power. The search never ends. Upgradeable. \-XC-
+Swordsman – F Grade, Common. Fledgling wielder of the blade. Initial proficiency with swords. Upgradeable.  \-SCX-
 
-Ritualist – F Grade, Uncommon. ??? Upgradeable. \-X-
+Bowman – F Grade, Common. *Fledgling wielder of the bow. Proficiency with ranged weaponry.* \-X-
 
-Sanguine Magus – F Grade, Rare. Every secret of the Blood, yours to know. Every drop, yours to command. Upgradeable.  
+Seeker – F Grade, Uncommon. *Knowledge, Treasure, Power. The search never ends.* Upgradeable. \-XC-
+
+Ritualist – F Grade, Uncommon. *???* Upgradeable. \-X-
+
+Elementalist – F Grade, Uncommon. *???* Upgradeable. \-CX-  
+	Upgrade of Acolyte.
+
+Marksman – F Grade, Uncommon. *???* Upgradeable. \-X-  
+	Upgrade of Bowman
+
+Blood Hunter –  F Grade, Uncommon. *???* *Proficiency with the bow and fledgling ability with hemomantic magic.* Upgradeable. \-X-  
+Divergence of Bowman  
+*Attributes:*  
+Strength \+3, \+3%. Dexterity \+3,  \+3%, Vitality \+3, \+3%.  
+Level:  \+1 Strength, \+1 Dexterity, \+1 Vitality, \+2 Free Point
+
+*Skills:*  
+Bow Mastery – Lvl. 25  
+{Offensive Skill} – Lvl. 25
+
+Hatchetman – F Grade,  Rare. *Their army is an endless forest and I’m the lumberjack.* Upgradeable. \-CX-  
+*Attributes:*  
+Strength \+10, \+10%.  
+Level: \+3 Strength, \+1 Endurance, \+1 Free Point
+
+*Skills:*  
+Axe Mastery – Lvl. 25  
+Chop – Lvl. 25  
+Forester’s Constitution – Lvl. 25  
+Loamwalker – Lvl. 35  
+Nature's Punishment – Lvl. 50  
+Hatchetman's Rage – Lvl. 60  
+Deforestation – Lvl. 75  
+Hatchetman's Spirit – Lvl. 75
+
+Sanguine Magus – F Grade, Rare. *Every secret of the Blood, yours to know. Every drop, yours to command.* Upgradeable.  
 	*Attributes:*  
 Intelligence \+10, \+10%. Vitality \+5, \+5%.  
 Level: \+3 Intelligence, \+1 Vitality, \+1 Wisdom, \+1 Free Point
@@ -117,7 +182,7 @@ Crimson Aegis – Lvl. 50
 Exsanguination – Lvl. 75  
 Arterial Sanctum – Lvl. 75
 
-Blood Matriarch – F Grade, Rare. Your blood in their veins. Your will in their hearts. Upgradeable. \-X-
+Blood Matriarch – F Grade, Rare. *Your blood in their veins. Your will in their hearts.* Upgradeable. \-X-
 
 ### **Titles:**
 
@@ -190,7 +255,7 @@ Haemic Lance – F Grade. *Blood, given shape and purpose.*
 \[\*Class\*\] \[Arcane\] \[Blood\]  
 The user condenses cosmic energy and a small amount of their own blood into a lance of hardened blood and fires it at high speed. The lance pierces well and leaves bleeding wounds that resist clotting for a short time. If enough spilled blood lies within a few meters, the user can form the lance from it instead of their own. Damage scales with Intelligence and quality of blood. Once formed, the lance is a physical object and can be blocked, deflected or dodged.  
 *Late Proficiency:* Lances have homing against opponents whose blood makes up the lance.  
-Class unlock requirements: ???
+Class unlock requirements: ??? (
 
 Fireball – F Grade. *???* \-XSC-  
 	\[\*Class\*\] \[Arcane\] \[Elemental\] \[Fire\]  
@@ -199,7 +264,8 @@ Class unlock requirements: ???
 
 Chop – F Grade. *There is greatness in simplicity.* \-XC-  
 \[\*Class\*\] \[Martial\] \[Axe\]  
-Class unlock requirements: First chop wood. Then their bodies. 10,000 (Hatchetman)
+The user condenses cosmic energy along the edge of their axe, projecting the blade out somewhat, and swings.  
+Class unlock requirements: First chop wood. Then their bodies. 10,000  (Hatchetman)
 
 Sanguine Communion – F Grade. *What the blood carries, you keep.*  
 \[Class\] \[Blood\] \[Passive\] –Dao Vision(Dissemination)  
@@ -212,6 +278,9 @@ Axe Mastery – F Grade. *Mastery is born through battle.* \-XC-
 	\[\*Class\*\] \[Martial\] \[Axe\] \[Mastery\] \[Passive\] \[\*–Dao Vision(Heaviness)\*\]  
 A Mastery Skill that provides the user a guidance system to train how to manipulate cosmic energy to use an \[Axe\] as a weapon and at higher proficiency how to incorporate appropriate Daos and other skills.  
 Class unlock requirements: Fell 1,000 enemies (Hatchetman)
+
+Bow Mastery  – F Grade. *???*  \-X-  
+	\[\*Class\*\] \[Martial\] \[Bow\] \[Mastery\] \[Passive\] \[\*–Dao Vision(Precision)\*\]
 
 Elemental Mastery – F Grade. *???* \-X-  
 \[\*Class\*\] \[Arcane\] \[Elemental\] \[Mastery\] \[Passive\]  
@@ -253,12 +322,43 @@ Class unlock requirements: ???
 \-C- : Canon Class/Title/Skill  
 \-CS- : Semi-canon Class/Title/Skill
 
+### **Dao**
+
+#### Seeds
+
+Inscription  
+Dissemination  
+Resonance  
+Shadows  
+Memory  
+Structure  
+Insight  
+Hunger  
+Trees  
+Sanctuary  
+Rot  
+Heaviness  
+Sharpness  
+Hardness  
+Precision  
+Piercing
+
+#### Fragments
+
+Blood (Resonance \+ Dissemination)  
+The Sigil (Inscription \+ Structure)  
+Erudition (Memory  \+ Insight)  
+The Eclipse (Shadows \+ Hunger)  
+Coffin  (Rot \+ Hardness)  
+Bodhi (Tree \+ Sanctuary)  
+Axe (Sharpness \+ Heaviness)  
+Bow (Piercing \+ Precision)
+
 ## **Crossover:**
 
 ### **General:**
 
-\-If a cainite evolves its race via the system it lowers its generation by three.  
-\-The Vitality stat has an effect on a cainites blood pool.
+\-The Vitality stat has an effect on a cainites blood pool (potency and size).
 
 # **Character Notes:**
 
