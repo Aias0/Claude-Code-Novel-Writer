@@ -397,6 +397,23 @@ class FileTests(unittest.TestCase):
         self.assertEqual(run(self.root, "formulas", "lyn-status", "--check")[0], 0)
         self.assertEqual(run(self.root, "catalog", "lyn-status", str(xlsx))[0], 0)
 
+    def test_google_cached_results_are_not_calculation(self):
+        wrap = lambda inner, cached: '=IFERROR(__xludf.DUMMYFUNCTION("%s"),%s)' % (inner.replace('"', '""'), cached)
+        self.assertEqual(S.normalize_formula(wrap('IF(B7="", 0, 1)', "0.0")), '=IF(B7="", 0, 1)')
+        # Google splits long formulas into "..."&"..." pieces.
+        split = '=IFERROR(__xludf.DUMMYFUNCTION("FILTER(Races"&"!D2:D10, A2:A10=""x"")"),"Indefinite")'
+        self.assertEqual(S.normalize_formula(split), '=FILTER(Races!D2:D10, A2:A10="x")')
+        self.assertIsNone(S.normalize_formula(wrap('"COMPUTED_VALUE"', '"Chosen"')))
+        self.assertEqual(S.normalize_formula("=SUM(C14:C19)"), "=SUM(C14:C19)")
+        self.assertEqual(S.normalize_formula('=IFERROR(__xludf.DUMMYFUNCTION(A1),1)'), '=IFERROR(__xludf.DUMMYFUNCTION(A1),1)')
+
+        # A new cached result (an entry changed) is no change; a changed inner formula still is.
+        old = {"formulas": {"Status": {"A7": wrap("COUNTA(B7)", "1.0"), "B30": wrap('"COMPUTED_VALUE"', '"a"')}}}
+        same = {"formulas": {"Status": {"A7": wrap("COUNTA(B7)", "2.0"), "B31": wrap('"COMPUTED_VALUE"', '"b"')}}}
+        self.assertEqual(S.calculation_diff(old, same), [])
+        moved = {"formulas": {"Status": {"A7": wrap("COUNTA(B8)", "1.0")}}}
+        self.assertEqual(S.calculation_diff(old, moved), ["CHANGED  'Status'!A7: =COUNTA(B7)  ->  =COUNTA(B8)"])
+
     def test_no_baseline_without_parity(self):
         status, bb = self.lyn_sheet()
         status[17][5] = "999"

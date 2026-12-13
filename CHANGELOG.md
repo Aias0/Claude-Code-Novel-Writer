@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.7.1 - 2026-12-13
+
+### Fixes
+- **Formula tracking ignored Google's cached results.** Google's .xlsx export wraps formulas Excel lacks as
+  `=IFERROR(__xludf.DUMMYFUNCTION("<formula>"),<cached value>)`, and the cells an array formula spills into as
+  `DUMMYFUNCTION("""COMPUTED_VALUE""")`. Both carry results, so a new title or manual on the sheet was reported as
+  `FORMULAS CHANGED`. `status_calc.py` now compares only the inner formula and drops spill cells
+  (`normalize_formula`); older baselines are normalised when compared.
+- **Placeholder braces in note headings.** `lorelib.heading_title` drops `{` and `}` (`## Ilune {BLOODLINE}'Velith`
+  is cited as `Ilune BLOODLINE'Velith`), because braces delimit provenance and such a section could not be cited.
+
 ## 5.7.0 - 2026-12-10
 
 ### Character sheet formula tracking

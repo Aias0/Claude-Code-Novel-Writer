@@ -216,3 +216,21 @@ Major conflicts and decisions that need the author. Format: `.agents/reference/l
 - new: (VtM + Defiance of the Fall.md > Setting Notes > Defiance of the Fall > Factions) Bloodline'Clan: Noz is the bloodline, Valadir the clan.
 - options: (1) apply the scheme: Ilune is of the Noz (ocular) bloodline, Velith clan, and Alu'Valadir is a bloodline of Valadir, not an offshoot; (2) apply the scheme, but Ilune does not carry the ocular bloodline's traits; (3) keep the current wording; (4) decide later
 - answer: (author, 2026-12-10) Ilune's clan gets a new bloodline, {TBD}; write her clan as {BLOODLINE}'Velith for now. Alu'Valadir is subordinate to Noz'Valadir but has a different bloodline, Alu.
+
+## Q-027 Evelyn's DotF status block in the notes now shows her state after Chosen
+- status: answered
+- kind: major-conflict
+- context: Story-notes diff (2026-12-13, diff H9-H11). The notes' Status / Defiance of the Fall table now includes Chosen and the F-Grade Cultivation Manual, with stats raised to match (the sheet's values, rounded), and no longer lists Nexus Coins. evelyn-roth#008 is the snapshot from before she receives Chosen (Q-004). Both states agree with the sheet and with ep-001 (SC-002, SC-003); the question is only which one the lore keeps. Stat changes are a MAJOR category, so #008 is unchanged until you decide.
+- affects: evelyn-roth#008
+- current: (evelyn-roth#008, notes) Level 1, Titles Deliberate Death, Scholar of the Blood, Collector of Secrets; STR 5, DEX 7, END 5, VIT 10, INT 26, WIS 20, LCK 11; Free Points 2; Nexus Coins 0.
+- new: (VtM + Defiance of the Fall.md > Character Notes > Evelyn Roth > Status / Defiance of the Fall) Titles + Chosen; Cultivation Manual: F-Grade Cultivation Manual; STR 10, DEX 12, END 10, VIT 15, INT 32, WIS 26, LCK 16; Free Points 2; Nexus Coins row removed.
+- options: (1) keep #008 as the pre-Chosen snapshot and add a second block for her state after ep-001 s05; (2) replace #008's values with the new ones; (3) decide later
+- answer: (author, 2026-12-13) (1) keep #008 as the pre-Chosen snapshot and add a second block for her state after ep-001 s05 (evelyn-roth#067).
+
+## Q-028 What does the -XC- marker on Ultimate Reaper mean?
+- status: answered
+- kind: decision
+- context: Story-notes diff (2026-12-13, diff H8) adds "Ultimate Reaper: -XC-". The notation legend defines -X- (Evelyn doesn't have or won't get it) and -C- (canon), but not -XC-. In DotF canon the title is one Zac gains (dotf-wiki > Ultimate Reaper).
+- affects: titles#021, notation-legend
+- options: (1) -X- and -C- together: canon, and Evelyn won't get it; add -XC- to the legend; (2) something else (say what); (3) decide later
+- answer: (author, 2026-12-13) (1) -X- and -C- together: canon, and Evelyn won't get it (notation-legend#004).

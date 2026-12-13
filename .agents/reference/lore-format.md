@@ -114,7 +114,8 @@ The `{...}` at the end of every fact holds pipe-separated fields:
   The section path is the document's heading titles joined with ` > `, normalised the way
   `lorelib.heading_title` does it: drop markdown emphasis and escapes and a trailing colon, and write a `|` in a
   heading as `/` (`### **Status \| World of Darkness**` becomes `Status / World of Darkness`), because `|`
-  separates provenance fields. A source may go one level deeper than the headings to name a bold label or list
+  separates provenance fields. Braces around placeholders are dropped for the same reason (`## **Ilune {BLOODLINE}'Velith**`
+  becomes `Ilune BLOODLINE'Velith`). A source may go one level deeper than the headings to name a bold label or list
   item (`... > Tutorial > Rewards after the first mission`). `lore_tool.py check` rejects unknown provenance fields.
 - **ref**: the DotF reference passages a fact draws on, separated by `; `: `dotf-wiki > <Page> > <Section>` or
   `dotf-book-N > Chapter M: <Title>` (anchors from `dotf_wiki.py find` / `dotf_books.py find`). Add it to every fact

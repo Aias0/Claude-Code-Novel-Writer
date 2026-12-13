@@ -198,6 +198,11 @@ class LoreToolTests(unittest.TestCase):
         self.assertEqual(paths[4], "Notes > Status / World")
         self.assertEqual(paths[7], "Notes > Status / World > Sub")
 
+    def test_heading_placeholders_lose_their_braces(self):
+        # Braces delimit provenance, so a placeholder in a heading must not carry them into a source anchor.
+        self.assertEqual(L.heading_title("**Ilune {BLOODLINE}'Velith**"), "Ilune BLOODLINE'Velith")
+        self.assertEqual(L.section_paths(["# Notes", "#### {NAME}:", "x"])[2], "Notes > NAME")
+
 
 class BaselineTests(unittest.TestCase):
     DOC = "# Characters\n## Kat\nKat is a pilot.\nShe was born in 1986.\n## Places\nThe Gate.\n"

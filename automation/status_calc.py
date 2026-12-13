@@ -137,8 +137,55 @@ def read_xlsx(path: Path) -> dict[str, list[list[str]]]:
     return tabs
 
 
+DUMMY_PREFIX = "=IFERROR(__xludf.DUMMYFUNCTION("
+
+
+def normalize_formula(text: str) -> str | None:
+    """Google's .xlsx export wraps formulas Excel lacks as =IFERROR(__xludf.DUMMYFUNCTION("<formula>"),<cached value>).
+    The cached value is a result, not calculation, so keep only the inner formula. The cells an array formula spills
+    into export as DUMMYFUNCTION(<"COMPUTED_VALUE" as a string literal>) and hold nothing but a result: None drops them."""
+    if not text.startswith(DUMMY_PREFIX):
+        return text
+    s, i, parts = text, len(DUMMY_PREFIX), []
+    while i < len(s) and s[i] == '"':
+        j, buf = i + 1, []
+        while j < len(s):
+            if s[j] == '"':
+                if s.startswith('""', j):
+                    buf.append('"')
+                    j += 2
+                    continue
+                break
+            buf.append(s[j])
+            j += 1
+        parts.append("".join(buf))
+        i = j + 1
+        if s.startswith("&", i):
+            i += 1
+            continue
+        break
+    if not parts or not s.startswith("),", i):
+        return text  # not the shape Google exports: compare it verbatim
+    inner = "".join(parts)
+    return None if inner == '"COMPUTED_VALUE"' else "=" + inner
+
+
+def normalize_formulas(formulas: dict[str, dict[str, str]]) -> dict[str, dict[str, str]]:
+    out: dict[str, dict[str, str]] = {}
+    for tab, cells in formulas.items():
+        kept = {}
+        for cell, text in cells.items():
+            norm = normalize_formula(text)
+            if norm is not None:
+                kept[cell] = norm
+        if kept:
+            out[tab] = kept
+    return out
+
+
 def read_formulas(path: Path) -> dict[str, dict[str, str]]:
-    """Every formula of an .xlsx export: {tab: {cell: '=formula'}}. Shared and array formulas keep their group."""
+    """Every formula of an .xlsx export: {tab: {cell: '=formula'}}. Shared and array formulas keep their group.
+    Google's cached results are stripped (normalize_formula)."""
     with zipfile.ZipFile(path) as z:
         rels = {r.get("Id"): r.get("Target") for r in ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))}
         out: dict[str, dict[str, str]] = {}
@@ -159,7 +206,7 @@ def read_formulas(path: Path) -> dict[str, dict[str, str]]:
                 cells[c.get("r")] = text
             if cells:
                 out[sheet.get("name")] = cells
-    return out
+    return normalize_formulas(out)
 
 
 def tab_cell(tabs: dict, ref: str) -> str:
@@ -251,7 +298,8 @@ def save_baseline(root: Path, doc_id: str, calculation: dict, source_sha256: str
 def calculation_diff(old: dict, new: dict) -> list[str]:
     """Readable differences between two calculation fingerprints (formulas cell by cell, then bonus tab headers)."""
     lines = []
-    of, nf = old.get("formulas", {}), new.get("formulas", {})
+    # Baselines saved before normalize_formula existed still hold Google's cached results.
+    of, nf = normalize_formulas(old.get("formulas", {})), normalize_formulas(new.get("formulas", {}))
     for tab in sorted(set(of) | set(nf), key=lambda t: (t not in nf, t)):
         a, b = of.get(tab, {}), nf.get(tab, {})
         if tab not in of:

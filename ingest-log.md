@@ -763,3 +763,40 @@ Facts the draft establishes, tagged drafted:ep-001. No inbox file.
 ### Summary
 
 0 files ingested · 8 ADDED · 2 STATUS pending
+
+## Run 2026-12-13: VtM + Defiance of the Fall.md (sha256 a2c47cc62804) diff ingest
+Pulled by /sync-docs (story-notes, modified 2026-12-13T03:31:14Z). Baseline sha256 ff26c85fcc40; 17 hunks, 1 renamed/moved section, 2 moved lines.
+- UPDATED titles#007 (diff H1, H2) ; before: "second in the world ... Heir of Dao (first in world ...); Child of Dao (third in world ..." ; after: "second in your world ... (first in your world ...) ... (third in your world ..."
+- ADDED titles#016 Heaven's Triumvirate -> lore/systems/titles.md (diff H3) (src: VtM + Defiance of the Fall.md > Setting Notes > Defiance of the Fall > Titles; ref: dotf-wiki > Heaven's Triumvirate)
+- UPDATED titles#010 (diff H4) ; added variant "??? (name {TBD}): become a Lord in your world; All Stats +5"
+- ADDED titles#017 unnamed spirit-tool title and variant (diff H5) (src: ... > Titles)
+- UPDATED titles#013 (diff H5, H6, H7) ; before: "Rune Progenitor: ... Base Attributes +50, All Stats +5%." ; after: "Base Attributes +[Variant Bonus], All Stats +5%. Variants (-SC-): Runebreaker (+25); Runebinder (+50; -C-); Runemaster (+75)." ; the notes now list Runebinder as a variant of Rune Progenitor
+- UPDATED titles#012 (diff H5, H6) ; before: "Runebinder (-C-) ... Variants (-SC-): Runebreaker ...; Runemaster ..." ; after: "Runebinder (-C-) ... Base Attributes +50. A variant of Rune Progenitor (see titles#013)." ; variants moved to titles#013
+- UPDATED titles#014, titles#015 (diff H7, H8) ; Fractalbinder is now listed as a variant of Fractal Progenitor ; values unchanged
+- ADDED titles#018 The Big 500, titles#019 Omnidextrous, titles#020 Promising Specialist / Specialist / Singular Specialist (diff H8) (src: ... > Titles; ref: dotf-wiki > The Big 500; Omnidextrous; Specialist Title Series)
+- ADDED titles#021 Ultimate Reaper (diff H8) (src: ... > Titles; ref: dotf-wiki > Ultimate Reaper) | conflict: Q-028
+- QUEUED Q-028 meaning of the -XC- marker (titles#021)
+- QUEUED Q-027 Evelyn's DotF status table now shows her post-Chosen state (diff H9, H10, H11) ; evelyn-roth#008 kept unchanged with | conflict: Q-027 ; H9 race "[F] Cainite" already present in #008 (no-op)
+- SKIPPED diff H12-H16: bold labels (History, Personality/Demeanor, Appearance, Activities, Miscellaneous) became ### headings; formatting only, no fact text changes
+- SKIPPED section rename "Evelyn Roth > Strengths & Failure Modes -> History": a false match caused by H12; the Strengths & Failure Modes heading still exists and evelyn-roth#009-#019, timeline#007 and the-prince#001 are still correctly anchored there; no ANCHOR-UPDATED
+- SKIPPED moved lines (Rune Progenitor, 2 lines, same section): content unchanged
+- SKIPPED diff H17 "Scion of clan {BLOODLINE}'Velith": duplicate of eternal-clan-heiress#002, #010
+- MERGED eternal-clan-heiress#007 <- "She has the Blood Hunter class." (diff H17) ; source added: VtM + Defiance of the Fall.md > Character Notes > Ilune BLOODLINE'Velith > History
+- ADDED eternal-clan-heiress#011 daughter of the current clan head; not the heir, her older sister is (diff H17) (src: ... > Ilune BLOODLINE'Velith > History)
+- AUTO-RESOLVED eternal-clan-heiress summary line ; "heiress" refined by the new note that she is not the heir ; kept: "Scion of an Eternal Clan branch (not its heir)" ; discarded variant recorded here: "Eternal Clan heiress" ; slug and alias "Eternal Clan Heiress" kept (IDs never change)
+- ADDED eternal-clan-heiress#012 retinue (diff H17) (src: ... > Ilune BLOODLINE'Velith > Retinue)
+- UPDATED eternal-clan-heiress#004 (diff H17) ; before: "Entourage composition {TBD}." ; after: "Entourage (retinue): see eternal-clan-heiress#012."
+- ADDED character.servant-lich (new entity) servant-lich#001-#004 (diff H17) (src: ... > Retinue; ref: dotf-wiki > Eternal Clan > Known Clans and Lineages; dotf-wiki > Lich)
+- ADDED character.tank-warrior (new entity) tank-warrior#001-#003 (diff H17) (src: ... > Retinue; ref: dotf-wiki > Corpse Lords and Corpse Lord Nobles > Corpse Lords; dotf-wiki > The Ladder)
+- NOTE source anchors drop placeholder braces: "Ilune {BLOODLINE}'Velith" is cited as "Ilune BLOODLINE'Velith" (lorelib.heading_title; braces delimit provenance)
+- BASELINE "VtM + Defiance of the Fall.md" saved (sha256 a2c47cc62804)
+
+### Summary
+
+1 file diff-ingested (17 hunks) · 11 ADDED (2 new entities) · 7 UPDATED · 1 MERGED · 1 AUTO-RESOLVED · 2 QUEUED (Q-027, Q-028) · 5 SKIPPED
+
+## Run 2026-12-13: /sync-docs
+- SHEET lyn-status read: no changes since the last read; no pending status changes to push
+- CATALOGUE lyn-status refreshed; PARITY OK ; "FORMULAS CHANGED" (39 cells) was a false positive: Google's cached results (__xludf.DUMMYFUNCTION wrappers and spill cells), not formula changes. status_calc.py now ignores them; formulas re-accepted (0 changes)
+- RESOLVED-BY-USER Q-027 -> (1) keep both ; ADDED evelyn-roth#067 (post-Chosen status block) ; conflict marker removed from evelyn-roth#008
+- RESOLVED-BY-USER Q-028 -> (1) -X- plus -C- ; ADDED notation-legend#004 ; UPDATED titles#021 marker text ; conflict marker removed

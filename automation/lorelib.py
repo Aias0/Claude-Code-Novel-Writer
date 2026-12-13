@@ -289,9 +289,9 @@ SOURCE_HEADING_RE = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 
 def heading_title(raw: str) -> str:
     """Normalise a source-document heading for use in a source anchor (see lore-format.md > Source anchors).
-    Markdown emphasis and escapes are dropped, a trailing colon is removed, and '|' becomes '/'
-    because '|' separates provenance fields."""
-    title = raw.replace("\\", "")
+    Markdown emphasis and escapes are dropped, a trailing colon is removed, '|' becomes '/' because '|' separates
+    provenance fields, and the braces of placeholders ('{BLOODLINE}') are dropped because braces delimit provenance."""
+    title = raw.replace("\\", "").replace("{", "").replace("}", "")
     title = re.sub(r"[*_`]+", "", title)
     title = re.sub(r"\s*\|\s*", " / ", title)
     title = re.sub(r"\s+", " ", title).strip().rstrip(":").strip()

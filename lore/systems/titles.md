@@ -2,11 +2,11 @@
 id: system.titles
 type: system
 name: Title catalog
-aliases: [Deliberate Death, Scholar of the Blood, Collector of Secrets, Chosen, Tutorial Participant, Tutorial Rookie, Tutorial Novice, Tutorial Trainee, Apex Trainee, Progeny of Dao, Heir of Dao, Child of Dao, Chosen of Dao, Scion of Dao, Genesis Primogenitor, Progenitor Noblesse, Crafting Savant, Runebinder, Runebreaker, Runemaster, Rune Progenitor, Fractalbinder, Fractal Progenitor]
+aliases: [Deliberate Death, Scholar of the Blood, Collector of Secrets, Chosen, Tutorial Participant, Tutorial Rookie, Tutorial Novice, Tutorial Trainee, Apex Trainee, Progeny of Dao, Heir of Dao, Child of Dao, Chosen of Dao, Scion of Dao, Genesis Primogenitor, Progenitor Noblesse, Crafting Savant, Runebinder, Runebreaker, Runemaster, Rune Progenitor, Fractalbinder, Fractal Progenitor, Heaven's Triumvirate, The Big 500, Omnidextrous, Promising Specialist, Specialist, Singular Specialist, Ultimate Reaper]
 ---
 # Title catalog
 
-> DotF reference: [DotF wiki: Chosen](../../reference/dotf-wiki/pages/chosen.md), [DotF wiki: Apex Trainee](../../reference/dotf-wiki/pages/apex-trainee.md), [DotF wiki: Child of Dao](../../reference/dotf-wiki/pages/child-of-dao.md), [DotF wiki: Scion of Dao](../../reference/dotf-wiki/pages/scion-of-dao.md), [DotF wiki: Progenitor Noblesse](../../reference/dotf-wiki/pages/progenitor-noblesse.md), [DotF wiki: Runebinder](../../reference/dotf-wiki/pages/runebinder.md)
+> DotF reference: [DotF wiki: Chosen](../../reference/dotf-wiki/pages/chosen.md), [DotF wiki: Apex Trainee](../../reference/dotf-wiki/pages/apex-trainee.md), [DotF wiki: Child of Dao](../../reference/dotf-wiki/pages/child-of-dao.md), [DotF wiki: Scion of Dao](../../reference/dotf-wiki/pages/scion-of-dao.md), [DotF wiki: Progenitor Noblesse](../../reference/dotf-wiki/pages/progenitor-noblesse.md), [DotF wiki: Runebinder](../../reference/dotf-wiki/pages/runebinder.md), [DotF wiki: Heaven's Triumvirate](../../reference/dotf-wiki/pages/heavens-triumvirate.md), [DotF wiki: The Big 500](../../reference/dotf-wiki/pages/the-big-500.md), [DotF wiki: Omnidextrous](../../reference/dotf-wiki/pages/omnidextrous.md), [DotF wiki: Specialist Title Series](../../reference/dotf-wiki/pages/specialist-title-series.md), [DotF wiki: Ultimate Reaper](../../reference/dotf-wiki/pages/ultimate-reaper.md)
 
 Markers: see notation-legend.
 
@@ -24,15 +24,27 @@ Markers: see notation-legend.
 
 ## Dao titles
 
-- [titles#007] Progeny of Dao (-SC-): second in the world to attain enlightenment and create a Dao Seed. All Stats +10, All Stats +10%. Variants: Heir of Dao (first in world; All Stats +15, +15%); Child of Dao (third in world; All Stats +5, +5%; -C-); Chosen of Dao (any later; All Stats +5; -C-). (see [DotF wiki: Child of Dao](../../reference/dotf-wiki/pages/child-of-dao.md)) {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Titles | ref: dotf-wiki > Child of Dao}
+- [titles#007] Progeny of Dao (-SC-): second in your world to attain enlightenment and create a Dao Seed. All Stats +10, All Stats +10%. Variants: Heir of Dao (first in your world; All Stats +15, +15%); Child of Dao (third in your world; All Stats +5, +5%; -C-); Chosen of Dao (any later; All Stats +5; -C-). (see [DotF wiki: Child of Dao](../../reference/dotf-wiki/pages/child-of-dao.md)) {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Titles | ref: dotf-wiki > Child of Dao}
 - [titles#008] Scion of Dao (-C-): attain five different Dao Seeds while still F-Grade. All Stats +5. (see [DotF wiki: Scion of Dao](../../reference/dotf-wiki/pages/scion-of-dao.md)) {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Titles | ref: dotf-wiki > Scion of Dao}
+- [titles#016] Heaven's Triumvirate: attain three Dao Fragments while still F-Grade. All Stats +5, All Stats +5%, Effect of Attributes +5%. (see [DotF wiki: Heaven's Triumvirate](../../reference/dotf-wiki/pages/heavens-triumvirate.md)) {notes | VtM + Defiance of the Fall.md > Setting Notes > Defiance of the Fall > Titles | ref: dotf-wiki > Heaven's Triumvirate}
 
 ## Other titles
 
 - [titles#009] Genesis Primogenitor: first among your race to reproduce. All Stats +5, Vitality +5. {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Titles}
-- [titles#010] Progenitor Noblesse (-C-): first to become a Lord in your world. All Stats +10. (see [DotF wiki: Progenitor Noblesse](../../reference/dotf-wiki/pages/progenitor-noblesse.md)) {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Titles | ref: dotf-wiki > Progenitor Noblesse}
+- [titles#010] Progenitor Noblesse (-C-): first to become a Lord in your world. All Stats +10. Variant: ??? (name {TBD}): become a Lord in your world; All Stats +5. (see [DotF wiki: Progenitor Noblesse](../../reference/dotf-wiki/pages/progenitor-noblesse.md)) {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Titles | ref: dotf-wiki > Progenitor Noblesse}
 - [titles#011] Crafting Savant: craft a graded tool without having a crafting class. All Stats +10, Effect of Attributes +5%. {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Titles}
-- [titles#012] Runebinder (-C-): manually evolve a skill while in E-Grade. Base Attributes +50. Variants (-SC-): Runebreaker (evolved skill degraded to a lower tier; Base Attributes +25); Runemaster (evolved skill elevated to a higher tier; Base Attributes +75). (see [DotF wiki: Runebinder](../../reference/dotf-wiki/pages/runebinder.md)) {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Titles | ref: dotf-wiki > Runebinder}
-- [titles#013] Rune Progenitor: first in your world to manually evolve a skill. Base Attributes +50, All Stats +5%. {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Titles}
-- [titles#014] Fractalbinder (-SC-): manually create a new skill fractal. Base Attributes +100, All Stats +5%. {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Titles}
-- [titles#015] Fractal Progenitor: first in your world to manually create a new skill fractal. Base Attributes +100, All Stats +10%. {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Titles}
+- [titles#017] ??? (name {TBD}): first in your world to craft a spirit tool. Bonus {TBD}. Variant: ??? (name {TBD}): craft a spirit tool; bonus {TBD}. {notes | VtM + Defiance of the Fall.md > Setting Notes > Defiance of the Fall > Titles}
+- [titles#012] Runebinder (-C-): manually evolve a skill while in E-Grade. Base Attributes +50. A variant of Rune Progenitor (see titles#013). (see [DotF wiki: Runebinder](../../reference/dotf-wiki/pages/runebinder.md)) {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Titles | ref: dotf-wiki > Runebinder}
+- [titles#013] Rune Progenitor: first in your world to manually evolve a skill. Base Attributes +[Variant Bonus], All Stats +5%. Variants (-SC-): Runebreaker (evolved skills degraded to a lower tier; Base Attributes +25); Runebinder (titles#012; Base Attributes +50; -C-); Runemaster (evolved skill elevated to a higher tier; Base Attributes +75). {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Titles}
+- [titles#014] Fractalbinder (-SC-): manually create a new skill fractal. Base Attributes +100, All Stats +5%. A variant of Fractal Progenitor (see titles#015). {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Titles}
+- [titles#015] Fractal Progenitor: first in your world to manually create a new skill fractal. Base Attributes +100, All Stats +10%. Variant: Fractalbinder (titles#014). {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Titles}
+
+## Attribute titles
+
+- [titles#018] The Big 500 (-C-): first in your world to reach 500 total attributes. All Stats +2. Variant: ??? (name {TBD}): reach 500 total attributes; bonus {TBD}. (see [DotF wiki: The Big 500](../../reference/dotf-wiki/pages/the-big-500.md)) {notes | VtM + Defiance of the Fall.md > Setting Notes > Defiance of the Fall > Titles | ref: dotf-wiki > The Big 500}
+- [titles#019] Omnidextrous (-C-): attain over 100 points in all attributes during F-Grade. Effect of Attributes +5%. (see [DotF wiki: Omnidextrous](../../reference/dotf-wiki/pages/omnidextrous.md)) {notes | VtM + Defiance of the Fall.md > Setting Notes > Defiance of the Fall > Titles | ref: dotf-wiki > Omnidextrous}
+- [titles#020] Promising Specialist (-C-): reach 1000 points in a single attribute before evolving to E-Grade. All Stats +5, [Highest Stat] +5%. Variants (-C-): Specialist (reach 10,000 points in a single attribute before evolving to D-Grade; [Highest Stat] +5%); Singular Specialist (reach 20,000 points in a single attribute before reaching D-Grade; All Stats +10, [Highest Stat] +5%, All Attributes +5%). (see [DotF wiki: Specialist Title Series](../../reference/dotf-wiki/pages/specialist-title-series.md)) {notes | VtM + Defiance of the Fall.md > Setting Notes > Defiance of the Fall > Titles | ref: dotf-wiki > Specialist Title Series}
+
+## Combat titles
+
+- [titles#021] Ultimate Reaper (-XC-): first in your world to kill a boss-ranked entity solo. All Stats +5, All Stats +10%. Marker -XC-: canon, and Evelyn won't get it (notation-legend#004). (see [DotF wiki: Ultimate Reaper](../../reference/dotf-wiki/pages/ultimate-reaper.md)) {notes | VtM + Defiance of the Fall.md > Setting Notes > Defiance of the Fall > Titles; questions.md > Q-028 | ref: dotf-wiki > Ultimate Reaper}

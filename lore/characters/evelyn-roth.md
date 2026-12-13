@@ -58,6 +58,27 @@ Protagonist. Tremere thaumaturge flung from the World of Darkness onto Earth sho
 | Free Points | 2 |
 | Nexus Coins | 0 |
 
+### [evelyn-roth#067] Defiance of the Fall status at Level 1, after she receives Chosen and the F-Grade Cultivation Manual (ep-001 s04-s05; SC-002, SC-003) {notes | VtM + Defiance of the Fall.md > Character Notes > Evelyn Roth > Status / Defiance of the Fall; questions.md > Q-027}
+
+Stats as rounded in the notes; the sheet holds the exact values.
+
+| Field | Value |
+| --- | --- |
+| Level | 1 |
+| Class | none |
+| Race | [F] Cainite |
+| Alignment | [Earth] Human |
+| Titles | Deliberate Death, Scholar of the Blood, Collector of Secrets, Chosen |
+| Cultivation Manual | F-Grade Cultivation Manual |
+| Strength | 10 |
+| Dexterity | 12 |
+| Endurance | 10 |
+| Vitality | 15 |
+| Intelligence | 32 |
+| Wisdom | 26 |
+| Luck | 16 |
+| Free Points | 2 |
+
 ## The whole person
 
 - [evelyn-roth#054] Her curiosity and drive to learn are her own: she is curious by nature and would want to learn regardless. Adelheid's cache is the origin point that set her on the path of magic, not the sole source of her motivation. {notes | questions.md > Q-018}

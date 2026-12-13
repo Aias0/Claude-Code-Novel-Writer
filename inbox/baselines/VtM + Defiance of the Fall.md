@@ -28,7 +28,8 @@ Thaumaturgical Countermagic:
 As written in the rules expect its performance is worse against anything that isn’t Thaumaturgy or Hermetic Magic.
 
 Movement of the Mind:  
-As written in the rules.  
+As written in the rules.
+
 Path of Warding:  
 As written in the rules.
 
@@ -219,39 +220,63 @@ Tutorial Novice: ??? \[Variable Bonus\]
 Tutorial Trainee: ??? \[Variable Bonus\]  
 Apex Trainee: Highest performing Tutorial taker for their race. \[Variable Bonus\] \-C-  
 Progeny of Dao: \-SC-  
-	Second in world to attain enlightenment and create a Dao seed.  
+	Second in your world to attain enlightenment and create a Dao seed.  
 	All Stats \+10, All Stats \+10%  
 	*Variants:*   
-Heir of Dao: First in world to attain enlightenment and create a Dao seed. All Stats \+15, All Stats \+15%  
-Child of Dao: Third in world to attain enlightenment and create a Dao seed. All Stats \+5, All Stats \+5% \-C-  
+Heir of Dao: First in your world to attain enlightenment and create a Dao seed. All Stats \+15, All Stats \+15%  
+Child of Dao: Third in your world to attain enlightenment and create a Dao seed. All Stats \+5, All Stats \+5% \-C-  
 Chosen of Dao: Attain enlightenment and create a Dao seed.  All Stats \+5 \-C-  
 Scion of Dao: \-C-  
 	Attain five different Dao Seeds while still at F-Grade.  
 	All Stats \+5  
+Heaven's Triumvirate:  
+Attain three Dao Fragments while still at F-Grade.  
+All Stats \+5. All Stats \+5%. Effect of Attributes \+5%  
 	Genesis Primogenitor:  
 	First among your race to reproduce.  
 All Stats \+5, Vitality \+5  
 Progenitor Noblesse: \-C-  
 	First to become a Lord in your world.  
 	All Stats \+10  
+	*Variants:*  
+		???: Become a Lord in your world. All Stats \+5  
 Crafting Savant:  
  	Craft a graded tool without having a crafting class.  
 	All Stats \+ 10, Effect of Attributes \+5%  
-Runebinder: \-C-  
-	Manually evolve a skill while in E-grade.  
-	Base Attributes \+50  
+???:  
+	First in your world to craft a spirit tool.  
+	\[Bonus\]  
+	*Variants:*  
+	???: Craft a spirit tool. \[Bonus\]  
+Rune Progenitor:  
+	First in your world to manually evolve a skill.  
+Base Attributes \+\[Variant Bonus\], All stats \+5%  
 *Variants:*  \-SC-  
 Runebreaker: Evolved skills degraded to a lower tier. Base Attributes \+25  
+Runebinder: Manually evolve a skill while in E-grade. Base Attributes \+50 \-C-  
 Runemaster: Evolved skill elevated to a higher tier. Base Attributes \+75  
-	Rune Progenitor:  
-		First in your world to manually evolve a skill.  
-Base Attributes \+50, All stats \+5%  
-	Fractalbinder: \-SC-  
-		Manually create a new skill fractal.  
-		Base Attributes \+100, All stats \+5%  
 	Fractal Progenitor:  
 		First in your world to manually create a new skill fractal.  
-		Base Attributes \+100, All stats \+10%
+		Base Attributes \+100, All stats \+10%  
+		*Variants:*  
+Fractalbinder: Manually create a new skill fractal. Base Attributes \+100, All stats \+5% \-SC-  
+The Big 500: \-C-  
+	First in your world to reach 500 total attributes.  
+All stats \+2  
+*Variants:*  
+	???: Reach 500 total attributes. \[Bonus\]  
+Omnidextrous: \-C-  
+	Attain over a hundred points in all attributes during F-Grade.  
+Effect of Attributes \+5%  
+Promising Specialist: \-C-  
+Reach 1000 points in a single attribute before evolving to E-Grade.  
+All Stats \+5, \[Highest Stat\] \+5%  
+*Variants:* \-C-  
+Specialist: Reach 10,000 points in a single attribute before evolving to D-Grade. Reward: \[Highest Stat\] \+5%   
+Singular Specialist: Reach 20,000 points in a single attribute before reaching D-grade. Reward: All Stats \+10, \[Highest Stat\] \+5%, All Attributes \+5%  
+Ultimate Reaper: \-XC-  
+First to kill a boss ranked entity solo in your world.  
+All Stats \+5, All Stats \+10%
 
 ### **Skills:**
 
@@ -412,18 +437,18 @@ Bow (Piercing \+ Precision)
 | :---- | :---- |
 | **Level:** | 1 |
 | **Class:** | — |
-| **Race:** | \[F\] Vampire(Cainite) |
+| **Race:** | \[F\] Cainite |
 | **Alignment:** | \[Earth\] Human |
-| **Titles:** | Deliberate Death, Scholar of the Blood, Collector of Secrets |
-| **Strength:** | 5 |
-| **Dexterity:** | 7 |
-| **Endurance:** | 5 |
-| **Vitality:** | 10 |
-| **Intelligence:** | 26 |
-| **Wisdom:** | 20 |
-| **Luck:** | 11 |
+| **Titles:** | Deliberate Death, Scholar of the Blood, Collector of Secrets, Chosen |
+| **Cultivation Manual:** | F-Grade Cultivation Manual |
+| **Strength:** | 10 |
+| **Dexterity:** | 12 |
+| **Endurance:** | 10 |
+| **Vitality:** | 15 |
+| **Intelligence:** | 32 |
+| **Wisdom:** | 26 |
+| **Luck:** | 16 |
 | **Free Points:** | 2 |
-| **Nexus Coins:** | 0 |
 
 ### **Strengths & Failure Modes:**
 
@@ -447,7 +472,8 @@ Flaws:
 * \[Minor\] Short with people. She explains in shorthand, assumes others know what she knows, and gets visibly impatient when they don't. Her focus reads as distance, and she's bad at small talk. People who don't know her often take her as dismissive or arrogant, and they're only half wrong.  
 * \[Minor/Comedic\] *She’s bad at naming things* and defaults to boring, literal names. (Example: she called a ritual that makes a blood-infused drink “Create Blood Draught” rather than something like “The Elixir of Sanguine Vivacity.”) A small running gag: when she does name something with care, she  typically steals names from history or myth.
 
-**History:**  
+### **History:**
+
 Evelyn Roth was born in 1986 and grew up in Lincoln Square, on Chicago's North Side. Her mother, Catherine (née Ashby), came from an old Anglo-American family with English roots older than anyone could remember. Her father, Martin, was the grandson of German immigrants who left Mainz in 1927 with an infant son, Friedrich. When Evelyn was small, they still spoke German at Friedrich's table.
 
 Her grandfather died when she was sixteen. While helping clear out his house, she found a locked trunk at the back of the attic: books, papers, a ritual knife, a carved staff, and an intricate pendant. She assumed at first it was all his. The inscriptions and a dated, signed grimoire said otherwise. Everything had belonged to his mother, Adelheid, whom the family remembered only as stern, bookish, and dead before Evelyn was born. One of the books was a plain primer on Hermetic magic. Half out of grief and half on a dare to herself, she tried one of its simplest rites, a finding. It led her to her grandfather's wedding ring, missing for two years.
@@ -460,7 +486,8 @@ Her father eventually pushed her into university, and in 2006 she started studyi
 
 She'd heard enough about the Tremere to know they existed and that they were magicians. Over several weeks she mapped where her divinations failed across the city, plotted the dead zones, and triangulated them to a single building. Then one night she walked up to the door and asked to speak to whoever was in charge. Mortals who find a chantry usually leave without the memory, if they leave at all. The Regent, Abraham DuSable, met her himself. She showed him what she could do and asked him outright for the Embrace. Her talent impressed him. Her willingness impressed him more. He got leave from the Prince and Embraced her himself before the month was out. She was twenty-one.
 
-**Personality/Demeanor:**  
+### **Personality/Demeanor:**
+
 Evelyn is composed and methodical. Left alone, she settles into quiet, focused competence. She's very intelligent and knows it. Her arrogance is understated: she assumes she's thought further ahead than most people in the room, and that she's usually right. It comes out as mild impatience, short explanations, and a habit of assuming people know more than they do. It doesn't come out as cruelty.
 
 Under the composure is a dreamer she rarely lets anyone see. The sixteen-year-old who wanted to master every magic in the world never went away. She just learned to work under a ceiling. The Embrace raised the ceiling and took away the clock, and she counts that as the best deal she's ever made. She doesn't regret it or miss the sun. To her, immortality isn't a curse. It's what the work she actually wants to do requires.
@@ -477,12 +504,14 @@ She has a fierce, private attachment to a woman she never met. Adelheid's grimoi
 
 Her humor is dry and precise, and it usually comes out with no sign she knows she's being funny. It leans toward flat, clinical remarks about absurd situations. She rarely laughs at her own jokes and is sometimes surprised when others do. She isn't warm by default, but she isn't cold either. She's focused, and to people who aren't used to it, focus looks like distance.
 
-**Appearance:**  
+### **Appearance:**
+
 Evelyn is a pale young woman, a little taller than average, with dark shoulder-length hair in loose waves swept heavily to one side, partly covering her forehead. Her features are sharp and narrow: pronounced cheekbones, dark brows, focused eyes. Her lips usually sit in a restrained line, though her mouth slips easily into something faintly sardonic.
 
 She usually wears a close-cut, knee-length charcoal wool coat, single-breasted, with a high collar she turns up against the wind off the lake. Under it: a black waistcoat over a dove-gray shirt buttoned to the throat, no tie, dark tailored trousers, and flat black leather boots she can actually run in. A leather component pouch hangs at her right hip, her pistol sits in a shoulder holster under the coat, and Adelheid's athame rides in a sheath at the small of her back. Her only jewelry is her great-grandmother's pendant on a fine chain, usually tucked under her shirt. For formal Elysium she trades the coat and waistcoat for a long black tailored jacket, and that's as far as she'll go.
 
-**Activities:**  
+### **Activities:**
+
 Most of Evelyn's nights belong to the court. As Court Ritualist she performs rituals for the Camarilla: wards for Elysium and havens, divinations, rituals of investigation and binding. She advises the Prince on occult matters, which mostly means explaining, patiently and more than once, why something can or can't be done. When the domain has to deal with other supernatural groups, especially mages, the Prince often sends her instead of the Sheriff, since she can tell what she's facing and talk to it before anyone has to fight it. She's happy to go. It's the closest her office gets to fieldwork, and the city's most interesting problems tend to sit where Kindred and mage territory overlap.
 
 The office gives her almost no hard power, but she's built real soft power: the Prince's ear, a reputation for being right, and a long list of Kindred who owe her for wards, answers, and quiet problems handled quietly. She's no master politician. Still, nine years of watching the upper levels of the Camarilla up close have taught her how the domain and the wider Sect are actually run. She has a mix of respect and contempt for the gap between how they say they work and how they do.
@@ -493,7 +522,8 @@ Her real work happens in whatever hours she can steal. She puts every scrap of k
 
 Known to none but a few of her most loyal ghouls, Evelyn has taken up the practice of Infernalism, though she would insist on calling it Demonology. The distinction matters to her: she does not bargain with the Fallen for power, only for knowledge. Those kindred who can answer her questions about the origins of the Cainites and the pre-Flood world are few, and are by turns deep in torpor, hostile, uncaring, or some combination of the three. The Fallen are simply more forthcoming. She maintains contact with the Cryptics, trading information and lending her aid in the summoning of greater fallen, in return for the secrets she cannot acquire by any safer means.
 
-**Miscellaneous:**  
+### **Miscellaneous:**
+
 **Memory.** The Primer's later chapters included memory exercises drawn from the Notary Art. More digging eventually turned up a copy of the Notary Art itself, and she practiced it until it became second nature. It never gave her Solomon's fabled clairvoyance, but years of discipline left her with a near-eidetic memory. The catch is intent: she has to deliberately commit something to memory as it happens for it to stick in full detail. Even then, it only works reliably when she's calm and clear-headed. Mental impairment, overt supernatural influence, life-or-death stress, distraction, or focus on something else can all throw it off.
 
 **Adelheid's Cache (as Evelyn understands it):**  
@@ -506,6 +536,22 @@ Known to none but a few of her most loyal ghouls, Evelyn has taken up the practi
 The materials mention the Order of Hermes only in passing ("magick of this kind is known to the Order," "while the Order of Hermes frowns upon summoning demons…"). Most of what she knows about the Order she learned later, from the Tremere's own histories.
 
 **Adelheid Roth.** What the MC knows: her great-grandmother was an Awakened Hermetic mage. She emigrated from Mainz in 1927 with her husband and their infant son, Friedrich. Somewhere along the way she stopped practicing, or at least stopped writing. The grimoire's last entries are dated before the emigration. \[Not known to the MC\]: Adelheid was a mage of House Bonisagus. She broke from the Order of Hermes for unknown reasons before emigrating.
+
+## **Ilune {BLOODLINE}'Velith**
+
+### **Status \| Defiance of the Fall:**
+
+### **History:**
+
+Scion of clan {BLOODLINE}'Velith. Daughter of the current clan head, but she isn’t the heir, rather her older sister is. She has the Blood Hunter class.
+
+### **Retinue:**
+
+{Servant-Lich}: Part of clan {BLOODLINE}’{CLAN}, his clan is subordinate to the {BLOODLINE}'Velith. He has a Lich type class and is responsible for maintaining the Blood Thralls/Servants in Ilune’s retinue. He has served Ilune since they were both young.
+
+{Tank-Warrior}: A nascent Corpse Lord created by {Servant-Lich}, to serve as a guardian for Ilune. She has a defensive warrior type class. Many of her body parts were sourced from rankers on the World Ladder.
+
+{???}: TBD
 
 # **World Notes:**
 
