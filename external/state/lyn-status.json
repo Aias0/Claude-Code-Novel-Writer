@@ -3,7 +3,7 @@
     "Alignment": "[Earth] Human",
     "Body Tempering": "",
     "Class": "—",
-    "Cultivation Manual": "",
+    "Cultivation Manual": "F-Grade Cultivation Manual",
     "Dao": "",
     "Heart Cultivation": "",
     "Level": "1",
@@ -15,9 +15,10 @@
     "Point Buy: Strength": "0",
     "Point Buy: Vitality": "0",
     "Point Buy: Wisdom": "0",
-    "Race": "[F] Vampire(Cainite)",
+    "Race": "[F] Cainite",
     "Soul Strengthening": "",
-    "Titles": "Deliberate Death, Scholar of the Blood, Collector of Secrets"
+    "Titles": "Deliberate Death, Scholar of the Blood, Collector of Secrets, Chosen",
+    "Treasures": ""
   },
-  "read_at": "2026-12-05T20:54:34Z"
+  "read_at": "2026-12-10T22:56:12Z"
 }

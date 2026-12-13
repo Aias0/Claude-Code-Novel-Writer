@@ -133,13 +133,16 @@ def cmd_lookup(root: Path, args) -> int:
     return 0
 
 
+REF_LINKS_RE = re.compile(r"\s*\(see \[DotF (?:wiki|Book \d+)[^\]]*\]\([^)]*\)(?:, \[DotF (?:wiki|Book \d+)[^\]]*\]\([^)]*\))*\)")
+
+
 def cmd_find(root: Path, args) -> int:
     needle = args.text.lower()
     words = set(re.findall(r"\w+", needle))
     hits = []
     for ent in L.load_entities(root):
         for fact in ent.facts:
-            hay = fact.text.lower()
+            hay = REF_LINKS_RE.sub("", fact.text).lower()  # generated reference links are not fact content
             ratio = difflib.SequenceMatcher(None, needle, hay).ratio()
             overlap = len(words & set(re.findall(r"\w+", hay))) / max(1, len(words))
             score = max(ratio, overlap)

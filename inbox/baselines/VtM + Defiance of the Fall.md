@@ -77,6 +77,18 @@ Developer: Tremere
 
 \-Efficacy is called efficiency in canon, but this was changed to efficacy as it means closer to what the “efficiency” actually did.
 
+### **Factions:**
+
+Eternal Clan:  
+One of the Five Noble Races of the Undead Empire.
+
+*Clans:*  
+Also called branches or families. Naming scheme: Bloodline’Clan  
+Noz'Valadir
+
+*Bloodlines:*  
+Noz: Ocular bloodline
+
 ### **Tutorial:**
 
 Setting and safety  
@@ -142,11 +154,11 @@ Elementalist – F Grade, Uncommon. *???* Upgradeable. \-CX-
 Marksman – F Grade, Uncommon. *???* Upgradeable. \-X-  
 	Upgrade of Bowman
 
-Blood Hunter –  F Grade, Uncommon. *???* *Proficiency with the bow and fledgling ability with hemomantic magic.* Upgradeable. \-X-  
+Blood Hunter –  F Grade, Rare. *???* *Proficiency with the bow and fledgling ability with hemomantic magic.* Upgradeable. \-X-  
 Divergence of Bowman  
 *Attributes:*  
-Strength \+3, \+3%. Dexterity \+3,  \+3%, Vitality \+3, \+3%.  
-Level:  \+1 Strength, \+1 Dexterity, \+1 Vitality, \+2 Free Point
+Dexterity \+10,  \+10%, Vitality \+5, \+5%.  
+Level:  \+2 Dexterity, \+1 Vitality, Strength \+1, \+2 Free Point
 
 *Skills:*  
 Bow Mastery – Lvl. 25  

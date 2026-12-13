@@ -22,6 +22,8 @@ user has not accepted go to `lore/ideas.md`, not into canon.
 
 For DotF characters (Zac, Thea, Henry and others), the project's lore comes first. The DotF wiki
 (`python3 automation/dotf_wiki.py lookup "<name>"`) fills gaps at a lower rank (`.agents/reference/dotf-wiki.md`).
+The original books (`python3 automation/dotf_books.py find "<name>"`, `.agents/reference/dotf-books.md`) rank above
+the wiki: use them for a character's actual voice, words and behavior.
 Their personalities, backgrounds and pre-Integration lives are usable facts. Their later growth (levels, Classes,
 titles, relationships, infobox "current" values) applies only once the project's story reaches that point.
 Characters know only what they have learned.

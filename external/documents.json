@@ -13,7 +13,7 @@
       "auto_update": true,
       "csv_tab": "Status",
       "snapshots": "manuscript/status",
-      "write_ranges": ["Status!B2:B12", "Status!B23", "Status!C14:C19"],
+      "write_ranges": ["Status!B2:B12", "Status!B23", "Status!B25", "Status!C14:C19"],
       "agent_note": "Never write stats or formulas: add entries to the fields and let the sheet compute. Before adding limited titles or point-buy points, check the limits: Free Points (Status!B22) must not go below 0, and Limited Titles must not exceed the slots in 'Bonus Breakdown'!I16 (shown in the Status!A7 label as [used/slots]). plan-push enforces both and pushes limited fields only after the other fields have settled.",
       "fields": {
         "Level": {"cell": "Status!B2"},
@@ -28,6 +28,7 @@
         "Soul Strengthening": {"cell": "Status!B11"},
         "Heart Cultivation": {"cell": "Status!B12"},
         "Nexus Coins": {"cell": "Status!B23"},
+        "Treasures": {"cell": "Status!B25", "list": ", "},
         "Point Buy: Strength": {"cell": "Status!C14"},
         "Point Buy: Dexterity": {"cell": "Status!C15"},
         "Point Buy: Endurance": {"cell": "Status!C16"},
@@ -53,11 +54,12 @@
         }
       ],
       "catalog": {
-        "purpose": "Bonus tables cached for automation/status_calc.py (the status of characters other than Lyn). Read-only: export the sheet as .xlsx and run status_calc.py catalog.",
-        "tabs": ["Titles", "Classes", "Races", "Dao", "Cultivation"],
+        "purpose": "Bonus tables (Titles, Classes, Races, Dao, Cultivation, Treasures) cached for automation/status_calc.py (the status of characters other than Lyn). Read-only: export the sheet as .xlsx and run status_calc.py catalog.",
+        "tabs": ["Titles", "Classes", "Races", "Dao", "Cultivation", "Treasures"],
         "settings": {
           "class_level": "'Bonus Breakdown'!I14",
-          "limited_slots": "'Bonus Breakdown'!I16"
+          "limited_slots": "'Bonus Breakdown'!I16",
+          "default_attribute_cap": "'Bonus Breakdown'!I17"
         },
         "parity": {
           "base": "Status!B14:B20",
@@ -65,9 +67,9 @@
           "total": "Status!F14:F20",
           "effective": "Status!H14:H20",
           "free_points": "Status!B22",
-          "attribute_cap": "Status!B25",
-          "lifespan": "Status!B26",
-          "other": "Status!B27:B60"
+          "attribute_cap": "Status!B27",
+          "lifespan": "Status!B28",
+          "other": "Status!B29:B60"
         }
       }
     },

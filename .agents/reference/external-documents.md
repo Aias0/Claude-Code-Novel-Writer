@@ -107,6 +107,8 @@ refreshed after revisions and is locked once the installment is published.
    Fill in the `where` of new `from-sheet` lines if the author says which installment they belong to.
 3. For each sheet with a `catalog` key: export it as `.xlsx` (Drive `download_file_content`, `exportMimeType`
    `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`) and run `status_calc.py catalog <id> "<path>"`.
+   `FORMULAS CHANGED` (exit 4) means the sheet's calculation changed: rebuild `status_calc.py`
+   (`.agents/reference/character-status.md` > Rebuilding the script).
 
 ### Push (sheets with `auto_update: true`)
 

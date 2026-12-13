@@ -63,6 +63,9 @@ REQUIRED_FILES = [
     "automation/dashboard.py",
     "automation/dotf_wiki.py",
     ".agents/reference/dotf-wiki.md",
+    "automation/dotf_books.py",
+    "automation/ref_links.py",
+    ".agents/reference/dotf-books.md",
 ]
 
 REQUIRED_DIRS = [

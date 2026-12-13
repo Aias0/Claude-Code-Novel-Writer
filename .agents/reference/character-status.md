@@ -6,15 +6,20 @@ formulas as that sheet. Only the current status is kept; the ledger keeps the hi
 
 ## How it works
 
-- **The catalogue.** The bonus tables (Titles, Classes, Races, Dao, Cultivation) and two settings (class gained at
-  level, limited title slots) come from the sheet named by the registry's `catalog` key. They are cached in
+- **The catalogue.** The bonus tables (Titles, Classes, Races, Dao, Cultivation, Treasures) and three settings
+  (class gained at level, limited title slots, default attribute cap per race grade) come from the sheet named by the registry's `catalog` key. They are cached in
   `external/state/<doc>-catalog.json` (script-owned). The sheet is the only place they are edited: a new title, class,
   race or Dao must be added to the sheet first. `/sync-docs` refreshes the cache.
 - **Parity.** Each catalogue refresh also runs the script on Lyn's inputs and compares the result with the sheet's
-  own Status tab. `PARITY MISMATCH` means the sheet's formulas changed: tell the author, and don't trust NPC status
-  until the script is updated.
-- **One deliberate difference:** "Base Attributes +N" counts as "All Attributes +N" (every stat except Luck). The
-  sheet files it under Other bonuses, so parity can't be checked while Lyn holds such a title (the report says so).
+  own Status tab. `PARITY MISMATCH` means the script no longer reproduces the sheet: don't trust NPC status until
+  it is fixed.
+- **Formula tracking.** Each catalogue refresh also compares the sheet's *calculation* with the one the script was
+  last verified against (`external/state/<doc>-formulas.json`, script-owned). The calculation is every formula in
+  the workbook plus the header row of each bonus tab (the script reads those tabs by column position). New or
+  edited entries (titles, classes, races, Lyn's inputs) are not calculation changes; they only refresh the
+  catalogue. When the calculation changed, `catalog` prints `FORMULAS CHANGED` with the cells, and exits 4: the
+  script has to be rebuilt (below). Parity alone can't catch this, because it only exercises Lyn's current entries.
+  Until the rebuild is accepted, `render` warns and `./verify-system.sh` reports it.
 - **Opt-in.** A character is tracked once their file has a `## Status inputs` table. `status_calc.py render` (also run
   by `./sync-state.sh`) writes the `## Status` section right after it. That section is generated: the canon guard
   refuses hand edits to it.
@@ -37,6 +42,7 @@ formulas as that sheet. Only the current status is kept; the ledger keeps the hi
 | Body Tempering | |
 | Soul Strengthening | |
 | Heart Cultivation | |
+| Treasures | |
 | Base | STR 3, DEX 5, END 4, VIT 4, INT 9, WIS 8, LCK 5 |
 | Point Buy | auto |
 | Build | INT 3, WIS 2, VIT 1 |
@@ -45,7 +51,8 @@ formulas as that sheet. Only the current status is kept; the ledger keeps the hi
 ```
 
 Entries are written exactly as on the sheet: `[grade] Race`, `Stage of Dao (Proficiency)`, `[grade] Manual`,
-`Technique [Stage]`, comma-separated lists. `—` or an empty cell means none. A name the catalogue doesn't list
+`Technique [Stage]`, `[Quality] Treasure` or `Treasure [Quality]` (no quality means Average),
+comma-separated lists. `—` or an empty cell means none. A name the catalogue doesn't list
 is shown under **Check** in the Status section and gives no bonus.
 
 - **Base**: what the character would have with no System, enhancements or external modifiers. The scale runs
@@ -75,10 +82,51 @@ Titles, Dao, the cultivation fields); `set` on any field; `increase` on Level an
 run `python3 automation/status_calc.py apply`: it updates the inputs, marks the lines applied, and re-renders.
 Exit 3 means Limited Titles would exceed the slots: ask the author which to drop.
 
+## Rebuilding the script
+
+Run this whenever `catalog` reports `FORMULAS CHANGED` (from `/sync-docs` or `/ingest`). Keep the .xlsx export it
+was given; every step below uses it.
+
+1. `python3 automation/status_calc.py formulas lyn-status` lists every changed cell (`old -> new`) and header.
+   Read each new formula in the export, with the labels and neighbouring cells it refers to, and work out what it
+   changes in the rules: how bonuses are classified or summed, earned free points, the attribute cap, the order of
+   flat, percent and effect bonuses, slots, rounding, a new bonus source or tab, a moved column. Changes that leave
+   the result the same (a reference shifted by an inserted row, a reformatted label) need no code change.
+2. Change `automation/status_calc.py` so it computes what the new formulas compute: the calculation section
+   (`classify`, `collect_bonuses`, the `lookup_*` functions, `earned_points`, `compute`) and, if a bonus tab's
+   columns moved, the column indexes. Make the smallest change that reproduces the sheet; don't restructure the
+   script.
+3. Bring the registry (`external/documents.json`) in line with the sheet. Look for:
+   - **moved cells** that it names (`fields`, `write_ranges`, `limits`, `catalog.settings`, `catalog.parity`);
+   - **new input fields**: an entry cell on the Status tab that the new formulas read (for example a new
+     `Treasures:` row). Each needs a `fields` entry (with `"list": ", "` if it holds a comma-separated list), its
+     cell in `write_ranges` (otherwise the Google guard refuses pushes to it), and `limits`/`agent_note` entries if
+     the sheet limits it. The script needs the same field in `LIST_FIELDS` or `SINGLE_FIELDS` and `INPUT_FIELDS`, and
+     it goes into the inputs table format above;
+   - **new or renamed bonus tabs** the calculation reads: `catalog.tabs`;
+   - **removed fields or tabs**: drop them from the registry and the script.
+
+   Ask the author **one batched question** that lists every proposed registry change (old -> new for each key), and
+   edit `external/documents.json` only after they approve. `write_ranges` is the permission boundary for writing to
+   the sheet, so never widen it unasked. Then run `python3 automation/external_docs.py check`. The Google guard
+   reads the registry on every call, so it needs no change of its own.
+4. Add or update a test in `automation/tests/test_status_calc.py` for each changed rule, so rules Lyn's entries
+   don't exercise are still covered. Run `python3 -m unittest discover automation/tests`.
+5. `python3 automation/status_calc.py parity lyn-status "<xlsx>"` must say `PARITY OK`. If it doesn't, keep fixing
+   the script. If the change can't be reproduced (for example it depends on something the export doesn't contain),
+   stop and ask the author; don't accept.
+6. `python3 automation/status_calc.py accept-formulas lyn-status "<xlsx>"` records the new calculation as verified
+   (it refuses without parity; `--force` only when the author approves a known difference). Then
+   `python3 automation/status_calc.py render` and note which characters were RENDERED: their numbers changed.
+7. Add a `CHANGELOG.md` entry and report to the author: which formulas changed, what the script now does
+   differently, and which characters' status changed.
+
 ## Commands
 
 ```bash
-python3 automation/status_calc.py catalog lyn-status "<xlsx export>"   # refresh the cache + parity check
+python3 automation/status_calc.py catalog lyn-status "<xlsx export>"   # refresh the cache, parity, formula check
+python3 automation/status_calc.py formulas [lyn-status] [--check]      # calculation changes not yet in the script
+python3 automation/status_calc.py accept-formulas lyn-status "<xlsx>"  # after a rebuild: mark the formulas verified
 python3 automation/status_calc.py render [slug ...] [--check]          # write (or check) Status sections
 python3 automation/status_calc.py show <slug>                          # full calculation, bonus by bonus
 python3 automation/status_calc.py apply [--dry-run]                    # apply pending char:<slug> ledger lines

@@ -1,4 +1,8 @@
 {
+  "1c8448dd9c66571eeeab09733f314379b43d83f5db87fff4663061e741330a10": {
+    "ingested_at": "2026-12-10T20:27:06Z",
+    "name": "Defiance of the Fall (Book 8) A LitRPG Adventure (TheFirstDefier, J.F. Brink) (z-library.sk, 1lib.sk, z-lib.sk).epub"
+  },
   "297a0fa13823f63a882718f95baf60622ed5caa7e6b59f52c73f319db75a2a1e": {
     "ingested_at": "2026-12-05T17:49:18Z",
     "name": "StoryNotes.md"
@@ -6,5 +10,29 @@
   "3daf925cff502e5d6cb2144bbebecabe461dfbab7a5ff4e987469501d17f0c32": {
     "ingested_at": "2026-12-08T07:21:08Z",
     "name": "VtM + Defiance of the Fall-20261208-0121.md"
+  },
+  "63cf3584ec78a7c0fb4512da68251ff9b7cc23bf00e933a77a8aee4193c856a2": {
+    "ingested_at": "2026-12-08T07:26:34Z",
+    "name": "Path of Shadowcrafting.md"
+  },
+  "9481a1d5e35bd2f3dade4acdacf2a8f00c3fd71cc0b3a3d4d61986c125ed76d1": {
+    "ingested_at": "2026-12-10T20:27:05Z",
+    "name": "Defiance of the Fall (Book 7) A LitRPG Adventure (TheFirstDefier, J.F. Brink) (z-library.sk, 1lib.sk, z-lib.sk).epub"
+  },
+  "bbf96124a851f7e29a55964fcdeeda11632f7530df8dbdfc4a5502aa1ca60024": {
+    "ingested_at": "2026-12-09T21:24:10Z",
+    "name": "Defiance of the Fall (Book 5) A LitRPG Adventure (TheFirstDefier, J.F. Brink) (z-library.sk, 1lib.sk, z-lib.sk).epub"
+  },
+  "e2d1c786156bf3078c4ad766e42b7288a21926f99fd00fcf0b2048185ae996d9": {
+    "ingested_at": "2026-12-10T20:27:04Z",
+    "name": "Defiance of the Fall (Book 6) A LitRPG Adventure (TheFirstDefier, J.F. Brink) (z-library.sk, 1lib.sk, z-lib.sk).epub"
+  },
+  "fc031a591e4f963b2d3aac376fc2b8a9470ca71b5688a8ac060b9b677716d25e": {
+    "ingested_at": "2026-12-10T20:27:06Z",
+    "name": "Defiance of the Fall (Book 9) A LitRPG Adventure (TheFirstDefier, J.F. Brink) (z-library.sk, 1lib.sk, z-lib.sk).epub"
+  },
+  "ff26c85fcc40cddcfc8e4ffb3e546409ca5f2c6c62a74720c9d95a233ca42553": {
+    "ingested_at": "2026-12-10T20:29:26Z",
+    "name": "VtM + Defiance of the Fall-20261210-1429.md"
   }
 }

@@ -19,7 +19,9 @@ Read:
 - `series/series.md` for this story's POV rules, tense, tone and extra style rules (they win over the style guide where the two conflict)
 - any files in `series/style-samples/`, under the style guide's tone-calibration rules
 - for DotF details the lore lacks (System mechanics, skills, places, Tutorial structure): the DotF wiki
-  (`python3 automation/dotf_wiki.py lookup` / `find`), under the rules in `.agents/reference/dotf-wiki.md`.
+  (`python3 automation/dotf_wiki.py lookup` / `find`), under the rules in `.agents/reference/dotf-wiki.md`, and the
+  original books (`python3 automation/dotf_books.py find`, `.agents/reference/dotf-books.md`), which outrank the wiki
+  and show how System notifications and DotF characters actually read.
   Timeless facts are fine. DotF events and character states only up to this installment's point in time.
   The project always overrides the wiki. In the handoff, list every wiki fact you used and whether you used it
   wholesale, in part, or changed it, with its anchor, so it can be promoted or queued.
@@ -29,7 +31,7 @@ block the edit anyway. If the target file already has substantial prose and the 
 
 ## Canon priority
 
-`published > drafted > outlined > notes > DotF wiki`. Published facts are fixed. If the outline asks for something that
+`published > drafted > outlined > notes > DotF books > DotF wiki`. Published facts are fixed. If the outline asks for something that
 contradicts published canon, follow canon and flag the outline. Do not reveal a `secret` fact before
 `ledgers/reveals.md` plans it. Characters act only on what they know at this point.
 

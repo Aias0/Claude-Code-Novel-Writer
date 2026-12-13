@@ -13,15 +13,18 @@ Format: `.agents/reference/lore-format.md` > Ledgers.
 | S-004 | adelheid-roth#006: Adelheid was House Bonisagus and broke from the Order of Hermes | nobody | TBD |
 | S-005 | evelyn-roth#043: Evelyn practices Infernalism ("Demonology") and deals with the Cryptics | evelyn-roth; a few of her most loyal ghouls (ars-obscura-circle) | TBD |
 
-## ep-001 (outlined)
+## ep-001 (drafted)
 
 ### Reader learns
 - Evelyn was flung across universes by disrupting a mages' ritual; she is alone on an Earth that seems to have no supernatural beings.
 - The System, the Integration, the Tutorial, cultivation and titles (basics only).
+- The System knows her history: her titles describe her Embrace and her Hermetic honorifics; her race reads [F] Cainite, her alignment [Earth] Human.
+- She has pathways she never knew about; the Tutorial's blood bags taste of nobody in particular.
 
 ### Character knowledge changes
-- evelyn-roth: learns the System exists, that she is a cultivator in the Tutorial, that the sun doesn't burn her there, the status screen, titles and cultivation.
-- tutorial-guide: learns Evelyn is a vampire "of the kind that doesn't like the sun".
+- evelyn-roth: learns the System exists, that she is a cultivator in the Tutorial, that the sun doesn't burn her there and brings no day-sleep, the status screen, titles and cultivation.
+- tutorial-guide: learns Evelyn is a vampire "of the kind that doesn't like the sun", and that she arrived with three titles.
+- evelyn-roth: learns the System has read her past (Deliberate Death); she perceives her own pathways; the first mission is at dawn.
 
 ## ep-002 (outlined)
 

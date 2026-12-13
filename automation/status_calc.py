@@ -2,13 +2,18 @@
 """System status for characters other than the one a linked sheet tracks. See .agents/reference/character-status.md.
 
 The calculation copies the formulas of the linked character sheet (the registry document with a `catalog` key):
-the Status tab and its 'Bonus Breakdown' tab. The bonus tables (Titles, Classes, Races, Dao, Cultivation) are read
-from that sheet and cached; the sheet stays the only copy of them. One deliberate difference: "Base Attributes +N"
-counts as "All Attributes +N" (the sheet files it under Other).
+the Status tab and its 'Bonus Breakdown' tab. The bonus tables (Titles, Classes, Races, Dao, Cultivation, Treasures)
+are read from that sheet and cached; the sheet stays the only copy of them.
 
-  catalog <doc-id> <xlsx> [--no-parity]  cache the bonus tables from an .xlsx export of the sheet, then check this
-                                        script against the sheet's own Status tab (parity)
+  catalog <doc-id> <xlsx> [--no-parity]  cache the bonus tables from an .xlsx export of the sheet, check this script
+                                        against the sheet's own Status tab (parity, exit 1), and compare the sheet's
+                                        formulas with the ones this script was verified against (exit 4 if they
+                                        changed: rebuild the script, see character-status.md)
   parity <doc-id> <xlsx>                only the parity check (exit 1 on any difference)
+  formulas [doc-id] [--check]           list calculation changes from the last export not yet reflected in this
+                                        script (exit 1 if any)
+  accept-formulas <doc-id> <xlsx>       after a rebuild: record the export's formulas as verified (needs parity OK;
+                                        --force only with the author's approval)
   render [slug ...] [--check]           write the generated "## Status" section of every opted-in character
                                         (a "## Status inputs" table in lore/characters/<slug>.md); --check only
                                         reports stale sections (exit 1)
@@ -49,10 +54,12 @@ INPUTS_HEADING = "## Status inputs"
 STATUS_HEADING = "## Status"
 MARKER = "<!-- status_calc.py: generated from Status inputs and the cached sheet catalogue. Do not edit; change the inputs and run ./sync-state.sh. -->"
 LIST_SEP = ", "
-LIST_FIELDS = ["Titles", "Limited Titles", "Dao", "Cultivation Manual", "Body Tempering", "Soul Strengthening", "Heart Cultivation"]
+LIST_FIELDS = ["Titles", "Limited Titles", "Dao", "Cultivation Manual", "Body Tempering", "Soul Strengthening", "Heart Cultivation",
+               "Treasures"]
 SINGLE_FIELDS = ["Level", "Class", "Race", "Alignment", "Nexus Coins", "Base", "Point Buy", "Build"]
 INPUT_FIELDS = ["Level", "Class", "Race", "Alignment", "Titles", "Limited Titles", "Dao", "Cultivation Manual",
-                "Body Tempering", "Soul Strengthening", "Heart Cultivation", "Base", "Point Buy", "Build", "Nexus Coins"]
+                "Body Tempering", "Soul Strengthening", "Heart Cultivation", "Treasures", "Base", "Point Buy", "Build",
+                "Nexus Coins"]
 LEDGER_PREFIX = "char:"
 
 STAT_ALT = "|".join(STATS)
@@ -63,14 +70,14 @@ EFFICACY_RE = re.compile(
     re.I,
 )
 EFFICACY_STAT_RE = re.compile(r"(All Stats|All Attributes|Attributes|Stats|" + STAT_ALT + r")", re.I)
-STAT_PAT = STAT_ALT + "|All Stats|All Attributes|Effect of Attributes"
+STAT_PAT = STAT_ALT + "|All Stats|All Attributes|Base Attributes|Effect of Attributes"  # 'Bonus Breakdown'!I12
 STAT_ONLY_RE = re.compile(r"^([+-]?\s*\d+(\.\d+)?\s*%?\s+)?(" + STAT_PAT + r")\s*([+-]?\s*\d+(\.\d+)?\s*%?)?$", re.I)
 STAT_EXTRACT_RE = re.compile(r"(" + STAT_PAT + r")", re.I)
 NUMBER_IN_RE = re.compile(r"[+-]?\s*\d+(?:\.\d+)?")
 NUMBER_STRIP_RE = re.compile(r"[+-]?\s*\d+(?:\.\d+)?\s*%?")
-BASE_ATTR_RE = re.compile(r"\bbase\s+attributes\b", re.I)
 EMPTY_RE = re.compile(r"^([—–-]+|none|n/a)?$", re.I)
-CANON = {s.lower(): s for s in STATS + ["All Stats", "All Attributes"]}
+CANON = {s.lower(): s for s in STATS + ["All Stats", "All Attributes", "Base Attributes"]}
+GRADES = ["F", "E", "D", "C", "B", "A", "S", "SS", "SSS"]  # order of the default attribute caps
 
 
 # --------------------------------------------------------------------------- xlsx
@@ -130,6 +137,31 @@ def read_xlsx(path: Path) -> dict[str, list[list[str]]]:
     return tabs
 
 
+def read_formulas(path: Path) -> dict[str, dict[str, str]]:
+    """Every formula of an .xlsx export: {tab: {cell: '=formula'}}. Shared and array formulas keep their group."""
+    with zipfile.ZipFile(path) as z:
+        rels = {r.get("Id"): r.get("Target") for r in ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))}
+        out: dict[str, dict[str, str]] = {}
+        for sheet in ET.fromstring(z.read("xl/workbook.xml")).find("m:sheets", NS):
+            target = rels[sheet.get(REL_NS)].lstrip("/")
+            target = target if target.startswith("xl/") else "xl/" + target
+            cells: dict[str, str] = {}
+            for c in ET.fromstring(z.read(target)).iter("{%s}c" % NS["m"]):
+                f = c.find("m:f", NS)
+                if f is None:
+                    continue
+                text = "=" + (f.text or "").strip() if (f.text or "").strip() else ""
+                kind = f.get("t", "")
+                if kind == "shared":
+                    text = f"{text} (shared #{f.get('si')}{' over ' + f.get('ref') if f.get('ref') else ''})".strip()
+                elif kind == "array":
+                    text = f"{text} (array {f.get('ref', '')})"
+                cells[c.get("r")] = text
+            if cells:
+                out[sheet.get("name")] = cells
+    return out
+
+
 def tab_cell(tabs: dict, ref: str) -> str:
     rect = X.parse_a1(ref)
     rows = tabs.get(rect.sheet, [])
@@ -184,7 +216,64 @@ def build_catalog(doc: dict, tabs: dict, source: Path) -> dict:
         "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),
         "tabs": {t: tabs[t] for t in spec.get("tabs", [])},
         "settings": settings,
+        "calculation": calculation_of(doc, tabs, read_formulas(source)),
     }
+
+
+# --------------------------------------------------------------------------- calculation fingerprint
+# What on the sheet decides how stats are calculated, as opposed to the entries the calculation reads: every formula
+# in the workbook, plus the header row of each bonus tab (this script reads those tabs by column position). Data rows
+# and input cells are not part of it. When it differs from the baseline this script was last verified against, the
+# script has to be rebuilt (.agents/reference/character-status.md > Rebuilding the script).
+
+def calculation_of(doc: dict, tabs: dict, formulas: dict) -> dict:
+    layout = {t: (tabs[t][0] if tabs.get(t) else []) for t in doc["catalog"].get("tabs", [])}
+    return {"formulas": formulas, "layout": layout}
+
+
+def baseline_path(root: Path, doc_id: str) -> Path:
+    return root / X.STATE_DIR / f"{doc_id}-formulas.json"
+
+
+def load_baseline(root: Path, doc_id: str) -> dict | None:
+    path = baseline_path(root, doc_id)
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+
+
+def save_baseline(root: Path, doc_id: str, calculation: dict, source_sha256: str) -> Path:
+    path = baseline_path(root, doc_id)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = {"doc": doc_id, "accepted_at": X.now(), "source_sha256": source_sha256, **calculation}
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+    return path
+
+
+def calculation_diff(old: dict, new: dict) -> list[str]:
+    """Readable differences between two calculation fingerprints (formulas cell by cell, then bonus tab headers)."""
+    lines = []
+    of, nf = old.get("formulas", {}), new.get("formulas", {})
+    for tab in sorted(set(of) | set(nf), key=lambda t: (t not in nf, t)):
+        a, b = of.get(tab, {}), nf.get(tab, {})
+        if tab not in of:
+            lines.append(f"NEW TAB  '{tab}' ({len(b)} formulas)")
+        elif tab not in nf:
+            lines.append(f"GONE TAB '{tab}' (had {len(a)} formulas)")
+        cells = sorted(set(a) | set(b), key=lambda r: _ref_to_rc(r))
+        for cell in cells:
+            if a.get(cell) == b.get(cell):
+                continue
+            where = f"'{tab}'!{cell}"
+            if cell not in a:
+                lines.append(f"ADDED    {where}: {b[cell]}")
+            elif cell not in b:
+                lines.append(f"REMOVED  {where}: {a[cell]}")
+            else:
+                lines.append(f"CHANGED  {where}: {a[cell]}  ->  {b[cell]}")
+    ol, nl = old.get("layout", {}), new.get("layout", {})
+    for tab in sorted(set(ol) | set(nl)):
+        if ol.get(tab) != nl.get(tab):
+            lines.append(f"HEADERS  {tab}: {ol.get(tab)}  ->  {nl.get(tab)}")
+    return lines
 
 
 # --------------------------------------------------------------------------- calculation
@@ -312,9 +401,40 @@ def lookup_staged(cat: dict, entry: str, name_col: int) -> str:
     return hits[0] if hits else "(not listed on Cultivation sheet)"
 
 
+def lookup_treasure(cat: dict, entry: str) -> str:
+    """'[Good] Fruit of Vitality' or 'Fruit of Vitality [Good]'; no quality means Average (else the first row)."""
+    rows = cat["tabs"].get("Treasures") or [[]]
+    qm = re.match(r"^\[([^\]]*)\]", entry) or re.search(r"\[([^\]]*)\]\s*$", entry)
+    quality = qm.group(1).strip().lower() if qm else ""
+    name = re.sub(r"\[[^\]]*\]\s*$", "", re.sub(r"^\[[^\]]*\]", "", entry)).strip().lower()
+    names = ffill(col(rows, 0))
+    quals = [q.strip().lower() for q in col(rows, 1)]
+    bonuses = col(rows, 2)
+    hits = [i for i in range(len(names)) if names[i] == name and quals[i] == (quality or "average")]
+    if not hits and not quality:
+        hits = [i for i in range(len(names)) if names[i] == name]
+    return bonuses[hits[0]].strip() if hits else "(not listed on Treasures sheet)"
+
+
+def default_cap(cat: dict, race: str) -> float | None:
+    """The attribute cap for a race whose row gives none (or no race): 'Bonus Breakdown'!I17 by grade, F first."""
+    raw = cat["settings"].get("default_attribute_cap")
+    if raw is None or raw == "":
+        return None
+    caps = []
+    for part in str(raw).split(","):
+        part = part.strip()
+        if X.NUMBER_RE.match(part):
+            caps.append(X.to_number(part))
+    m = re.match(r"^\[([^\]]*)\]", race)
+    grade = m.group(1).strip().upper() if m else ""
+    index = GRADES.index(grade) if grade in GRADES else 0
+    return caps[index] if index < len(caps) else None
+
+
 def classify(b: Bonus, class_levels: float) -> None:
     """The 'Bonus Breakdown' columns D (stat), F (kind), E (amount) and G (other name) for one bonus piece."""
-    text = BASE_ATTR_RE.sub("All Attributes", b.text)  # deliberate difference from the sheet
+    text = b.text
     if EFFICACY_RE.match(text):
         m = EFFICACY_STAT_RE.search(text)
         s = m.group(1) if m else ""
@@ -368,8 +488,8 @@ def collect_bonuses(cat: dict, inputs: dict, class_levels: float) -> list[Bonus]
     if race:
         groups.append((race, "Race", lookup_race(cat, race)[0]))
     if klass:
-        groups.append((klass, "Class", lookup_exact(cat["tabs"]["Classes"], klass, 1, "(not listed on Classes sheet)")))
-        groups.append((klass + " (per level)", "Class", lookup_exact(cat["tabs"]["Classes"], klass, 2, None)))
+        groups.append((klass, "Class", lookup_exact(cat["tabs"]["Classes"], klass, 3, "(not listed on Classes sheet)")))
+        groups.append((klass + " (per level)", "Class", lookup_exact(cat["tabs"]["Classes"], klass, 4, None)))
     titles = cat["tabs"]["Titles"]
     for t in as_list(inputs.get("Titles", "")):
         groups.append((t, "Title", lookup_exact(titles, t, 3, "(not listed on Titles sheet)")))
@@ -382,6 +502,8 @@ def collect_bonuses(cat: dict, inputs: dict, class_levels: float) -> list[Bonus]
     for label, name_col in (("Body Tempering", 4), ("Soul Strengthening", 8), ("Heart Cultivation", 12)):
         for x in as_list(inputs.get(label, "")):
             groups.append((x, label, lookup_staged(cat, x, name_col)))
+    for x in as_list(inputs.get("Treasures", "")):
+        groups.append((x, "Treasure", lookup_treasure(cat, x)))
     bonuses = []
     for source, typ, text in groups:
         if not source or not text:
@@ -395,7 +517,7 @@ def collect_bonuses(cat: dict, inputs: dict, class_levels: float) -> list[Bonus]
 
 
 def stat_sum(bonuses: list[Bonus], kind: str, stat: str) -> float:
-    names = {stat, "All Stats"} if stat == "Luck" else {stat, "All Stats", "All Attributes"}
+    names = {stat, "All Stats"} if stat == "Luck" else {stat, "All Stats", "All Attributes", "Base Attributes"}
     return sum(b.amount or 0 for b in bonuses if b.kind == kind and b.stat in names)
 
 
@@ -447,7 +569,7 @@ def compute(cat: dict, inputs: dict) -> Result:
 
     race = clean(inputs.get("Race", ""))
     _, cap_text, lifespan = lookup_race(cat, race) if race else ("", "", "")
-    cap = X.to_number(cap_text) if X.NUMBER_RE.match(cap_text or "") else None
+    cap = X.to_number(cap_text) if X.NUMBER_RE.match(cap_text or "") else default_cap(cat, race)
 
     earned = earned_points(level, bonuses)
     pb_text = clean(inputs.get("Point Buy", "")) or "auto"
@@ -647,6 +769,10 @@ def cmd_render(root: Path, args) -> int:
     if catalog is None:
         print("WARNING: no cached sheet catalogue; run /sync-docs (status_calc.py catalog) before rendering status.")
         return 1 if args.check else 0
+    baseline = load_baseline(root, catalog.get("doc", ""))
+    if baseline and "calculation" in catalog and calculation_diff(baseline, catalog["calculation"]):
+        print("WARNING: the sheet's formulas changed since status_calc.py was last verified; NPC status may be wrong "
+              "until the script is rebuilt (status_calc.py formulas; .agents/reference/character-status.md).")
     stale = 0
     for p in files:
         new, res, _ = rendered_text(root, p, catalog)
@@ -728,8 +854,6 @@ def parity_report(doc: dict, catalog: dict, tabs: dict) -> list[str]:
     sheet_other = [v for v in tab_column(tabs, spec["other"]) if v]
     if sheet_other != res.other:
         diffs.append(f"Other bonuses: script {res.other}, sheet {sheet_other}")
-    if diffs and any(BASE_ATTR_RE.search(b.text) for b in res.bonuses):
-        diffs.append("(expected while a 'Base Attributes' bonus is present: the script counts it as All Attributes, the sheet as Other)")
     return diffs
 
 
@@ -748,25 +872,113 @@ def cmd_catalog(root: Path, args) -> int:
         path = catalog_path(root, doc["id"])
         path.parent.mkdir(parents=True, exist_ok=True)
         old = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
-        changed = old.get("tabs") != catalog["tabs"] or old.get("settings") != catalog["settings"]
+        changed = any(old.get(k) != catalog[k] for k in ("tabs", "settings", "calculation"))
         if changed or not old:
             path.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
             print(f"CATALOGUE {'UPDATED' if old else 'SAVED'} {path.relative_to(root).as_posix()} "
                   f"({', '.join(f'{t} {max(0, len(r) - 1)}' for t, r in catalog['tabs'].items())}; settings {catalog['settings']})")
         else:
             print(f"CATALOGUE UNCHANGED {path.relative_to(root).as_posix()}")
-        if args.no_parity:
-            return 0
-    diffs = parity_report(doc, catalog, tabs)
+    parity_ok = None
+    if args.cmd == "parity" or not args.no_parity:
+        parity_ok = print_parity(doc, catalog, tabs)
+    if args.cmd == "parity":
+        return 0 if parity_ok is not False else 1
+    formulas_changed = print_formula_status(root, doc, catalog, parity_ok)
+    if formulas_changed:
+        return 4
+    return 1 if parity_ok is False else 0
+
+
+def print_parity(doc: dict, catalog: dict, tabs: dict) -> bool | None:
+    """Print the parity result: True (match), False (mismatch), None (no parity cells registered)."""
     if not doc["catalog"].get("parity"):
         print("PARITY skipped (no parity cells in the registry)")
-        return 0
+        return None
+    diffs = parity_report(doc, catalog, tabs)
     if diffs:
         print("PARITY MISMATCH: this script no longer matches the sheet's Status tab. Tell the author; do not trust NPC status until fixed.")
         for d in diffs:
             print(f"  {d}")
-        return 1
+        return False
     print("PARITY OK: the script reproduces the sheet's Status tab.")
+    return True
+
+
+FORMULA_DIFF_LIMIT = 40
+
+
+def print_formula_status(root: Path, doc: dict, catalog: dict, parity_ok: bool | None) -> bool:
+    """Compare the export's calculation with the baseline the script was verified against. True if it changed."""
+    baseline = load_baseline(root, doc["id"])
+    rel = baseline_path(root, doc["id"]).relative_to(root).as_posix()
+    if baseline is None:
+        if parity_ok is False or (parity_ok is None and doc["catalog"].get("parity")):
+            print(f"FORMULAS no baseline saved: parity {'failed' if parity_ok is False else 'was not checked'}, so the "
+                  f"script is not verified against this sheet (run status_calc.py accept-formulas {doc['id']} <xlsx>).")
+        else:
+            save_baseline(root, doc["id"], catalog["calculation"], catalog["source_sha256"])
+            print(f"FORMULAS BASELINE SAVED {rel} (the calculation status_calc.py is verified against).")
+        return False
+    diff = calculation_diff(baseline, catalog["calculation"])
+    if not diff:
+        print(f"FORMULAS UNCHANGED since status_calc.py was last verified ({baseline.get('accepted_at', '?')}).")
+        return False
+    print(f"FORMULAS CHANGED: {len(diff)} change(s) to the sheet's calculation since status_calc.py was last verified "
+          f"({baseline.get('accepted_at', '?')}). Rebuild the script: .agents/reference/character-status.md > Rebuilding the script.")
+    for line in diff[:FORMULA_DIFF_LIMIT]:
+        print(f"  {line}")
+    if len(diff) > FORMULA_DIFF_LIMIT:
+        print(f"  ... {len(diff) - FORMULA_DIFF_LIMIT} more (status_calc.py formulas {doc['id']} lists them all)")
+    return True
+
+
+def cmd_formulas(root: Path, args) -> int:
+    """Pending calculation changes: the cached catalogue (last export) against the verified baseline."""
+    doc = catalog_doc(root, args.id)
+    if not doc:
+        if args.id:
+            print(f"ERROR: '{args.id}' is not a registered sheet with a 'catalog' key in {X.REGISTRY}")
+            return 2
+        return 0
+    catalog = load_catalog(root)
+    baseline = load_baseline(root, doc["id"])
+    if catalog is None or "calculation" not in catalog or baseline is None:
+        if not args.quiet:
+            print("No formula baseline yet; the next /sync-docs catalogue refresh records it.")
+        return 0
+    diff = calculation_diff(baseline, catalog["calculation"])
+    if not diff:
+        if not args.quiet:
+            print(f"FORMULAS UNCHANGED: status_calc.py is verified against the last export ({baseline.get('accepted_at', '?')}).")
+        return 0
+    print(f"FORMULAS CHANGED: {len(diff)} change(s) to the sheet's calculation are not reflected in status_calc.py yet "
+          f"(.agents/reference/character-status.md > Rebuilding the script).")
+    if not args.check:
+        for line in diff:
+            print(f"  {line}")
+    return 1
+
+
+def cmd_accept(root: Path, args) -> int:
+    """Record the export's calculation as the baseline, once the (rebuilt) script reproduces the sheet."""
+    doc = catalog_doc(root, args.id)
+    if not doc:
+        print(f"ERROR: '{args.id}' is not a registered sheet with a 'catalog' key in {X.REGISTRY}")
+        return 2
+    source = Path(args.xlsx)
+    tabs = read_xlsx(source)
+    catalog = build_catalog(doc, tabs, source)
+    parity_ok = print_parity(doc, catalog, tabs)
+    if parity_ok is False and not args.force:
+        print("NOT ACCEPTED: the script must reproduce the sheet first (or, with the author's approval for a known, "
+              "documented difference, re-run with --force).")
+        return 1
+    old = load_baseline(root, doc["id"])
+    diff = calculation_diff(old, catalog["calculation"]) if old else []
+    path = save_baseline(root, doc["id"], catalog["calculation"], catalog["source_sha256"])
+    print(f"FORMULAS ACCEPTED {path.relative_to(root).as_posix()}"
+          + (f" ({len(diff)} change(s) since the previous baseline)" if old else " (first baseline)"))
     return 0
 
 
@@ -849,12 +1061,15 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("catalog"); p.add_argument("id"); p.add_argument("xlsx"); p.add_argument("--no-parity", action="store_true")
     p = sub.add_parser("parity"); p.add_argument("id"); p.add_argument("xlsx"); p.set_defaults(no_parity=False)
+    p = sub.add_parser("formulas"); p.add_argument("id", nargs="?"); p.add_argument("--check", action="store_true"); p.add_argument("--quiet", action="store_true")
+    p = sub.add_parser("accept-formulas"); p.add_argument("id"); p.add_argument("xlsx"); p.add_argument("--force", action="store_true")
     p = sub.add_parser("render"); p.add_argument("slugs", nargs="*"); p.add_argument("--check", action="store_true"); p.add_argument("--quiet", action="store_true")
     p = sub.add_parser("show"); p.add_argument("slug")
     p = sub.add_parser("apply"); p.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
     root = Path(args.root).resolve() if args.root else L.find_root()
-    return {"catalog": cmd_catalog, "parity": cmd_catalog, "render": cmd_render, "show": cmd_show, "apply": cmd_apply}[args.cmd](root, args)
+    return {"catalog": cmd_catalog, "parity": cmd_catalog, "formulas": cmd_formulas, "accept-formulas": cmd_accept,
+            "render": cmd_render, "show": cmd_show, "apply": cmd_apply}[args.cmd](root, args)
 
 
 if __name__ == "__main__":

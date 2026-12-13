@@ -13,7 +13,7 @@ A gap stays a visible `{TBD}`.
 
 - `.agents/reference/lore-format.md`: the format, paths, provenance and canon priority. Follow it exactly.
 - `ledgers/retcons.md`, `questions.md` (what is already queued), and the tail of `ingest-log.md`.
-- `.agents/reference/dotf-wiki.md` whenever material touches Defiance of the Fall.
+- `.agents/reference/dotf-wiki.md` and `.agents/reference/dotf-books.md` whenever material touches Defiance of the Fall.
 
 ## The DotF wiki
 
@@ -25,6 +25,10 @@ installment) uses a wiki fact:
 - **used only in part, or in conflict with anything in the project:** file only what the story establishes, and
   queue a `decision` question asking whether to import the whole wiki fact.
 - DotF **events** (not timeless facts) are filed only once the story has reached them.
+- **Cite canon.** Any fact you file or edit that states or depends on DotF canon (a canon character, class,
+  skill, title, place or System rule) gets a `ref:` field naming the wiki section or book chapter it matches
+  (`.agents/reference/lore-format.md` > Provenance). Then run `python3 automation/ref_links.py apply` and fix any
+  warning it prints. Don't add or edit the generated `(see ...)` links or `> DotF reference:` header lines yourself.
 
 When notes are silent and the wiki is the only source, do not fill gaps in lore from it. A gap stays `{TBD}`,
 optionally with a pointer to the wiki page in the question.

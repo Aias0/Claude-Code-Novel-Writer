@@ -60,6 +60,7 @@ if python3 -m unittest discover -s automation/tests -q >/dev/null 2>&1; then pas
 if python3 automation/lore_tool.py check --quiet; then pass "lore store check"; else fail "lore store check"; fi
 if python3 automation/external_docs.py check --quiet; then pass "linked documents check"; else fail "linked documents check (run: python3 automation/external_docs.py check)"; fi
 if python3 automation/status_calc.py render --check --quiet; then pass "character status sections current"; else fail "character status sections stale (run: ./sync-state.sh)"; fi
+if python3 automation/status_calc.py formulas --check --quiet >/dev/null; then pass "status_calc.py verified against the sheet formulas"; else warn "the character sheet's formulas changed; rebuild status_calc.py (python3 automation/status_calc.py formulas; .agents/reference/character-status.md)"; fi
 if [[ -f reference/dotf-wiki/INDEX.md && -f reference/dotf-wiki/aliases.json ]]; then
   pass "DotF wiki reference built ($(ls reference/dotf-wiki/pages 2>/dev/null | wc -l | tr -d ' ') pages)"
 else

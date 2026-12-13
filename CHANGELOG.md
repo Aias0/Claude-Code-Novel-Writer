@@ -1,5 +1,56 @@
 # Changelog
 
+## 5.7.0 - 2026-12-10
+
+### Character sheet formula tracking
+- `status_calc.py catalog` now also compares the character sheet's calculation (every formula in the .xlsx
+  export, plus each bonus tab's header row) with the baseline the script was last verified against
+  (`external/state/<doc>-formulas.json`). New or edited entries only refresh the catalogue; a calculation change
+  prints `FORMULAS CHANGED` with the changed cells and exits 4.
+- `/sync-docs` (and `/ingest`, which now runs the catalogue step for the character sheet) then rebuild
+  `status_calc.py` to match, following "Rebuilding the script" in `.agents/reference/character-status.md`: change
+  the calculation, add tests, reach parity, and record the new formulas with `status_calc.py accept-formulas`
+  (refused without parity). `status_calc.py formulas` lists pending changes; `render` and `./verify-system.sh` warn
+  until they are accepted. The first refresh records the baseline when parity passes.
+- The rebuild procedure also brings `external/documents.json` in line with the sheet (moved cells, new input fields
+  with their `write_ranges`, new bonus tabs), after one batched approval from the author. The Google guard reads
+  the registry on every call, so it needs no change of its own.
+
+### Rebuilt for the current character sheet
+- **Treasures:** new list field (`Status!B25`, registered as a field and write range) and bonus tab. Entries are
+  `[Quality] Treasure` or `Treasure [Quality]`; no quality means Average, or the treasure's first row if it has none.
+- **Classes:** the bonus columns moved to D (Bonus) and E (Level).
+- **Default attribute cap:** a race without a cap (or no race) uses `'Bonus Breakdown'!I17` by grade (F, E, ...).
+- **Base Attributes:** the sheet now counts it like All Attributes (every stat but Luck); the script mirrors the sheet
+  exactly, and the old deliberate difference is gone.
+- Registry: Attribute Cap, Lifespan and Other bonuses moved to `Status!B27`, `B28`, `B29:B60`.
+
+## 5.6.0 - 2026-12-09
+
+### Books dropped in the inbox
+- `/ingest` no longer files an EPUB into lore. `automation/dotf_books.py add <file.epub> [--book N]` creates
+  `reference/books/Book-N/` (the EPUB plus `chapters/` with one Markdown file per chapter and `INDEX.md`, the same
+  layout as Books 1-4). The book number comes from the file name (`(Book N)`), `calibre:series_index`, or a leading
+  number in the EPUB title; otherwise the author is asked. An existing `Book-N` is replaced only with `--force`.
+- The converter also reads EPUB 3 nav tables of contents and `Chapter N: Title` labels. Books 1-4 convert unchanged.
+
+## 5.5.0 - 2026-12-09
+
+### Defiance of the Fall books reference
+- `reference/books/Book-N/chapters/` holds Books 1-4 as one Markdown file per chapter (front matter, `INDEX.md` per
+  book; System notifications as blockquotes). `automation/dotf_books.py build` regenerates them from the EPUBs;
+  `find` searches them and prints anchors (`dotf-book-N > Chapter M: <Title>`).
+- The books rank above the wiki and below notes. The wiki's facts-versus-events and promotion rules apply to them
+  (`.agents/reference/dotf-books.md`). AGENTS.md, CLAUDE.md and the roles now tell agents to search `reference/`
+  for any DotF question instead of stopping at `lore/`.
+
+### Lore links to the DotF reference
+- New provenance field `ref:` cites the wiki section or book chapter a canon-based fact draws on
+  (`dotf-wiki > Page > Section`, `dotf-book-N > Chapter M: Title`). 40 existing facts were given one.
+- `automation/ref_links.py` (run by `./sync-state.sh`) adds a `> DotF reference:` header line to lore files whose
+  name or alias exactly matches a wiki page (override with `dotf_wiki:` in front matter), and renders each `ref:` as
+  a `(see ...)` link in the fact text. Published facts are never changed. `lore_tool.py find` ignores the links.
+
 ## 5.4.0 - 2026-12-06
 
 ### Defiance of the Fall wiki reference

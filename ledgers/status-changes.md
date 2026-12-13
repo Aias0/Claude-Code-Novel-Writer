@@ -13,3 +13,6 @@ States: `pending` (not on the sheet yet), `applied YYYY-MM-DD`, `already-present
 
 ## Entries
 
+- SC-001 | - | lyn-status | Race | set [F] Cainite | from-sheet 2026-12-10
+- SC-002 | ep-001 s04 | lyn-status | Titles | add Chosen | applied 2026-12-10
+- SC-003 | ep-001 s05 | lyn-status | Cultivation Manual | set F-Grade Cultivation Manual | applied 2026-12-10

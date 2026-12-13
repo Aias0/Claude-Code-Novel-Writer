@@ -116,10 +116,29 @@ The `{...}` at the end of every fact holds pipe-separated fields:
   heading as `/` (`### **Status \| World of Darkness**` becomes `Status / World of Darkness`), because `|`
   separates provenance fields. A source may go one level deeper than the headings to name a bold label or list
   item (`... > Tutorial > Rewards after the first mission`). `lore_tool.py check` rejects unknown provenance fields.
+- **ref**: the DotF reference passages a fact draws on, separated by `; `: `dotf-wiki > <Page> > <Section>` or
+  `dotf-book-N > Chapter M: <Title>` (anchors from `dotf_wiki.py find` / `dotf_books.py find`). Add it to every fact
+  that states or depends on Defiance of the Fall canon (a canon character, class, skill, title, place or System rule),
+  whatever its status. It is a citation, not a source: the fact still came from its `source`. Leave it off homebrew
+  and the project's own plot. `ref_links.py` turns it into a link in the fact text (see below).
 - **secret**: author-only truth that the reader has not been told. Track its reveal in `ledgers/reveals.md`.
 - **known_by**: which characters (by slug) know a secret. `nobody` is allowed.
 - **supersedes / superseded_by**: links between an old fact and the fact that replaced it.
   Superseded facts stay in the file and are marked, never deleted.
+
+### Reference links (generated)
+
+`automation/ref_links.py` (run by `./sync-state.sh`) writes two kinds of links into lore files. Never type or edit them by hand:
+
+- **Header**: `> DotF reference: [DotF wiki: <Title>](...)` under the H1, for an entity whose name or alias exactly
+  matches a wiki page title, redirect or infobox alias. Override a wrong or missing match in front matter with
+  `dotf_wiki: [<page-slug>, ...]`, or `dotf_wiki: none`.
+- **Fact links**: ` (see [DotF wiki: <Page> > <Section>](...), [DotF Book N, ch. M: <Title>](...))` at the end of the
+  fact text, generated from `dotf-wiki` / `dotf-book-N` anchors in `ref:` or in the sources.
+
+When writing a fact, put only the `ref:` field in; the link appears on the next sync, or run
+`python3 automation/ref_links.py apply` right away. Published facts are locked: the script never changes them, so give a
+fact its `ref:` before it is published. `ref_links.py check` reports anchors that point nowhere.
 
 ### Tracked documents
 

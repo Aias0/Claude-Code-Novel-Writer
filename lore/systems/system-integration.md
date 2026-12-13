@@ -15,7 +15,7 @@ aliases: [the Integration, Integration]
 [Welcome to the Multiverse.]
 [Planet Earth scanning complete. Low F-grade mass, ungraded energy.]
 [Adjusting…]
-[Due to insufficient energy and size, planet Earth will be merged with additional planets drafted for initiation. New values: Low D-grade mass, low D-grade energy. Topography readjusted. Spawn points randomized based by cohorts. Wildlife upgraded due to insufficient challenge. Link to the Multiverse system activated.]
+[Due to insufficient energy and size, planet Earth will be merged with additional planets drafted for initiation. New values: Low D-grade mass, low D-grade energy. Topography readjusted. Spawn points randomized based by cohorts. Wildlife upgraded due to insufficient challenge. Link to the Multiverse System activated.]
 [Potential for Cultivation detected. You have been selected for the tutorial.]
 ```
 

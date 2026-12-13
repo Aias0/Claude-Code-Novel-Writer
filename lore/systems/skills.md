@@ -6,13 +6,15 @@ aliases: [Eye of Insight, Blood Sacrifice, Haemic Lance, Fireball, Chop, Sanguin
 ---
 # Skill catalog
 
+> DotF reference: [DotF wiki: Chop](../../reference/dotf-wiki/pages/chop.md), [DotF wiki: Axe Mastery](../../reference/dotf-wiki/pages/axe-mastery.md), [DotF wiki: Gale step](../../reference/dotf-wiki/pages/gale-step.md)
+
 Markers: see notation-legend. "Class unlock requirements: ???" is {TBD} unless stated.
 
 ## Free Tutorial skill menu
 
 - [skills#001] The free-skill menu groups skills into five categories: skill proficiency (basic proficiency with swords, unarmed combat, axes, etc.), enhancement (empower a melee strike, run faster for a short distance, etc.), spell (all offensive: Fireball, Mana Bolt, etc.), utility (minor healing, light creation, etc.) and information (relative location of nearby beings, basic stat info, etc.). {outlined:ep-001 | StoryNotes.md > Plot Outline > Chapter 1}
 - [skills#002] Options that stand out to Evelyn: Mana Bolt, Arcane Chains, Elemental Ward, Mind Spike, Eye of Insight, Mending Light, Gale Step. She skips offensive skills (Mana Bolt, Mind Spike) because the trial is meant to be survivable by exceptional normal humans with one skill, though she wonders whether Mind Spike could enhance Dominate. Elemental Ward (fire protection) is very appealing, but she picks Eye of Insight because knowledge is power. {outlined:ep-001 | StoryNotes.md > Plot Outline > Chapter 1}
-- [skills#003] The System embeds the chosen skill's fractal into the user's pathways (Eye of Insight into Evelyn's left eye). The integration is exceptionally smooth, and the boundary between fractal and existing pathways is essentially invisible. The fractal resembles none of the supernatural methods Evelyn knows: it is completely novel, with visible structure and repeating patterns, but she can't deduce its function from a single example. {outlined:ep-002 | StoryNotes.md > Plot Outline > Chapter 2}
+- [skills#003] The System embeds the chosen skill's fractal into the user's pathways (Eye of Insight into Evelyn's left eye). The integration is exceptionally smooth, and the boundary between fractal and existing pathways is essentially invisible. The fractal resembles none of the supernatural methods Evelyn knows: it is completely novel, with visible structure and repeating patterns, but she can't deduce its function from a single example. (see [DotF wiki: Skills > Skill Fractals](../../reference/dotf-wiki/pages/skills.md#skill-fractals)) {outlined:ep-002 | StoryNotes.md > Plot Outline > Chapter 2 | ref: dotf-wiki > Skills > Skill Fractals}
 
 ## Skills
 
@@ -32,7 +34,7 @@ Condenses cosmic energy and a little of the user's blood into a hardened-blood l
 
 Condenses cosmic energy into a rolling ball of flame launched in an arc. Class unlock requirements: {TBD}.
 
-### [skills#008] Chop: F-Grade. "There is greatness in simplicity." [*Class*] [Martial] [Axe]. Markers -X-C- {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Skills}
+### [skills#008] Chop: F-Grade. "There is greatness in simplicity." [*Class*] [Martial] [Axe]. Markers -X-C- (see [DotF wiki: Chop > Skill Window](../../reference/dotf-wiki/pages/chop.md#skill-window), [DotF Book 1, ch. 29: Inscriptions](../../reference/books/Book-1/chapters/ch-029-inscriptions.md)) {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Skills | ref: dotf-wiki > Chop > Skill Window; dotf-book-1 > Chapter 29: Inscriptions}
 
 Condenses cosmic energy along the edge of the user's axe, extending the blade somewhat, then swings. Class unlock requirements: "First chop wood. Then their bodies." 10,000 (Hatchetman).
 
@@ -40,7 +42,7 @@ Condenses cosmic energy along the edge of the user's axe, extending the blade so
 
 When the user drinks blood, the skill extracts its cosmic energy into the user's pool; this can be used for cultivation if the user is able to. Yield depends on the source's grade and Vitality and on freshness. Processing rate is limited and rises with Wisdom; higher-grade blood takes longer. *Middle Proficiency:* drunk blood reveals the source's race, grade, approximate level and class type, and any poisons, diseases, curses or foreign energies it carries. *Peak Proficiency:* {TBD}. Class unlock requirements: {TBD}.
 
-### [skills#010] Axe Mastery: F-Grade. "Mastery is born through battle." [*Class*] [Martial] [Axe] [Mastery] [Passive] [*Dao Vision (Heaviness)*]. Markers -X-C- {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Skills}
+### [skills#010] Axe Mastery: F-Grade. "Mastery is born through battle." [*Class*] [Martial] [Axe] [Mastery] [Passive] [*Dao Vision (Heaviness)*]. Markers -X-C- (see [DotF wiki: Axe Mastery > Skill Window](../../reference/dotf-wiki/pages/axe-mastery.md#skill-window), [DotF Book 1, ch. 37: Monstrous Power](../../reference/books/Book-1/chapters/ch-037-monstrous-power.md)) {notes | StoryNotes.md > Setting Notes > Defiance of the Fall > Skills | ref: dotf-wiki > Axe Mastery > Skill Window; dotf-book-1 > Chapter 37: Monstrous Power}
 
 A Mastery Skill providing a guidance system to train manipulating cosmic energy to use an [Axe] as a weapon, and at higher proficiency to incorporate appropriate Daos and other skills. Class unlock requirements: fell 1,000 enemies (Hatchetman).
 

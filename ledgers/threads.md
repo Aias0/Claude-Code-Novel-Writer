@@ -50,13 +50,13 @@ Format: `.agents/reference/lore-format.md` > Ledgers.
 - kind: setup
 - setup: ep-001 s01 (no response from herd, sire, Prince, Inner Councilor); evelyn-roth#044
 - promise: What became of her World of Darkness life, and whether contact is possible, remains a question.
-- notes: Underneath her practical surface she avoids grieving that life, Ars Obscura and her mortal family (evelyn-roth#066, Q-019).
+- notes: Underneath her practical surface she avoids grieving that life, Ars Obscura and her mortal family (evelyn-roth#066, Q-019). ep-001 (drafted): she scrolls past *Mom* in her phone without calling; the haven's wards are left behind when the Integration takes her.
 - payoff: {TBD}
 
 ## T-008 The sun
 - status: open
 - kind: mystery
-- setup: ep-001 s03; crossover-rules#004
+- setup: ep-001 s03; crossover-rules#004; crossover-rules#005 (no day-sleep in the Tutorial either; drafted ep-001)
 - promise: Readers will learn whether sunlight harms her outside the Tutorial.
 - payoff: {TBD} (not in arc-01; ep-006 drops her underground, so the question carries forward)
 
@@ -113,11 +113,12 @@ Format: `.agents/reference/lore-format.md` > Ledgers.
 - setup: ep-004 closing hook (the knock); ep-005 (bond formed, separation on Day 29); evelyn-roth#032
 - promise: The one person who sought out the vampire anyway matters later.
 - payoff: planned arc-02 (among the Tutorial survivors she gathers before founding the Outpost; Q-011)
-- notes: Identity {TBD} (Q-016). Added by plan-arc 2026-12-06 (Q-015).
+- notes: An original character, a survivor of the ep-004 ambush; name and details {TBD} (Q-016, 2026-12-10). Added by plan-arc 2026-12-06 (Q-015).
 
 ## T-017 Evelyn's romance
 - status: open
 - kind: subplot
 - setup: evelyn-roth#062 (author, Q-019)
 - promise: Evelyn, a lesbian who has never been in a relationship, falls for a woman. It is awkward for her, and the other woman has to do the work to make it real.
-- payoff: {TBD} (partner and timing not yet chosen)
+- payoff: {TBD} (timing not yet chosen)
+- notes: Potential partner: Ilune {BLOODLINE}'Velith (bloodline TBD, Q-026), an original Eternal Clan heiress, a scion taking part in the New Earth incursion (eternal-clan-heiress#002, #004; Q-022, 2026-12-09). Tentatively they meet after the New World Government Auction and before the Eastern Trigram Treasure Hunt (eternal-clan-heiress#009). Replaces the earlier provisional partner, Johanna Larkin (johanna-larkin#002, superseded; Q-021), who is now Evelyn's trusted friend and subordinate (johanna-larkin#006).

@@ -131,12 +131,12 @@ Major conflicts and decisions that need the author. Format: `.agents/reference/l
 - answer: (2026-12-06) ep-002's first mission: hold a ruin or bridge until a timer runs out. ep-003: Cosmic Energy and Vitae are separate economies, but Vitality enlarges her blood pool. ep-004: she is seen feeding, then an information skill names her race aloud. No fractal experiments of any kind until arc-02. Evelyn won't take a 99% mission: curiosity and greed can overcome her caution, but a flat statement that a mission will almost certainly kill her cannot. ep-005: "someone worth keeping", a participant she starts to collect. ep-006: the System rewards strength above all; because she played the Tutorial safe, Day 30 is a one-on-one fight with no preparation against a far stronger enemy; she barely wins with a poor grade. She ends around level 20. (Plan-arc consequence: the ep-004 anchor mission is Normal, not Hard.)
 
 ## Q-016 Who is the participant Evelyn starts to collect?
-- status: open
+- status: answered
 - kind: decision
 - context: ep-004 closes on a knock at her door; ep-005 is about this person (T-016), who should come back among the survivors she gathers in arc-02.
 - affects: ep-004 closing hook, ep-005, T-016, arc-02
 - options: (1) a scared, curious survivor of the ep-004 Normal mission (plan proposal), details by the author; (2) the participant whose information skill read her race; (3) someone from her first mission (ep-002) who noticed her early; (4) other
-- answer:
+- answer: (1) an original character, a scared, curious survivor of the ep-004 Normal mission; name and details {TBD} (author, 2026-12-10)
 
 ## Q-017 The Tutorial Guide's name
 - status: answered
@@ -166,3 +166,53 @@ Major conflicts and decisions that need the author. Format: `.agents/reference/l
 - affects: crossover-rules#001
 - options: (1) delete the fact; (2) move it to lore/ideas.md; (3) keep it as canon notes
 - answer: (1) delete the fact (author, 2026-12-08)
+
+## Q-021 Evelyn's romantic partner: Johanna Larkin
+- status: answered
+- kind: decision
+- context: T-017 had no partner. Author proposed Emily Larkin's older sister, Johanna (DotF canon; dotf-wiki > Johanna Larkin), 2026-12-08.
+- affects: T-017, johanna-larkin, blood-hunter, marksman
+- options: (1) Johanna Larkin, provisionally; (2) another character
+- answer: (1) (author, 2026-12-08) Provisionally, Johanna is Evelyn's romantic partner. She was in the Tutorial, but in a different tutorial and Tutorial Town from Evelyn, and did not meet her during any Tutorial mission. Her free Tutorial skill is an offensive bow skill (specific skill TBD). As the story progresses she chooses a bow-based class: provisionally Blood Hunter, offered because of her earlier bow skills combined with the basics of blood magic that Evelyn teaches her. Without Evelyn she might have received something like Marksman.
+
+## Q-022 Evelyn's romantic partner: an Eternal Clan heiress
+- status: answered
+- kind: decision
+- context: Author proposed replacing Johanna Larkin (Q-021) as Evelyn's potential lover with an heiress of an Eternal Clan branch, 2026-12-09.
+- affects: T-017, eternal-clan-heiress, johanna-larkin, undead-empire, blood-hunter
+- options: (1) Eternal Clan heiress; Johanna becomes friend and subordinate; (2) keep Johanna as partner
+- answer: (1) (author, 2026-12-09) The potential lover is an original character, the scion of one of the more important Eternal Clan branches in the Umbri'Zi Undead Kingdom, to which the Kavriel Undead Province is subordinate. Her clan and she are original creations; the link to canon is her origin and position in the Umbri'Zi Undead Kingdom. In the regions the Draugr govern, members, houses and clans of the other Noble Races also live; noble clans send scions or rising stars to frontier sectors to take part in invasions for growth and experience. They can't normally lead incursions outside their own areas, but can take part in invasions in territory controlled by other clans; such arrangements are relatively common. Her branch negotiated with the Kavriel Clan for her to take part in the New Earth incursion; she is technically part of it, but she and her entourage act as independent actors whose main purpose is personal growth and cultivation. She is relatively young and F-Grade, roughly even with Evelyn. She has considerably more instructional knowledge of blood cultivation from her clan, which she can use to entice and teach Evelyn; in practice Evelyn is the more skilled at executing blood cultivation and using blood-related skills. Her class is not a straightforward mage class: a hybrid mage class or an entirely different class, so each has her own areas of expertise with some overlap. Tentatively they meet after the New World Government Auction and before the Eastern Trigram Treasure Hunt. Johanna Larkin becomes Evelyn's trusted friend and subordinate instead of a romantic partner; the tension between Johanna (aligned with Evelyn) and Emily (aligned with Zac) is kept. Johanna's class is not chosen yet; tentatively a blood assassin type class.
+
+## Q-023 Blood Hunter moves from Johanna to the Eternal Clan heiress
+- status: answered
+- kind: decision
+- context: Follow-up to Q-022 (author, 2026-12-09).
+- affects: blood-hunter, eternal-clan-heiress, johanna-larkin, ideas#009
+- answer: (author, 2026-12-09) Remove ideas#009 (the Marksman counterfactual for Johanna). Blood Hunter is no longer Johanna's class; it becomes a Rare class (was Uncommon) and is the Eternal Clan heiress's class. Johanna is a Blood-Assassin type; actual class name and identity TBD.
+
+## Q-024 Name for the Eternal Clan heiress and her clan
+- status: answered
+- kind: decision
+- context: eternal-clan-heiress#002 left her clan name {TBD} and her own name was {TBD}. Clan names follow the Noz' pattern of the Eternal Clan's full clans (dotf-wiki > Eternal Clan > Known Clans and Lineages).
+- affects: eternal-clan-heiress, T-017
+- answer: (author, 2026-12-09) Ilune Noz'Velith: given name Ilune, clan Noz'Velith.
+
+## Q-025 Blood Hunter attributes revised in the story notes
+- status: answered
+- kind: major-conflict
+- context: Story-notes diff (2026-12-10, diff H3). The author's notes changed Blood Hunter's attributes. Stat changes are a MAJOR category, so the current fact is kept until confirmed.
+- affects: blood-hunter#002, eternal-clan-heiress#007
+- current: (blood-hunter#002, notes) On acquisition: Strength +3 and +3%; Dexterity +3 and +3%; Vitality +3 and +3%. Per level: +1 Strength, +1 Dexterity, +1 Vitality, +2 Free Points.
+- new: (VtM + Defiance of the Fall.md > Setting Notes > Defiance of the Fall > Classes) On acquisition: Dexterity +10 and +10%; Vitality +5 and +5%. Per level: +2 Dexterity, +1 Vitality, +1 Strength, +2 Free Points.
+- options: (1) adopt the new attributes; (2) keep the current attributes; (3) decide later
+- answer: (author, 2026-12-10) (1) adopt the new attributes.
+
+## Q-026 Eternal Clan naming: is "Noz" a bloodline or part of the clan name?
+- status: answered
+- kind: major-conflict
+- context: Story-notes diff (2026-12-10, diff H1) adds "Naming scheme: Bloodline'Clan" with Noz'Valadir as the example and "Noz: Ocular bloodline" (eternal-clan#002, #003). Under that scheme Ilune Noz'Velith is of the Noz (ocular) bloodline and the Velith clan, and Alu'Valadir is the Alu bloodline of the Valadir clan. The current lore instead reads Noz'Velith as one clan name and Alu'Valadir as an offshoot clan.
+- affects: eternal-clan-heiress#002, eternal-clan-heiress#010, eternal-clan#002, eternal-clan#003
+- current: (eternal-clan-heiress#010, from Q-024) "clan Noz'Velith"; (eternal-clan-heiress#002) a full clan "like Noz'Valadir or Noz'Serasta, not an offshoot of one (such as Alu'Valadir)".
+- new: (VtM + Defiance of the Fall.md > Setting Notes > Defiance of the Fall > Factions) Bloodline'Clan: Noz is the bloodline, Valadir the clan.
+- options: (1) apply the scheme: Ilune is of the Noz (ocular) bloodline, Velith clan, and Alu'Valadir is a bloodline of Valadir, not an offshoot; (2) apply the scheme, but Ilune does not carry the ocular bloodline's traits; (3) keep the current wording; (4) decide later
+- answer: (author, 2026-12-10) Ilune's clan gets a new bloodline, {TBD}; write her clan as {BLOODLINE}'Velith for now. Alu'Valadir is subordinate to Noz'Valadir but has a different bloodline, Alu.

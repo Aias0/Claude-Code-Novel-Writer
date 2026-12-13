@@ -22,7 +22,8 @@ format of `.agents/reference/lore-format.md`. Look up before writing (`python3 a
 `find`). Distinguish established fact from proposal: proposals go to `lore/ideas.md` until the user accepts them.
 Published facts are locked.
 
-For Defiance of the Fall setting and System rules that the lore lacks, consult the DotF wiki
+For Defiance of the Fall setting and System rules that the lore lacks, consult the DotF books
+(`python3 automation/dotf_books.py find`; `.agents/reference/dotf-books.md`, ranked above the wiki) and the DotF wiki
 (`python3 automation/dotf_wiki.py lookup` / `find`; `.agents/reference/dotf-wiki.md`). It ranks below the author's
 notes, so the project's version wins and divergence is intended. Timeless facts (mechanics, cosmology,
 pre-Integration history) are usable. DotF plot events and states apply only once the story reaches them.

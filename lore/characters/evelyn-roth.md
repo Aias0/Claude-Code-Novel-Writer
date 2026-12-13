@@ -39,13 +39,13 @@ Protagonist. Tremere thaumaturge flung from the World of Darkness onto Earth sho
 | Background Flaws | Enemy 2, Special Responsibility 2, Prestation Debts 1, Dark Secret 1 (Demonology) |
 | Virtues / Morality | Humanity 7; Self-Control 4, Conscience 3, Courage {TBD: not listed} |
 
-### [evelyn-roth#008] Defiance of the Fall status at Level 1, before she receives Chosen {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status / Defiance of the Fall; questions.md > Q-004}
+### [evelyn-roth#008] Defiance of the Fall status at Level 1, before she receives Chosen {notes | StoryNotes.md > Character Notes > Evelyn Roth > Status / Defiance of the Fall; questions.md > Q-004; lyn-status sheet (author edit 2026-12-10, SC-001)}
 
 | Field | Value |
 | --- | --- |
 | Level | 1 |
 | Class | none |
-| Race | [F] Vampire (Cainite) |
+| Race | [F] Cainite |
 | Alignment | [Earth] Human |
 | Titles | Deliberate Death, Scholar of the Blood, Collector of Secrets (snapshot from before she receives Chosen; the stats below exclude its All Stats +5) |
 | Strength | 5 |
@@ -147,7 +147,7 @@ Protagonist. Tremere thaumaturge flung from the World of Darkness onto Earth sho
 - [evelyn-roth#048] Chooses the Sanguine Magus class at level 25 from five offered options (see sanguine-magus; the other options are in lore/ideas.md). She leaves the Tutorial below level 25 and reaches it in the Underworld (arc-02). {notes | StoryNotes.md > Plot Ideas; questions.md > Q-011}
 - [evelyn-roth#049] Is considerably stronger than her System status indicates. Unlike Zac Atwood's strength (from titles), hers comes from her Disciplines and vampiric nature, and the difference decreases as she progresses via the System, because Disciplines don't scale directly with System attributes the way System skills do. {notes | StoryNotes.md > Plot Notes > General}
 - [evelyn-roth#050] Her Prey Exclusion (Illiterate/Uneducated) is not like the Ventrue clan flaw: it is mostly a taste preference. She can drink blood from illiterate or uneducated people and it sustains her, but it tastes very bad (comparable to hardtack), so she does not drink it unless she has to. Being forced to drink it for extended periods harms her mentally. {notes | questions.md > Q-010}
-- [evelyn-roth#051] At the end of the Tutorial she earns Apex Trainee ("Highest performing Tutorial taker for their race", titles#006) by default, as the only [F] Vampire (Cainite). She finds it a bit amusing, not insulting. {notes | questions.md > Q-012}
+- [evelyn-roth#051] At the end of the Tutorial she earns Apex Trainee ("Highest performing Tutorial taker for their race", titles#006) by default, as the only [F] Cainite. She finds it a bit amusing, not insulting. {notes | questions.md > Q-012}
 - [evelyn-roth#052] During the Tutorial her study of skill fractals is limited to mapping Eye of Insight and observing it while it functions. She gains only minor, surface-level insights (e.g. which parts consume more Cosmic Energy under which conditions): she can observe effects but not understand their causes. Deeper examination of fractals waits until arc-02, after she acquires her class. She runs no experiments on any fractal (her own or anyone else's) until arc-02. {notes | questions.md > Q-013; questions.md > Q-015}
 - [evelyn-roth#053] Ends the Tutorial at around level 20, after barely winning a Day 30 duel: alone, with no preparation, against an opponent far above her level. Her Performance Evaluation is poor (Okay or Good, {TBD}), the System's verdict on how cautiously she played the Tutorial. {outlined:ep-006 | questions.md > Q-015}
 - [evelyn-roth#066] Being stranded: on the surface she takes it mostly practically (annoyed, adapting fast; e.g. complaining about having to establish herself all over again). Underneath she is avoiding real grief for the loss of her established life, of Ars Obscura, and of her mortal family, who are now as distant from her as she is from them. {notes | questions.md > Q-019}

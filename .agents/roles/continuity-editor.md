@@ -19,7 +19,8 @@ delayed revelation, or plausible off-page change.
 - world and system rules, including game-mechanic numbers (stats, levels, costs)
 - threads: setups without payoffs, payoffs without setups, threads marked paid that weren't (`ledgers/threads.md`)
 - hooks: was the previous closing hook answered or deliberately deferred (`ledgers/hooks.md`)
-- Defiance of the Fall material (`.agents/reference/dotf-wiki.md`): divergence from the DotF wiki is **not** a
+- Defiance of the Fall material (`.agents/reference/dotf-wiki.md`, `.agents/reference/dotf-books.md`): divergence
+  from the DotF books or wiki is **not** a
   finding. A DotF event or character state used before the story has reached it is a likely inconsistency. A DotF
   detail that matches neither the lore nor the wiki (`automation/dotf_wiki.py find`) is a possible concern. A wiki
   fact used in story material but not promoted or queued is a possible concern.

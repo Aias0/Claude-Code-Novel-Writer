@@ -605,3 +605,161 @@ Pulled by /sync-docs story-notes (Drive modifiedTime 2026-12-08T07:15:52.596Z). 
 - RESOLVED-BY-USER Q-020 -> delete ; facts changed: crossover-rules#001
 - DELETED crossover-rules#001 lore/systems/crossover-rules.md (author, Q-020) ; removed text recorded here: "If a Cainite evolves its race via the System, its Generation drops by three." {notes | StoryNotes.md > Setting Notes > Crossover > General} ; ID not to be reused
 - BASELINE "VtM + Defiance of the Fall.md" re-saved (sha256 3daf925cff50) after the lore_tool fix; stray former name "VtM + Defiance of the Fall-20261208-0121.md" dropped
+
+## Run 2026-12-08: Path of Shadowcrafting.md (sha256 63cf3584ec78)
+Full ingest (not a tracked document). Story notes checked first: Drive modifiedTime 2026-12-08T07:15:54.042Z, content identical to the baseline, nothing staged.
+- ADDED path-of-shadowcrafting#007 -> lore/systems/path-of-shadowcrafting.md (src: Path of Shadowcrafting.md > Path of Shadowcrafting > General Rules) ; activation, line of sight, light conditions, concentration
+- MERGED path-of-shadowcrafting#002 <- Path of Shadowcrafting.md > Path of Shadowcrafting > • Out Light ; line fact converted to block fact; added range, duration, success table, magical-light rule
+- MERGED path-of-shadowcrafting#003 <- Path of Shadowcrafting.md > Path of Shadowcrafting > •• Puppet Shadows ; added control count, stretch, Strength 1, trip, manipulation, indirect harm, limits, detection
+- MERGED path-of-shadowcrafting#004 <- Path of Shadowcrafting.md > Path of Shadowcrafting > ••• The Wandering Shade ; added duration, movement, control, divided action, senses, remote powers, detection, vulnerability, shadowless, return
+- MERGED path-of-shadowcrafting#005 <- Path of Shadowcrafting.md > Path of Shadowcrafting > •••• Night's Veil ; added touch, duration, extension cost, radius table, lethargy rule, illumination, appearance, edge, moving
+- MERGED path-of-shadowcrafting#006 <- Path of Shadowcrafting.md > Path of Shadowcrafting > ••••• Shadow Remnant ; added touch, difficulty, size/type tables, minor/major magical items, extension, sapient exemption, destruction
+- AUTO-RESOLVED path-of-shadowcrafting#006 refined ; kept: "object, non-sapient living being or minor magical item" ; discarded variant recorded here: "object, animal or minor magical item" (notes summary)
+- ADDED path-of-shadowcrafting#008 -> lore/systems/path-of-shadowcrafting.md (src: Path of Shadowcrafting.md > Path of Shadowcrafting > ••••• Shadow Remnant > Stolen Shadows) ; stolen-shadow use; the notes-summary text on stolen shadows moved here from #006 (same content, one home)
+
+### Summary
+
+1 file fully ingested · 2 ADDED · 5 MERGED · 1 AUTO-RESOLVED · 0 QUEUED · 0 new entities · no conflicts with the notes summary
+
+## Run 2026-12-08: author decision Q-021 (Johanna Larkin)
+Direct author instruction in conversation, recorded as answered Q-021. No inbox file.
+- ADDED entity character.johanna-larkin (lore/characters/johanna-larkin.md), johanna-larkin#001..#005 (src: questions.md > Q-021) ; #001 also cites dotf-wiki > Johanna Larkin (static fact: Emily Larkin's older sister). Wiki states not filed (Underworld Council captain, cultivation): later DotF events/states.
+- IDEA ideas#009 -> lore/ideas.md (src: questions.md > Q-021) ; Marksman counterfactual ("might")
+- THREAD T-017 updated ; payoff "{TBD} (partner and timing not yet chosen)" -> "{TBD} (timing not yet chosen)" ; notes line added naming the provisional partner
+
+### Summary
+
+0 files ingested · 5 ADDED (1 new entity) · 1 IDEA · 1 THREAD updated · Q-021 answered
+
+## Run 2026-12-09: Defiance of the Fall (Book 5) EPUB (sha256 bbf96124a851)
+EPUB book: converted to reference chapters, not filed into lore.
+- BOOK inbox/Defiance of the Fall (Book 5) A LitRPG Adventure (TheFirstDefier, J.F. Brink) (z-library.sk, 1lib.sk, z-lib.sk).epub -> reference/books/Book-5/ (92 chapters, 227,096 words)
+- Coverage updated: .agents/reference/dotf-books.md, AGENTS.md, CLAUDE.md (Books 1-5)
+
+### Summary
+
+0 lore changes · 1 BOOK · 0 QUEUED
+
+## Run 2026-12-09: author decision Q-022 (Eternal Clan heiress)
+Direct author instruction in conversation, recorded as answered Q-022. No inbox file.
+- ADDED entity character.eternal-clan-heiress (lore/characters/eternal-clan-heiress.md), eternal-clan-heiress#001..#009 (src: questions.md > Q-022) ; original character; ref anchors to dotf-wiki > Eternal Clan, Umbri’Zi Family, Kavriel Clan (static facts only)
+- ADDED undead-empire#002 -> lore/factions/undead-empire.md (src: questions.md > Q-022) ; noble-clan scions at frontier invasions; ref dotf-wiki > Undead Empire > Undead Races > The Five Noble/Divine Races
+- ADDED johanna-larkin#006 supersedes johanna-larkin#002 (romantic partner -> trusted friend and subordinate; Emily/Zac tension kept)
+- ADDED johanna-larkin#007 supersedes johanna-larkin#005 (Blood Hunter -> class not chosen, tentatively a blood assassin type)
+- THREAD T-017 updated ; notes line now names the Eternal Clan heiress and the tentative meeting window; Johanna recorded as former provisional partner
+
+### Summary
+
+0 files ingested · 11 ADDED (1 new entity) · 2 SUPERSEDED · 1 THREAD updated · Q-022 answered
+
+## Run 2026-12-09: author decision Q-023 (Blood Hunter reassigned)
+Direct author instruction in conversation, recorded as answered Q-023. No inbox file.
+- DELETED ideas#009 lore/ideas.md (author, Q-023) ; removed text recorded here: "Counterfactual: without Evelyn's instruction in blood magic, Johanna Larkin would likely have been offered a plain bow class such as Marksman instead of Blood Hunter (see johanna-larkin#005, marksman)." {idea | questions.md > Q-021} ; ID not to be reused
+- UPDATED blood-hunter#001 (author, Q-023) ; before: "F-Grade, Uncommon, Upgradeable." ; after: "F-Grade, Rare, Upgradeable." ; source questions.md > Q-023 added
+- ADDED blood-hunter#004 -> lore/systems/blood-hunter.md (src: questions.md > Q-023) ; the Eternal Clan heiress's class
+- UPDATED eternal-clan-heiress#007 (author, Q-023) ; before: "either a hybrid mage class or an entirely different class ... Specific class {TBD}" ; after: "Blood Hunter (F-Grade, Rare), a hybrid of bow combat and hemomantic magic"
+- UPDATED johanna-larkin#007 (author, Q-023) ; before: "Class not yet chosen. Tentatively a blood assassin type class." ; after: "a Blood-Assassin type class. Actual class name and identity {TBD}. Blood Hunter is not her class"
+
+### Summary
+
+0 files ingested · 1 ADDED · 3 UPDATED · 1 DELETED (idea) · Q-023 answered
+
+## Run 2026-12-09: author instruction (Eternal Clan clan/branch wording)
+Direct author instruction in conversation. No inbox file.
+- UPDATED eternal-clan-heiress#001 (author) ; before: "Her clan branch is also original ... her branch's position" ; after: "Her clan is also original ... her clan's position"
+- UPDATED eternal-clan-heiress#002 (author) ; before: "one of the more important Eternal Clan branches ... Branch name {TBD}." ; after: "one of the more important clans (branches) of the Eternal Clan ... a full clan of the Eternal Clan, like Noz'Valadir or Noz'Serasta, not an offshoot of one (such as Alu'Valadir). Clan name {TBD}." ; terminology per dotf-wiki > Noz'Valadir (ch. 740 "branch"; ch. 1,010 "our clan") and dotf-wiki > Eternal Clan > Known Clans and Lineages
+- UPDATED eternal-clan-heiress#004 (author) ; before: "Her branch negotiated" ; after: "Her clan negotiated"
+
+### Summary
+
+0 files ingested · 3 UPDATED
+
+## Run 2026-12-09: author decision Q-024 (heiress named)
+Direct author instruction in conversation, recorded as answered Q-024. No inbox file.
+- ADDED eternal-clan-heiress#010 -> lore/characters/eternal-clan-heiress.md (src: questions.md > Q-024) ; full name Ilune Noz'Velith
+- UPDATED character.eternal-clan-heiress front matter ; name "Eternal Clan Heiress" -> "Ilune Noz'Velith" ; aliases added: Ilune, Eternal Clan Heiress (id and file slug unchanged)
+- UPDATED eternal-clan-heiress#002 ; before: "Clan name {TBD}." ; after: "Her clan is Noz'Velith (see eternal-clan-heiress#010)." ; source questions.md > Q-024 added
+- THREAD T-017 updated ; notes line names Ilune Noz'Velith
+
+### Summary
+
+0 files ingested · 1 ADDED · 2 UPDATED · 1 THREAD updated · Q-024 answered
+
+## Run 2026-12-09: author instruction (Ilune status tracking)
+Direct author instruction in conversation (status inputs chosen by the author via batched questions). No inbox file.
+- STATUS opt-in character.eternal-clan-heiress ; ## Status inputs added: Level 50, Class Blood Hunter, Race [F] Eternal Clan, Alignment [Undead Empire] Eternal Clan, Base STR 6, DEX 8, END 5, VIT 8, INT 6, WIS 7, LCK 5, Point Buy auto, Build DEX 3, VIT 3, STR 1, WIS 1
+- CHECK Race "[F] Eternal Clan" and Class "Blood Hunter" are not on the lyn-status catalogue sheet; they give no bonus until the author adds them to the sheet and the catalogue is refreshed
+
+### Summary
+
+0 files ingested · 1 STATUS opt-in · 2 catalogue gaps reported
+
+## Run 2026-12-10: Defiance of the Fall Books 6-9 (EPUB)
+EPUB books: converted to reference chapters, not filed into lore.
+- BOOK inbox/Defiance of the Fall (Book 6) ….epub (sha256 e2d1c786156b) -> reference/books/Book-6/ (92 chapters)
+- BOOK inbox/Defiance of the Fall (Book 7) ….epub (sha256 9481a1d5e35b) -> reference/books/Book-7/ (87 chapters)
+- BOOK inbox/Defiance of the Fall (Book 8) ….epub (sha256 1c8448dd9c66) -> reference/books/Book-8/ (76 chapters)
+- BOOK inbox/Defiance of the Fall (Book 9) ….epub (sha256 fc031a591e4f) -> reference/books/Book-9/ (71 chapters + epilogue)
+- FIX automation/dotf_books.py: div classes are matched by name, not substring (Book 8's chapter wrapper "element-with-heading" had hidden all its text, 311 words for 76 chapters), and <head>/<title> is skipped (every chapter of Books 1-7 and 9 repeated its title as a body line). All nine books rebuilt; Books 1-7 and 9 differ from before only by the dropped title lines. Tests added.
+- Coverage updated: .agents/reference/dotf-books.md, AGENTS.md, CLAUDE.md (Books 1-9)
+
+### Summary
+
+0 lore changes · 4 BOOK · 0 QUEUED
+
+## Run 2026-12-10: VtM + Defiance of the Fall.md (diff ingest)
+Story notes pulled from Drive (modifiedTime 2026-12-10T20:06:28.364Z) and staged. Baseline sha256 3daf925cff50; 3 hunks, +11 / -3 lines.
+- ADDED entity faction.eternal-clan (lore/factions/eternal-clan.md)
+- ADDED eternal-clan#001 -> lore/factions/eternal-clan.md (src: VtM + Defiance of the Fall.md > Setting Notes > Defiance of the Fall > Factions) ; diff H1 ; one of the Five Noble Races
+- ADDED eternal-clan#002 -> lore/factions/eternal-clan.md (same src) ; diff H1 ; clans = branches/families, Bloodline'Clan naming, Noz'Valadir
+- ADDED eternal-clan#003 -> lore/factions/eternal-clan.md (same src) ; diff H1 ; Noz is an ocular bloodline
+- QUEUED Q-026 ; diff H1 ; the Bloodline'Clan scheme reads Noz'Velith as Noz bloodline + Velith clan, against eternal-clan-heiress#002/#010 ("clan Noz'Velith", Alu'Valadir as an offshoot) ; conflict marked on eternal-clan-heiress#002, #010
+- SKIPPED diff H2 ; Blood Hunter Uncommon -> Rare: blood-hunter#001 already says Rare (Q-023)
+- QUEUED Q-025 ; diff H3 ; Blood Hunter attributes changed (stats are MAJOR) ; blood-hunter#002 kept, marked | conflict: Q-025
+
+### Summary
+
+1 file diff-ingested (3 hunks) · 3 ADDED (1 new entity) · 0 UPDATED · 2 QUEUED (Q-025, Q-026) · 1 SKIPPED (already filed)
+- RESOLVED-BY-USER Q-025 -> adopt new attributes ; facts changed: blood-hunter#002
+- UPDATED blood-hunter#002 ; before: "Strength +3 and +3%; Dexterity +3 and +3%; Vitality +3 and +3%. Per level: +1 Strength, +1 Dexterity, +1 Vitality, +2 Free Points." ; after: "Dexterity +10 and +10%; Vitality +5 and +5%. Per level: +2 Dexterity, +1 Vitality, +1 Strength, +2 Free Points." ; conflict marker removed
+- RESOLVED-BY-USER Q-026 -> new bloodline {TBD}, clan written {BLOODLINE}'Velith; Alu'Valadir subordinate to Noz'Valadir with bloodline Alu ; facts changed: eternal-clan-heiress#002, #010, entity name, T-017 notes
+- UPDATED eternal-clan-heiress name "Ilune Noz'Velith" -> "Ilune {BLOODLINE}'Velith"
+- UPDATED eternal-clan-heiress#002 ; "not an offshoot of one (such as Alu'Valadir). Her clan is Noz'Velith" -> "not one subordinate to another clan (as Alu'Valadir is to Noz'Valadir). Her clan is {BLOODLINE}'Velith" ; conflict marker removed
+- UPDATED eternal-clan-heiress#010 ; "Ilune Noz'Velith ... clan Noz'Velith" -> "Ilune {BLOODLINE}'Velith ... clan {BLOODLINE}'Velith ... own bloodline, not Noz, {TBD}" ; conflict marker removed
+- ADDED eternal-clan#004 -> lore/factions/eternal-clan.md (src: questions.md > Q-026) ; Alu'Valadir subordinate to Noz'Valadir, bloodline Alu
+- THREAD T-017 notes ; partner name updated to Ilune {BLOODLINE}'Velith
+
+## Run 2026-12-10: author decisions (ep-001 plan review)
+Direct author instructions in conversation. No inbox file.
+- ADDED crossover-rules#005 -> lore/systems/crossover-rules.md (src: author, plan review 2026-12-10) ; no day-sleep pull in the Tutorial
+- UPDATED system-integration#002 (author) ; before: "Link to the Multiverse system activated." ; after: "Link to the Multiverse System activated." ; matches dotf-book-1 > Chapter 1: Roll for Survival
+- OUTLINE ep-001 ; arrival alone (tutorial-town#001), no day-sleep, dawn clock and possessions in s01, closing hook approved
+
+### Summary
+
+0 files ingested · 1 ADDED · 1 UPDATED
+
+## Run 2026-12-10: lyn-status sheet read (author edit)
+Sheet read before drafting ep-001 (start snapshot). The sheet wins.
+- SHEET AUTHOR EDIT Race: '[F] Vampire(Cainite)' -> '[F] Cainite' (SC-001)
+- UPDATED kindred#001 ; before: "[F] Vampire (Cainite)" ; after: "[F] Cainite" ; alias "[F] Cainite" added
+- UPDATED evelyn-roth#008 Race row ; before: "[F] Vampire (Cainite)" ; after: "[F] Cainite"
+- UPDATED evelyn-roth#051 ; "the only [F] Vampire (Cainite)" -> "the only [F] Cainite"
+- OUTLINE ep-004 s02 ; the information skill reads "[F] Cainite"
+
+### Summary
+
+0 files ingested · 3 UPDATED · 1 outline line
+
+## Run 2026-12-10: ep-001 drafted (write-installment)
+Facts the draft establishes, tagged drafted:ep-001. No inbox file.
+- ADDED tutorial-guide#004 (appearance), tutorial-guide#005 (vampire "kinds", first vampire guided, surprised by arriving titles)
+- ADDED tutorial-town#005 (six unlabeled blood bags; characterless taste), tutorial-town#006 (village and house look)
+- ADDED new-earth-chicago#004 (the rental haven and its wards; Integration at the last ward), new-earth-chicago#005 (what she found in this Chicago)
+- ADDED awakened-mages#003 (Goose Island warehouse; five mages; three childer of Primogen) ; NEW DETAIL: "sires sat on the Primogen" refines "important Kindred"
+- ADDED cultivation#004 (first cultivation; pathways perceived; electric tingle)
+- STATUS SC-002 Titles add Chosen (ep-001 s04); SC-003 Cultivation Manual set F-Grade Cultivation Manual (ep-001 s05)
+
+### Summary
+
+0 files ingested · 8 ADDED · 2 STATUS pending

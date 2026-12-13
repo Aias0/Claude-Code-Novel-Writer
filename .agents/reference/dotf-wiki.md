@@ -24,12 +24,19 @@ Character pages may have subpages (`zachary-atwood--cultivation.md`, `--gear`, `
 Everything under `reference/` is generated and read-only. The canon guard denies edits. To refresh it from a
 newer dump: `python3 automation/dotf_wiki.py build <path to *-current.xml>`.
 
+## Linking lore to the reference
+
+Lore files link back to the reference automatically (`automation/ref_links.py`, run by `./sync-state.sh`):
+a `> DotF reference:` header line to the matching wiki page, and `(see ...)` links in facts that carry a `ref:` anchor
+to a wiki section or book chapter. The format is in `.agents/reference/lore-format.md` > Reference links. When
+answering a DotF question from lore, follow those links to the cited passage.
+
 ## Rank
 
 The wiki sits between notes and ideas in the ground-truth order (`AGENTS.md` > Canon priority):
 
 ```
-user > published > drafted > outlined > notes > DotF wiki > ideas > derived state
+user > published > drafted > outlined > notes > DotF books > DotF wiki > ideas > derived state
 ```
 
 - The project always wins. When the wiki disagrees with the author's notes, lore, outlines or installments, the
@@ -38,6 +45,8 @@ user > published > drafted > outlined > notes > DotF wiki > ideas > derived stat
 - The wiki is fan-written and can be wrong, incomplete or speculative. "Word of God" pages and
   `[ref: discord...]` notes are the DotF author's out-of-story statements, still at wiki rank.
 - Use the wiki only to fill gaps. Before using it, check the project first: `python3 automation/lore_tool.py lookup` / `find`.
+- The original books (`reference/books/`, `.agents/reference/dotf-books.md`) outrank the wiki. When the books cover
+  a point, check them (`python3 automation/dotf_books.py find`); if the wiki disagrees, the books win.
 
 ## Facts versus events: what may be used when
 

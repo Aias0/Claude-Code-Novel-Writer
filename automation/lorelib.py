@@ -26,7 +26,7 @@ SPECIAL_FILES = {
 STATUS_RE = re.compile(r"^(published|drafted|outlined):ep-\d{3,}$|^notes$|^idea$")
 CANON_ORDER = ["idea", "notes", "outlined", "drafted", "published"]
 INSTALLMENT_STATUSES = ["idea", "outlined", "drafted", "revised", "scheduled", "published"]
-KNOWN_FLAGS = {"secret", "known_by", "conflict", "supersedes", "superseded_by"}
+KNOWN_FLAGS = {"secret", "known_by", "conflict", "supersedes", "superseded_by", "ref"}  # ref: DotF reference anchors (ref_links.py)
 
 FACT_ID = r"[a-z0-9]+(?:-[a-z0-9]+)*#\d{3,}"
 LINE_FACT_RE = re.compile(r"^\s*[-*] \[(?P<id>" + FACT_ID + r")\]\s+(?P<text>.*?)\s*\{(?P<prov>[^{}]*)\}\s*$")

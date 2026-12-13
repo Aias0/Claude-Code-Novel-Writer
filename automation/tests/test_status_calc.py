@@ -33,8 +33,8 @@ TABS = {
         ["Giantsbane", "", "", "All Stats +1"],
     ],
     "Classes": [
-        ["Class", "Bonus", "Level"],
-        ["Sanguine Magus", "Intelligence +10, Intelligence +10%, Vitality +5, Vitality +5%", "+3 Intelligence, +1 Vitality, +1 Wisdom, +1 Free Point"],
+        ["Class", "Grade", "Rarity", "Bonus", "Level"],
+        ["Sanguine Magus", "F", "Rare", "Intelligence +10, Intelligence +10%, Vitality +5, Vitality +5%", "+3 Intelligence, +1 Vitality, +1 Wisdom, +1 Free Point"],
     ],
     "Races": [
         ["Race", "Grade", "Attribute Cap", "Lifespan", "Bonus"],
@@ -52,8 +52,16 @@ TABS = {
         ["F-Grade Cultivation Manual", "F", "All Stats +2%, Cosmic Energy Absorbtion +5%", "", "Iron Skin", "First", "Endurance +4"],
         ["", "", "", "", "", "Second", "Endurance +9"],
     ],
+    "Treasures": [
+        ["Treasure", "Quality", "Bonus"],
+        ["Fruit of Vitality", "Poor", "Vitality +3"],
+        ["", "Average", "Vitality +4"],
+        ["", "Good", "Vitality +5"],
+        ["Odd Pebble", "Poor", "Luck +1"],
+    ],
 }
-CATALOG = {"doc": "lyn-status", "tabs": TABS, "settings": {"class_level": 25, "limited_slots": 2}}
+CATALOG = {"doc": "lyn-status", "tabs": TABS, "settings": {"class_level": 25, "limited_slots": 2,
+                                                         "default_attribute_cap": "175, 2500"}}
 
 REGISTRY = {
     "documents": [{
@@ -101,8 +109,9 @@ def run(root: Path, *argv: str) -> tuple[int, str]:
     return code, out.getvalue()
 
 
-def write_xlsx(path: Path, tabs: dict[str, list[list[str]]]) -> None:
-    """A minimal .xlsx: inline strings, numbers as numbers."""
+def write_xlsx(path: Path, tabs: dict[str, list[list[str]]], formulas: dict[str, dict[str, str]] | None = None) -> None:
+    """A minimal .xlsx: inline strings, numbers as numbers; `formulas` ({tab: {cell: formula}}) add <f> elements."""
+    formulas = formulas or {}
     with zipfile.ZipFile(path, "w") as z:
         sheets, rels = [], []
         for n, (name, rows) in enumerate(tabs.items(), 1):
@@ -110,10 +119,13 @@ def write_xlsx(path: Path, tabs: dict[str, list[list[str]]]) -> None:
             for r, row in enumerate(rows, 1):
                 cells = []
                 for c, value in enumerate(row, 1):
-                    if value == "":
-                        continue
                     ref = f"{X.col_letters(c)}{r}"
-                    if X.NUMBER_RE.match(str(value)):
+                    f = formulas.get(name, {}).get(ref)
+                    if value == "" and f is None:
+                        continue
+                    if f is not None:
+                        cells.append(f'<c r="{ref}" t="str"><f>{escape(f)}</f><v>{escape(str(value))}</v></c>')
+                    elif X.NUMBER_RE.match(str(value)):
                         cells.append(f'<c r="{ref}"><v>{value}</v></c>')
                     else:
                         cells.append(f'<c r="{ref}" t="inlineStr"><is><t>{escape(str(value))}</t></is></c>')
@@ -142,7 +154,7 @@ class CalculationTests(unittest.TestCase):
 
     def test_full_build(self):
         r = S.compute(CATALOG, self.inputs())
-        # flat: All Stats 5 + Base Attributes 50 (as All Attributes, not Luck) + per-stat sources
+        # flat: All Stats 5 + Base Attributes 50 (every stat but Luck, like All Attributes) + per-stat sources
         self.assertEqual(r.flat["Strength"], 56)
         self.assertEqual(r.flat["Intelligence"], 5 + 1 + 50 + 10 + 15 + 25)  # class level x5 = +15
         self.assertEqual(r.flat["Luck"], 5)
@@ -161,6 +173,29 @@ class CalculationTests(unittest.TestCase):
         self.assertEqual(r.cap, 175)
         self.assertEqual(r.lifespan, "75-100")
         self.assertEqual(r.other, ["+5% Cosmic Energy Absorbtion"])
+
+    def test_treasures_default_to_average_quality(self):
+        r = S.compute(CATALOG, {"Treasures": "Fruit of Vitality, [Good] Fruit of Vitality, Odd Pebble [Poor], Odd Pebble, Rock",
+                                "Point Buy": "STR 0"})
+        self.assertEqual(r.flat["Vitality"], 4 + 5)
+        self.assertEqual(r.flat["Luck"], 2)  # no Average row: the first row of the treasure
+        self.assertEqual(r.not_found, ["Treasure 'Rock' (not listed on Treasures sheet)"])
+        self.assertEqual({b.type for b in r.bonuses}, {"Treasure"})
+
+    def test_default_attribute_cap_by_grade(self):
+        cat = {**CATALOG, "tabs": {**TABS, "Races": TABS["Races"] + [["Ghoul", "E", "", "", ""]]}}
+        self.assertEqual(S.compute(cat, {"Point Buy": "STR 0"}).cap, 175)  # no race: grade F
+        self.assertEqual(S.compute(cat, {"Race": "[E] Ghoul", "Point Buy": "STR 0"}).cap, 2500)
+        self.assertEqual(S.compute(cat, {"Race": "[D] Nobody", "Point Buy": "STR 0"}).cap, None)  # no default for D
+        self.assertEqual(S.compute(cat, {"Race": "[F] Human", "Point Buy": "STR 0"}).cap, 175)
+
+    def test_base_attributes_skip_luck_and_effect_of_base_attributes_is_other(self):
+        r = S.compute(CATALOG, {"Titles": "Runebinder", "Point Buy": "STR 0"})
+        self.assertEqual(r.flat["Wisdom"], 50)
+        self.assertEqual(r.flat["Luck"], 0)
+        b = S.Bonus("x", "Title", "Effect of Base Attributes +10%")
+        S.classify(b, 0)
+        self.assertEqual(b.kind, "Other")  # the sheet's efficacy pattern has no "Base Attributes"
 
     def test_luck_is_never_capped_and_never_bought(self):
         r = S.compute(CATALOG, self.inputs(Build="LCK 5, STR 1", Base="LCK 500"))
@@ -274,7 +309,7 @@ class FileTests(unittest.TestCase):
         self.assertIn("unknown field 'Strength'", errors)
         self.assertIn("no '## Status inputs' table", errors)
 
-    def test_catalog_and_parity_from_xlsx(self):
+    def lyn_sheet(self):
         lyn = {"Level": "1", "Race": "[F] Vampire(Cainite)", "Titles": "Deliberate Death, Scholar of the Blood",
                "Base": "STR 5, DEX 7, END 5, VIT 5, INT 11, WIS 10, LCK 6", "Point Buy": "STR 0, INT 1"}
         res = S.compute(CATALOG, lyn)
@@ -291,6 +326,10 @@ class FileTests(unittest.TestCase):
             status[26 + i][1] = o
         bb = [[""] * 9 for _ in range(16)]
         bb[13][8], bb[15][8] = "25", "2"
+        return status, bb
+
+    def test_catalog_and_parity_from_xlsx(self):
+        status, bb = self.lyn_sheet()
         xlsx = self.root / "sheet.xlsx"
         write_xlsx(xlsx, {"Status": status, **TABS, "Bonus Breakdown": bb})
         code, out = run(self.root, "catalog", "lyn-status", str(xlsx))
@@ -305,6 +344,68 @@ class FileTests(unittest.TestCase):
         code, out = run(self.root, "parity", "lyn-status", str(xlsx))
         self.assertEqual(code, 1)
         self.assertIn("Total Intelligence", out)
+
+
+    def test_formula_changes_call_for_a_rebuild(self):
+        status, bb = self.lyn_sheet()
+        xlsx = self.root / "sheet.xlsx"
+        formulas = {"Status": {"F14": "(B14+C14)*1", "B22": "SUM(C14:C19)"}, "Bonus Breakdown": {"I16": "1+1"}}
+        write_xlsx(xlsx, {"Status": status, **TABS, "Bonus Breakdown": bb}, formulas)
+        code, out = run(self.root, "catalog", "lyn-status", str(xlsx))
+        self.assertEqual(code, 0, out)
+        self.assertIn("FORMULAS BASELINE SAVED", out)
+        base = json.loads((self.root / "external" / "state" / "lyn-status-formulas.json").read_text(encoding="utf-8"))
+        self.assertEqual(base["formulas"]["Status"]["F14"], "=(B14+C14)*1")
+        self.assertIn("FORMULAS UNCHANGED", run(self.root, "catalog", "lyn-status", str(xlsx))[1])
+
+        # Entries (data rows, input values) are not calculation changes.
+        tabs = {**TABS, "Titles": TABS["Titles"] + [["Newcomer", "", "", "Luck +1"]]}
+        write_xlsx(xlsx, {"Status": status, **tabs, "Bonus Breakdown": bb}, formulas)
+        code, out = run(self.root, "catalog", "lyn-status", str(xlsx))
+        self.assertEqual(code, 0, out)
+        self.assertIn("CATALOGUE UPDATED", out)
+        self.assertIn("FORMULAS UNCHANGED", out)
+
+        # A changed formula, a new one and a moved bonus column all call for a rebuild (exit 4).
+        changed = {"Status": {"F14": "(B14+C14)*2", "B22": "SUM(C14:C19)", "G14": "F14"}, "Bonus Breakdown": {"I16": "1+1"}}
+        tabs["Classes"] = [["Class", "Level", "Bonus"]] + TABS["Classes"][1:]
+        write_xlsx(xlsx, {"Status": status, **tabs, "Bonus Breakdown": bb}, changed)
+        code, out = run(self.root, "catalog", "lyn-status", str(xlsx))
+        self.assertEqual(code, 4, out)
+        self.assertIn("FORMULAS CHANGED", out)
+        self.assertIn("CHANGED  'Status'!F14: =(B14+C14)*1  ->  =(B14+C14)*2", out)
+        self.assertIn("ADDED    'Status'!G14: =F14", out)
+        self.assertIn("HEADERS  Classes", out)
+        self.assertNotIn("B22", out)
+        code, out = run(self.root, "formulas", "lyn-status")
+        self.assertEqual(code, 1)
+        self.assertIn("'Status'!F14", out)
+        self.assertIn("formulas changed", run(self.root, "render")[1])
+        self.assertEqual(run(self.root, "catalog", "lyn-status", str(xlsx))[0], 4)  # stays pending until accepted
+
+        # Accepting needs parity; once the script matches, the new formulas become the baseline.
+        status[17][5] = "999"
+        write_xlsx(xlsx, {"Status": status, **tabs, "Bonus Breakdown": bb}, changed)
+        code, out = run(self.root, "accept-formulas", "lyn-status", str(xlsx))
+        self.assertEqual(code, 1, out)
+        self.assertIn("NOT ACCEPTED", out)
+        status, bb = self.lyn_sheet()
+        write_xlsx(xlsx, {"Status": status, **tabs, "Bonus Breakdown": bb}, changed)
+        code, out = run(self.root, "accept-formulas", "lyn-status", str(xlsx))
+        self.assertEqual(code, 0, out)
+        self.assertIn("FORMULAS ACCEPTED", out)
+        self.assertEqual(run(self.root, "formulas", "lyn-status", "--check")[0], 0)
+        self.assertEqual(run(self.root, "catalog", "lyn-status", str(xlsx))[0], 0)
+
+    def test_no_baseline_without_parity(self):
+        status, bb = self.lyn_sheet()
+        status[17][5] = "999"
+        xlsx = self.root / "sheet.xlsx"
+        write_xlsx(xlsx, {"Status": status, **TABS, "Bonus Breakdown": bb}, {"Status": {"F14": "1"}})
+        code, out = run(self.root, "catalog", "lyn-status", str(xlsx))
+        self.assertEqual(code, 1, out)
+        self.assertIn("no baseline saved", out)
+        self.assertFalse((self.root / "external" / "state" / "lyn-status-formulas.json").exists())
 
 
 if __name__ == "__main__":
